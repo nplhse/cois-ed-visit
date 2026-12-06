@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Cois\Plugin\EdVisit\Tests\DataFixtures;
+namespace Cois\Plugin\EdVisit\Tests\Integration\DataFixtures;
 
 use Doctrine\Bundle\FixturesBundle\Loader\SymfonyFixturesLoader;
 use Doctrine\Bundle\FixturesBundle\Purger\ORMPurgerFactory;

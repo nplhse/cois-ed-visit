@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Cois\Plugin\EdVisit\Tests\DataFixtures;
+namespace Cois\Plugin\EdVisit\Tests\Integration\DataFixtures;
 
 use App\Allocation\Domain\Entity\Hospital;
 use App\DataFixtures\FixtureVolumeResolver;
