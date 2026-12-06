@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Cois\Plugin\EdVisit\Tests\DataFixtures;
+namespace Cois\Plugin\EdVisit\Tests\Unit\DataFixtures\Application;
 
 use App\Encounter\Contract\Schema\EncounterField;
 use Cois\Plugin\EdVisit\Application\Dimension\EdVisitDimension;
@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class SyntheticEncounterFilesTest extends TestCase
 {
-    private const string VECTORS = __DIR__.'/../../../../tests/Encounter/DataPrep/fixtures/fingerprint-vectors.json';
+    private const string VECTORS = __DIR__.'/../../../../../../tests/Encounter/DataPrep/fixtures/fingerprint-vectors.json';
 
     public function testKeyFollowsTheFingerprintRuleOfTheTool(): void
     {

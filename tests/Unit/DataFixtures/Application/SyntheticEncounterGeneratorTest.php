@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Cois\Plugin\EdVisit\Tests\DataFixtures;
+namespace Cois\Plugin\EdVisit\Tests\Unit\DataFixtures\Application;
 
 use App\DataFixtures\Generator\Infrastructure\Random\RandomStreams;
 use App\Tests\Support\Encounter\HandMadeAllocations;

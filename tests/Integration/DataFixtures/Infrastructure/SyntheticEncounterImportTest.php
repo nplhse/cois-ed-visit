@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Cois\Plugin\EdVisit\Tests\DataFixtures;
+namespace Cois\Plugin\EdVisit\Tests\Integration\DataFixtures\Infrastructure;
 
 use App\Allocation\Domain\Entity\Hospital;
 use App\Allocation\Infrastructure\Factory\DepartmentFactory;
