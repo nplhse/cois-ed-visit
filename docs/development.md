@@ -1,5 +1,41 @@
 # Development
 
+## Layout
+
+Symfony bundle layout (ADR 037), not the context layout of the application:
+
+| Path | Contents |
+|---|---|
+| `src/` | `Cois\Plugin\EdVisit\…` in the layers `Application`, `Domain`, `Infrastructure`, `UI` (as in `src/Encounter`), bundle class `EdVisitBundle` |
+| `src/Domain/Entity/` | Doctrine mapping (attributes), registered by the bundle |
+| `config/routes.php` | the controllers of `src/UI/Http/Controller/` (attribute routes), imported by the core's plugin route loader |
+| `templates/` | Twig namespace `@EdVisit` |
+| `data-prep/` | the `ed_visit` part of the data preparation tool: schema file, ORBIS MTS profile, schema module `js/ed-visit.js`, local map template and example (read through `EdVisitDataPrepContribution`; not served by AssetMapper) |
+| `src/DataFixtures/`, `config/services_fixtures.php` | synthetic ED data, loaded only in dev, test and demo |
+| `translations/` | translation domain `EdVisit` (EN and DE) |
+| `config/services.php` | services, autowired and autoconfigured |
+| `migrations/` | migrations of the plugin's own tables, namespace `Cois\Plugin\EdVisit\Migrations`, ordered by timestamp with the application's |
+| `assets/`, `assets/controllers/` | AssetMapper path and Stimulus controllers, registered by the bundle |
+| `tests/` | `Cois\Plugin\EdVisit\Tests\…`, run in the application kernel with the plugin's own `phpunit.dist.xml` |
+| `docs/` | documentation of the plugin: [README.md](README.md) |
+
+From the application the plugin uses only the [plugin API](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/plugin-api.md).
+`PluginBoundaryTest`, `PluginIntegrationSurfaceTest` and the plugin's `TranslationKeysTest` check it.
+
+## Tests and checks
+
+The tests and tools run inside a checkout of the application, with the plugin in `plugins/ed-visit`, as in the
+[CI](../.github/workflows/ci.yml). From the plugin folder:
+
+```bash
+make check
+make test
+make test-js
+```
+
+`make help` lists the single checks. The plugin uses test helpers of the application (`App\Tests\Support\…`), which are
+not part of the plugin API.
+
 ## Synthetic data
 
 Implemented in [#1052](https://github.com/nplhse/collaborative-ivena-statistics/issues/1052): development, tests and the demo use generated encounters of synthetic

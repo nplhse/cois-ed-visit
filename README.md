@@ -1,128 +1,117 @@
-# ED visits (`nplhse/cois-ed-visit`)
+# ED Visits for Collaborative IVENA Statistics
 
-Plugin for Collaborative IVENA Statistics with the encounter schema `ed_visit`: emergency department visits with the
-Manchester Triage System (MTS), their matching with IVENA allocations, and the analyses built on them
-([ADR 037](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/037-encounter-case-hub-and-schema-plugins.md), [#1300](https://github.com/nplhse/collaborative-ivena-statistics/issues/1300)). It is a
-Composer package that requires the plugin API of the application (`nplhse/cois-plugin-api`) and ships the Symfony
-bundle `EdVisitBundle` ([ADR 057](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/057-plugins-as-separate-packages.md)).
+**See what happens after the ambulance arrives.**
 
-Source systems such as ORBIS are import profiles of the exchange format `ed_visit`, not plugins of their own.
+[![CI](https://github.com/nplhse/cois-ed-visit/actions/workflows/ci.yml/badge.svg)](https://github.com/nplhse/cois-ed-visit/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/nplhse/cois-ed-visit)](LICENSE.md)
 
-## Contents
+[Collaborative IVENA Statistics](https://github.com/nplhse/collaborative-ivena-statistics) is an open-source platform that analyses how emergency patients are allocated
+to hospitals. This plugin adds the next part: the visit in the emergency department (ED), from triage to discharge or
+admission.
 
-Schema, import, MTS catalog and curation, plausibility, matching with review, swap and validation, visit pages, the
-course in the case file, the admin pages of the catalog, the page with ED visits under Statistics, dimensions and cards
-for the statistics, its part of the data preparation tool (`UI/DataPrep/EdVisitDataPrepContribution`, with its files in
-`data-prep/`), and synthetic ED data (`src/DataFixtures`: the sample data of an installation and
-`app:generate:encounter-files`). Its texts are in its own translation domain `EdVisit`; general labels and labels of
-core data come from the domains of the application.
+![Overview of the ED visits of a hospital: number of visits, admissions, times and visits per month](docs/images/overview.png)
 
-The plugin was developed in the repository of the application until January 2027. Issue numbers in the code, for example
-`#1300`, belong to [that repository](https://github.com/nplhse/collaborative-ivena-statistics/issues).
+*The overview of the ED visits of one hospital. All data in this picture is synthetic.*
 
-## Layout
+## Why this plugin exists
 
-Symfony bundle layout (ADR 037), not the context layout of the application:
+Emergency medical services in many German regions announce patients to hospitals through the system IVENA eHealth. This
+allocation data ends at the hospital door. It does not show how urgent a patient was after triage, how long the
+treatment took or whether the patient was admitted.
 
-| Path | Contents |
-|---|---|
-| `src/` | `Cois\Plugin\EdVisit\…` in the layers `Application`, `Domain`, `Infrastructure`, `UI` (as in `src/Encounter`), bundle class `EdVisitBundle` |
-| `src/Domain/Entity/` | Doctrine mapping (attributes), registered by the bundle |
-| `config/routes.php` | the controllers of `src/UI/Http/Controller/` (attribute routes), imported by the core's plugin route loader |
-| `templates/` | Twig namespace `@EdVisit` |
-| `data-prep/` | the `ed_visit` part of the data preparation tool: schema file, ORBIS MTS profile, schema module `js/ed-visit.js`, local map template and example (read through `EdVisitDataPrepContribution`; not served by AssetMapper) |
-| `src/DataFixtures/`, `config/services_fixtures.php` | synthetic ED data, loaded only in dev, test and demo |
-| `translations/` | translation domain `EdVisit` (EN and DE) |
-| `config/services.php` | services, autowired and autoconfigured |
-| `migrations/` | migrations of the plugin's own tables, namespace `Cois\Plugin\EdVisit\Migrations`, ordered by timestamp with the application's |
-| `assets/`, `assets/controllers/` | AssetMapper path and Stimulus controllers, registered by the bundle |
-| `tests/` | `Cois\Plugin\EdVisit\Tests\…`, run in the application kernel with the plugin's own `phpunit.dist.xml` |
-| `docs/` | documentation of the plugin: [docs/README.md](docs/README.md) |
+Hospitals already record this information, but in a separate system. The plugin brings both together, so a hospital can
+see the whole course of an emergency without documenting anything twice.
 
-From the application the plugin uses only the [plugin API](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/plugin-api.md).
-`PluginBoundaryTest`, `PluginIntegrationSurfaceTest` and the plugin's `TranslationKeysTest` check it.
+## What you can do with it
+
+- **Analyse the ED:** number of visits, arrival routes, triage categories, process times, and discharge or admission.
+- **Follow a single case:** from the allocation to the end of the ED visit, on one page.
+- **Check the links:** see which visit belongs to which allocation, and decide uncertain cases yourself.
+- **Combine both sources:** use the triage and the outcome of a visit in the Analysis Explorer, next to the allocation
+  data.
+- **Look up terms:** a glossary explains the presentations and indicators of the Manchester Triage System (MTS), which
+  many German EDs use to decide how urgently a patient needs treatment.
+
+The analyses describe the visits of one hospital. There is no comparison between hospitals.
+
+## How it works
+
+1. **Prepare:** The hospital exports its ED visits. A tool in the browser checks the file and replaces the case numbers
+   with pseudonyms. This happens on the computer of the hospital.
+2. **Import:** The prepared file is uploaded and checked again.
+3. **Link:** The plugin compares arrival time, age, gender and other features and links visits with allocations. Clear
+   matches are linked automatically, uncertain ones wait for a decision.
+4. **Explore:** The visits appear in the statistics and in the single cases.
+
+A profile for exports of the hospital information system ORBIS is included. Other systems can be connected through the
+documented [exchange format](docs/exchange-format.md).
+
+## Privacy
+
+- The original export and the key for the pseudonyms stay in the hospital.
+- The exchange format has no fields for names, dates of birth or free text.
+- Only people with a permission for the hospital can see its visits. Administrators of the platform have access to all
+  hospitals.
+
+The data is pseudonymised, not anonymised. Each hospital clarifies the legal basis before the first upload. The
+[material for hospitals](docs/governance.md) helps with that.
+
+This repository contains no patient data.
 
 ## Installation
 
-The plugin is not released yet. From `v0.1.0` on, an installation adds it with Composer
-([ADR 061](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/061-application-installations-and-plugins.md)):
+> **Not released yet.** The first version will be `v0.1.0`. The feature is in beta: an administrator enables it for
+> single users.
 
-1. Get the package:
+You need an installation of Collaborative IVENA Statistics, version 0.6 or later. Then run these steps in its directory:
+
+1. Add the plugin:
 
     ```bash
     composer require nplhse/cois-ed-visit
     ```
 
-2. Enable the bundle in `config/bundles.php` of the installation:
+2. Enable it in `config/bundles.php`:
 
     ```php
     Cois\Plugin\EdVisit\EdVisitBundle::class => ['all' => true],
     ```
 
-3. Run the migrations and compile the assets:
+3. Create the tables and build the assets:
 
     ```bash
-    php bin/console doctrine:migrations:migrate
-    php bin/console asset-map:compile
+    composer setup-instance
     ```
 
-4. Check the result with `php bin/console app:plugin:status --strict`.
+4. Check the result:
 
-Without the bundle the application still boots and works: the encounter import offers the other registered
-schemas (or is hidden without any), the data preparation tool lists only their contributions, the conflict page
-shows candidates without a visit link, and the admin menu drops the MTS catalog. The tables stay, with their data.
-Without the bundle no entity maps them, so `doctrine:migrations:diff` and `doctrine:schema:update` propose to
-drop them ([#1372](https://github.com/nplhse/collaborative-ivena-statistics/issues/1372)): remove those statements from a generated migration, or drop the tables on purpose once the data
-is no longer needed.
+    ```bash
+    php bin/console app:plugin:status --strict
+    ```
 
-## Configuration
+**To try it out**, use a demo installation. It fills the plugin with synthetic visits. In a demo that already has data,
+run `php bin/console app:fixtures:load-plugins` after step 3.
 
-The plugin has its own configuration `ed_visit:` (`EdVisitBundle::configure()`). The application sets no value, so
-the defaults below apply. To change a value, create `config/packages/ed_visit.yaml` in the installation; a changed
-matching value applies from the next matching run on, existing links stay. `bin/console config:dump-reference ed_visit`
-shows every key with its limits.
+The plugin works without any configuration. To change how visits are matched, see
+[configuration](docs/configuration.md). Before you update or remove the plugin, read the [upgrade notes](UPGRADE.md).
 
-| Key | Default | Meaning |
-|-----|---------|---------|
-| `matching.auto_accept_threshold` | 0.90 | Score from which a pair becomes an automatic link (ADR 030) |
-| `matching.proposal_threshold` | 0.50 | Score from which a pair is proposed for review; not higher than the automatic threshold |
-| `matching.pass1` | 20 / 45 min, age ±2 | Pass 1 (EMS arrivals): minutes before and after the IVENA arrival, largest age difference |
-| `matching.pass2` | 30 / 90 min, age ±5 | Pass 2 (remaining allocations), same keys as pass 1 |
-| `matching.carry_over_retention_days` | 90 | Days kept match decisions wait for a successful run after a reprocess (ADR 050) |
-| `validation.score_bands` | 0.50, 0.70, 0.90, 0.99 | Lower bounds of the score bands in the validation report, strictly ascending |
-| `validation.sample_size` | 20 | Default sample size per stratum and score band (1–200) |
-| `plausibility.min_observations` | 10 | Observations a cell of the plausibility table needs before it gets learned points (ADR 033) |
-| `plausibility.learning.smoothing` | 1.0 | Laplace pseudo count of the learning job |
-| `plausibility.learning.shrinkage` | 10.0 | Pseudo observations of the seed points |
-| `plausibility.learning.fold` | `alternating_days` | Split of the cross-fitted replay |
+## Documentation
 
-The services read them as the parameters `ed_visit.matching.*`, `ed_visit.validation.*` and
-`ed_visit.plausibility.*`. The upload file retention and the version of the data preparation tool stay in the
-application configuration `app.encounter`.
+| I want to … | Read |
+|---|---|
+| prepare an export | [Exchange format](docs/exchange-format.md) |
+| understand how visits and allocations are linked | [Matching](docs/matching.md) |
+| know what the figures mean | [Statistics and pages](docs/statistics-and-pages.md) |
+| change settings | [Configuration](docs/configuration.md) |
+| work on the code | [Development](docs/development.md) |
 
-## Tests and checks
+The [documentation index](docs/README.md) lists all pages.
 
-The tests and tools run inside a checkout of the application, with the plugin in `plugins/ed-visit`, as in the
-[CI](.github/workflows/ci.yml). From the plugin folder:
+## Contributing
 
-```bash
-make check
-make test
-make test-js
-```
+Bug reports, ideas and pull requests are welcome. Please read the [contribution guidelines](CONTRIBUTING.md) first, and
+report security problems as described in the [security policy](SECURITY.md).
 
-`make help` lists the single checks. The plugin uses test helpers of the application (`App\Tests\Support\…`), which are
-not part of the plugin API.
+## License
 
-## Compatibility
-
-| Plugin version | Plugin API | Application versions |
-|---|---|---|
-| unreleased | ^1.0 | 0.6.0-beta or later, before 1.0 |
-
-Application 0.5 contains the plugin, so the separate package cannot be installed there.
-
-The migrations of the application before 1.0 may still create 15 tables of the plugin. `Version20261206161347` of the
-plugin creates these tables and their reference data when all of them are missing and changes nothing when they exist. It
-stops when only some exist. The plugin therefore works with both kinds of application versions
-([#2755](https://github.com/nplhse/collaborative-ivena-statistics/issues/2755)).
+This plugin is licensed under the MIT License. See [LICENSE.md](LICENSE.md) for details.

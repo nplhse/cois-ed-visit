@@ -18,8 +18,9 @@ These pages describe what only the plugin does (ADR 057, "Docs").
 | [curation-package.md](curation-package.md) | Curation package for the MTS catalog and the plausibility rules |
 | [governance.md](governance.md) | Material for the pilot hospital |
 | [data-preparation.md](data-preparation.md) | What the plugin contributes to the data preparation tool: MTS catalog endpoint, local map format, ORBIS MTS value mapping |
+| [configuration.md](configuration.md) | Settings of the plugin with their defaults |
 | [personal-data.md](personal-data.md) | Tables of the plugin that refer to an account, and their treatment on account removal |
-| [development.md](development.md) | Synthetic data, its generator, fixture purge |
+| [development.md](development.md) | Layout of the code, tests and checks, synthetic data, its generator, fixture purge |
 | [decisions/](decisions/README.md) | Decisions that only concern the plugin |
 
 Decisions: the ADRs of the application ([030](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/030-encounter-allocation-matching.md),
