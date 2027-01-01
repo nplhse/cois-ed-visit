@@ -1,19 +1,32 @@
 # Checks of the plugin, run in a checkout of the application (ADR 057).
-# APP is the folder of the application; inside the application repository it is ../..
+# APP is the folder of the application; with the plugin in plugins/ed-visit of the application it is ../..
 APP ?= ../..
 PHP ?= php
+# The folder of the plugin inside the application. The JavaScript tools need it, because their rules depend on the path.
+PLUGIN = plugins/ed-visit
+JS_FILES = "$(PLUGIN)/{assets,data-prep,tests/JavaScript}/**/*.js"
+JSON_FILES = "$(PLUGIN)/{data-prep,tests/JavaScript,src/Application/Catalog}/**/*.json"
 
 .DEFAULT_GOAL := help
-.PHONY: help test phpstan cs cs-fix check
+.PHONY: help test test-js phpstan psalm rector cs cs-fix twig js js-fix translations check
 
 help: ## Show the targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-10s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-13s %s\n", $$1, $$2}'
 
 test: ## Run the plugin tests in the kernel of the application (PATH_ARG limits them)
 	@APP=$(abspath $(APP)) $(PHP) -d memory_limit=-1 $(APP)/vendor/bin/phpunit -c phpunit.dist.xml $(PATH_ARG)
 
+test-js: ## Run the JavaScript tests
+	@cd $(APP) && node --test "$(PLUGIN)/tests/JavaScript/**/*.test.js"
+
 phpstan: ## Analyse the plugin with PHPStan
 	@APP=$(abspath $(APP)) $(PHP) -d memory_limit=-1 $(APP)/vendor/bin/phpstan analyse -c phpstan.dist.neon --no-progress
+
+psalm: ## Analyse the plugin with Psalm
+	@cd $(APP) && $(PHP) -d memory_limit=-1 vendor/bin/psalm --config=$(PLUGIN)/psalm.xml --no-progress
+
+rector: ## Check for Rector changes without applying them
+	@cd $(APP) && $(PHP) -d memory_limit=-1 vendor/bin/rector process --config=$(PLUGIN)/rector.php --dry-run --no-progress-bar
 
 cs: ## Check the code style with PHP-CS-Fixer
 	@APP=$(abspath $(APP)) $(PHP) $(APP)/vendor/bin/php-cs-fixer fix --dry-run --diff
@@ -21,4 +34,19 @@ cs: ## Check the code style with PHP-CS-Fixer
 cs-fix: ## Fix the code style with PHP-CS-Fixer
 	@APP=$(abspath $(APP)) $(PHP) $(APP)/vendor/bin/php-cs-fixer fix
 
-check: phpstan cs ## Run PHPStan and PHP-CS-Fixer
+twig: ## Lint the Twig templates (syntax and code style)
+	@cd $(APP) && $(PHP) bin/console lint:twig $(PLUGIN)/templates --env=prod
+	@cd $(APP) && $(PHP) vendor/bin/twig-cs-fixer lint $(PLUGIN)/templates
+
+translations: ## Lint the translation files
+	@cd $(APP) && $(PHP) bin/console lint:xliff $(PLUGIN)/translations
+
+js: ## Check the JavaScript with Prettier and ESLint
+	@cd $(APP) && npx --no-install prettier --check $(JS_FILES) $(JSON_FILES)
+	@cd $(APP) && npx --no-install eslint $(PLUGIN)/assets $(PLUGIN)/data-prep/js $(PLUGIN)/tests/JavaScript
+
+js-fix: ## Fix the JavaScript with Prettier and ESLint
+	@cd $(APP) && npx --no-install prettier --write $(JS_FILES) $(JSON_FILES)
+	@cd $(APP) && npx --no-install eslint --fix $(PLUGIN)/assets $(PLUGIN)/data-prep/js $(PLUGIN)/tests/JavaScript
+
+check: phpstan psalm rector cs twig translations js ## Run all checks without the tests

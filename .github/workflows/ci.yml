@@ -1,8 +1,5 @@
-# Plugin CI (ADR 057, "Versions, CI and release order"). Runs only in the plugin's own repository (#2758): GitHub
-# reads workflows from the root .github folder, not from plugins/ed-visit in the application repository.
-# The plugin is tested inside a checkout of the application: the checkout replaces plugins/ed-visit with this
-# repository. The required job uses the latest supported application release; the job against develop is an early
-# warning and may fail.
+# Plugin CI (ADR 057 of the application, "Versions, CI and release order"). The plugin is tested inside a checkout of
+# the application: the checkout replaces plugins/ed-visit with this repository.
 name: CI
 
 on:
@@ -19,23 +16,19 @@ on:
 permissions:
     contents: read
 
+env:
+    # The integration branch of the separation (nplhse/collaborative-ivena-statistics#2757). It becomes develop when the
+    # branch is merged there, and the latest supported release after application 0.6.0, with develop as early warning.
+    APPLICATION_REF: ${{ inputs.application-ref || 'feature/installations' }}
+
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
 jobs:
     tests:
-        name: Plugin against ${{ matrix.application }}
+        name: Plugin checks
         runs-on: ubuntu-latest
-        continue-on-error: ${{ matrix.early-warning }}
-        strategy:
-            fail-fast: false
-            matrix:
-                include:
-                    - application: ${{ inputs.application-ref || 'v0.5.0-beta' }}
-                      early-warning: false
-                    - application: develop
-                      early-warning: true
         env:
             APP_SECRET: ci-test-placeholder-not-for-production
             APP_DEBUG: 0
@@ -58,7 +51,7 @@ jobs:
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   repository: nplhse/collaborative-ivena-statistics
-                  ref: ${{ matrix.application }}
+                  ref: ${{ env.APPLICATION_REF }}
                   persist-credentials: false
 
             - name: Remove the plugin folder of the application
@@ -71,16 +64,27 @@ jobs:
                   persist-credentials: false
 
             - name: Install PHP with extensions
-              uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+              uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
               with:
                   extensions: "intl, mbstring, pdo_pgsql, pgsql, zip"
                   php-version: '8.5'
                   tools: composer:v2
 
+            # The branch of the application still has version 0.5.2-beta, which the plugin refuses. Remove the first line when
+            # the application has version 0.6.0-beta. The update changes only the entry of the plugin in composer.lock.
             - name: Install dependencies
-              uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+              run: |
+                  composer config version 0.6.0-beta
+                  composer update nplhse/cois-ed-visit --no-scripts --no-interaction --no-progress
+
+            - name: Set up Node.js
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
-                  composer-options: --no-scripts
+                  node-version: '24.x'
+                  cache: npm
+
+            - name: Install npm dependencies
+              run: npm ci
 
             - name: Check the Composer metadata of the plugin
               run: composer validate --strict --working-dir=plugins/ed-visit
@@ -96,11 +100,17 @@ jobs:
                   php bin/console importmap:install
                   php bin/console asset-map:compile
 
-            - name: Lint the Twig templates
-              run: php bin/console lint:twig plugins/ed-visit/templates --env=prod
+            # PHPStan reads the dev container, which an installation without Composer scripts does not have yet. The
+            # analysis needs no database.
+            - name: Linters and static analysis
+              run: |
+                  APP_DEBUG=1 php bin/console cache:warmup --env=dev
+                  make --keep-going -C plugins/ed-visit check
+              env:
+                  DATABASE_URL: 'sqlite:///${{ github.workspace }}/var/lint.db'
 
-            - name: PHPStan and PHP-CS-Fixer
-              run: make -C plugins/ed-visit check
+            - name: JavaScript tests
+              run: make -C plugins/ed-visit test-js
 
             - name: Warm the test cache
               run: php bin/console cache:warmup --env=test
