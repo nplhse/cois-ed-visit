@@ -3,7 +3,7 @@
 All notable changes to the ED visit plugin are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The plugin follows
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html); its first release is `v0.1.0` (ADR 057).
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html); its first release is `v0.1.0` (ADR 057 of the application).
 
 ## [Unreleased]
 
@@ -24,6 +24,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The decisions about matching, the MTS catalog, the plausibility table and the carry-over on reprocess are in
+  `docs/decisions/` as ADR 001 to 004. Before, they were ADRs of the application ([#2758](https://github.com/nplhse/collaborative-ivena-statistics/issues/2758)).
 - The plugin has its own repository. The package needs application 0.6.0-beta or later
   ([#2758](https://github.com/nplhse/collaborative-ivena-statistics/issues/2758)).
 - The plugin adds its synthetic ED visits through the event `SampleDataGenerated` of the application, also to an existing

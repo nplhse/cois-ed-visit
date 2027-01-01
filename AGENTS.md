@@ -10,7 +10,7 @@ pull requests, language). This file only adds what is specific to the plugin.
 ## The plugin and the application
 
 - The plugin is a Symfony bundle (`EdVisitBundle`) in a Composer package that requires `nplhse/cois-plugin-api`
-  ([ADR 057](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/057-plugins-as-separate-packages.md)).
+  ([ADR 057 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/057-plugins-as-separate-packages.md)).
 - It uses only the [plugin API](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/plugin-api.md) of the application. `PluginBoundaryTest`,
   `PluginIntegrationSurfaceTest` and the plugin's `TranslationKeysTest` check it. If the plugin needs something that
   is not in the API, ask: the application gets a new hook first, and the test bundle uses it before the plugin does.

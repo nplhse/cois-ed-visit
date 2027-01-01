@@ -29,4 +29,4 @@ is no longer needed.
 
 The plugin is not released yet. `v0.1.0` is the first release as a package of its own. It needs application 0.6.0 or
 later; in application 0.5 the plugin is part of the application. The release follows application 0.6.0
-([ADR 061](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/061-application-installations-and-plugins.md)).
+([ADR 061 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/061-application-installations-and-plugins.md)).

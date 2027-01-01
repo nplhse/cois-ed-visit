@@ -4,7 +4,7 @@
 
 **Status:** agreed design for the pilot ([#1043](https://github.com/nplhse/collaborative-ivena-statistics/issues/1043)); implemented in [#1048](https://github.com/nplhse/collaborative-ivena-statistics/issues/1048) (import) and [#1051](https://github.com/nplhse/collaborative-ivena-statistics/issues/1051) (tool).
 
-Context: [ADR 026](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/026-encounter-data-context-and-exchange-format.md).
+Context: [ADR 026 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/026-encounter-data-context-and-exchange-format.md).
 
 ## File
 
@@ -20,7 +20,7 @@ Context: [ADR 026](https://github.com/nplhse/collaborative-ivena-statistics/blob
 | `schema`, `schema_version` | contract of the file; unknown values reject the file |
 | `profile`, `profile_version` | source profile that produced the file |
 | `tool` | tool version; below the server's minimum version rejects the file |
-| `key_check` | check value of the key file ([ADR 027](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/027-encounter-pseudonym-key.md)) |
+| `key_check` | check value of the key file ([ADR 027 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/027-encounter-pseudonym-key.md)) |
 | `fingerprint` | rule used for `visit_fingerprint`; unknown rules reject the file |
 | `rows` | number of data rows; a mismatch rejects the file |
 
@@ -32,7 +32,7 @@ Timestamps: `YYYY-MM-DDTHH:MM`, Europe/Berlin local time, minute precision.
 
 | Group | Field | Type / values | Required |
 |---|---|---|---|
-| keys | `visit_fingerprint` | hex HMAC of the fingerprint rule input, prefix `ed-visit:v1` ([ADR 029](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/029-encounter-import-lifecycle.md), rule [below](#visit-fingerprint-ed-visitv1)) | yes |
+| keys | `visit_fingerprint` | hex HMAC of the fingerprint rule input, prefix `ed-visit:v1` ([ADR 029 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/029-encounter-import-lifecycle.md), rule [below](#visit-fingerprint-ed-visitv1)) | yes |
 | | `case_key` | hex HMAC pseudonym of the administrative case number, prefix `case:v1`; used only for the suspected-duplicate check, not for grouping or as a key | yes |
 | demographics | `age` | integer 0–130 in years, as the source documents it (0 for infants, ages above 99 kept; [#1981](https://github.com/nplhse/collaborative-ivena-statistics/issues/1981)) | yes |
 | | `gender` | `M`, `F`, `X` | yes |
@@ -89,7 +89,7 @@ Rules:
   the German label (lowercase, umlauts transliterated, other
   characters `_`; the slug is cut at 64 characters before leading and trailing `_` are trimmed, [#1073](https://github.com/nplhse/collaborative-ivena-statistics/issues/1073)),
   for example `Abdominelle Schmerzen bei Erwachsenen` → `abdominelle_schmerzen_bei_erwachsenen`; the
-  server keeps the MTS catalog in the database (ADR 032, [#1082](https://github.com/nplhse/collaborative-ivena-statistics/issues/1082)); the tool loads it from
+  server keeps the MTS catalog in the database (ADR 002, [#1082](https://github.com/nplhse/collaborative-ivena-statistics/issues/1082)); the tool loads it from
   `/data-prep/mts-catalog.json` and falls back to its bundled copy `src/Application/Catalog/mts-de.json`.
   The tool writes the code of the source label, also when the catalog knows it as an alias. The
   server accepts any value matching `^[a-z0-9_]{1,64}$`, stores it unchanged (also when it is an alias code)
@@ -103,7 +103,7 @@ Rules:
 
 ## Visit fingerprint `ed-visit:v1`
 
-Decided in [#1045](https://github.com/nplhse/collaborative-ivena-statistics/issues/1045), see [ADR 029](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/029-encounter-import-lifecycle.md).
+Decided in [#1045](https://github.com/nplhse/collaborative-ivena-statistics/issues/1045), see [ADR 029 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/029-encounter-import-lifecycle.md).
 
 ```
 anchor_source = "assessment" if first assessment contact is set, else "admission"

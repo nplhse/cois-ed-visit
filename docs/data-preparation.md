@@ -5,7 +5,7 @@ describe what the ED visit plugin contributes to it.
 
 ## MTS catalog
 
-`GET /data-prep/mts-catalog.json` ([#1157](https://github.com/nplhse/collaborative-ivena-statistics/issues/1157), [ADR 032](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/032-mts-catalog-as-maintained-data.md))
+`GET /data-prep/mts-catalog.json` ([#1157](https://github.com/nplhse/collaborative-ivena-statistics/issues/1157), [ADR 002](decisions/002-mts-catalog-as-maintained-data.md))
 serves the maintained catalog in the tool's catalog format, with the same rules as `latest.json`: public,
 stateless, `Access-Control-Allow-Origin: *`, `X-Content-Type-Options: nosniff`, `Cache-Control: public,
 max-age=300` and an `ETag`. It only reads the catalog; entries are created by the import, never by this
@@ -26,7 +26,7 @@ endpoint.
   entries are left out: their codes come from hospital exports, nobody has reviewed them yet and the endpoint
   needs no login. The tool lists such codes as new catalog values and writes them as usual. Merged entries are
   not listed; their codes are aliases.
-- `aliases`: alias code → code of a curated target, only aliases that resolve (ADR 032).
+- `aliases`: alias code → code of a curated target, only aliases that resolve (ADR 002).
 
 At start the tool fetches it once (`credentials: 'omit'`, `cache: 'no-store'`, no query) and validates it
 (`parseCatalog()`: format, version, codes `^[a-z0-9_]{1,64}$`). Without a valid answer it uses the bundled

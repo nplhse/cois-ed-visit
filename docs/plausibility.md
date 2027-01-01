@@ -1,7 +1,7 @@
 # Plausibility table
 
-Decided in [ADR 033](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/033-learning-plausibility-table.md) and the
-[ADR 030 amendment](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/030-encounter-allocation-matching.md#amendment-matcher-120)
+Decided in [ADR 003](decisions/003-learning-plausibility-table.md) and the
+[ADR 001 amendment](decisions/001-encounter-allocation-matching.md#amendment-matcher-120)
 ([#1136](https://github.com/nplhse/collaborative-ivena-statistics/issues/1136)); implementation in [#1153](https://github.com/nplhse/collaborative-ivena-statistics/issues/1153) (table and seed), [#1154](https://github.com/nplhse/collaborative-ivena-statistics/issues/1154) (matcher `1.2.0`), [#1155](https://github.com/nplhse/collaborative-ivena-statistics/issues/1155) (learning job) and [#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156)
 (analyses). The table, the seed and the review pages exist since [#1153](https://github.com/nplhse/collaborative-ivena-statistics/issues/1153) (see [Implemented](#implemented-in-1153));
 matcher `1.2.0` reads the active snapshot in pass 2 since [#1154](https://github.com/nplhse/collaborative-ivena-statistics/issues/1154) ([matching](matching.md)); the learning job and its
@@ -60,7 +60,7 @@ report since [#1155](https://github.com/nplhse/collaborative-ivena-statistics/is
   diagrams (`unwohlsein_bei_erwachsenen`, `hautausschlaege` and others) have no rule. The seed needs the clinical
   review in the app before the first activation.
 - **Review pages** as the tool "Plausibility table" under `/tools/encounter-plausibility` (routes
-  `app_tools_encounter_plausibility*`, [ADR 031](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/031-tools-section-and-tool-registry.md)),
+  `app_tools_encounter_plausibility*`, [ADR 031 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/031-tools-section-and-tool-registry.md)),
   listed by `EncounterToolProvider` with the beta badge only for users with `ROLE_ENCOUNTER_CATALOG_REVIEWER` and
   `ROLE_ENCOUNTER_BETA`; the controllers check both roles (`^/tools` itself only needs `ROLE_USER`). Administrators
   also reach it from Admin → Data → MTS catalog:
@@ -106,7 +106,7 @@ created. A large period runs inside the web request; for many hospitals or month
   eligible (a person decided) and counted apart in the report.
 - **Negatives:** the other candidate visits of the same allocation in the pass-2 window (all arrival routes, as
   `MatchPlanner::candidates()` lists them, without reservations). Visits without diagram count for neither side; a pair
-  whose allocation has no PZC adds nothing. Diagram codes are resolved to their canonical code (ADR 032).
+  whose allocation has no PZC adds nothing. Diagram codes are resolved to their canonical code (ADR 002).
 - **Estimate per cell** (`PlausibilityEstimator`), separately for exact rows (one PZC) and fallback rows (one problem
   area of the seed); shares are taken within the row, because the candidates of an allocation share its PZC. For a
   cell with `p` positives and `n` negatives in a row with `P` positives, `N` negatives and `K` distinct diagrams:
@@ -116,7 +116,7 @@ created. A large period runs inside the web request; for many hospitals or month
   curated rule, of an exact cell those of its PZC's area rule (0 without rule).
 - **Minimum** (`min_observations`, the same value as for the lookup): a cell below it gets no learned points; it keeps
   its seed points (source `curated`, counts stored) or is not written. So an exact cell falls back to its area and a
-  fallback cell keeps its seed, as ADR 033 states. Indicator cells are not filled yet (reserved).
+  fallback cell keeps its seed, as ADR 003 states. Indicator cells are not filled yet (reserved).
 - **The draft** starts as the seed of the curated problem areas (same rule as the seed draft), then the estimated
   cells are written on top with source `learned` and their counts. Counts stay internal (Privacy).
 - **Report** (`PlausibilityLearningReport`, stored per hospital in the snapshot): eligible pairs, of which confirmed
@@ -136,7 +136,7 @@ created. A large period runs inside the web request; for many hospitals or month
   they are checked with the report on the trial copy of the pilot data before the first activation.
 - **Effect:** none until a person activates a learned draft. Then, as for any new active snapshot, links and manual
   decisions stay; open proposals and unlinked cases are matched with it on the next run over their allocations
-  (`app:encounter:match`, ADR 030).
+  (`app:encounter:match`, ADR 001).
 
 Measured on the pilot hospital (October 2026, 496 allocations): automatic links 421 (84.9 %) with `1.1.0`,
 453 (91.3 %) with an a-priori bonus of +3 in pass 2, 89.5 % with a table by exact PZC with fallback learned
