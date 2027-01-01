@@ -107,7 +107,7 @@ hospital; check the effect first with `app:encounter:evaluate-matcher --snapshot
 | Deletion of an allocation or encounter import, reprocess of an encounter import (`EncounterMatchDataRemover`) | the arrival days of its allocations and the days around its visits; the import's rows are left out and the run waits 30 s for the deletion to commit |
 | Restore after a rerun or deduplication of an allocation import (`RestoreMatchDecisionsListener`) | the arrival days of the allocations whose decisions were kept, after the restore |
 
-Deleting an allocation import removes the links and manual decisions of its allocations (ADR 001, as ADR 029
+Deleting an allocation import removes the links and manual decisions of its allocations (ADR 001, as ADR 029 of the application
 does for encounter imports). Reprocessing or requeueing it, and the deduplication after an import, carry the manual
 decisions over to the new or kept allocations ([carry-over](#carry-over-on-reprocess)); the next run links the rest
 automatically.

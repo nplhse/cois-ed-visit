@@ -47,7 +47,7 @@ decided (ADR 003). Whether the bonus causes wrong links is judged in the
 
 ## Dimensions in the Analysis Explorer
 
-Implemented in [#2845](https://github.com/nplhse/collaborative-ivena-statistics/issues/2845) (ADR 059). `EdVisitFactSources` describes the view `ed_visit_facts` with one row per ED visit. The
+Implemented in [#2845](https://github.com/nplhse/collaborative-ivena-statistics/issues/2845) (ADR 059 of the application). `EdVisitFactSources` describes the view `ed_visit_facts` with one row per ED visit. The
 application joins it to the allocations through the encounter's assignment and offers the dimensions as rows, columns
 and filters, only for a scope of the user's own hospitals and with `ENCOUNTER_VIEW_AGGREGATES` for this plugin at each of
 them ([encounter fact sources](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/extension-points.md#encounter-fact-sources)).
@@ -76,7 +76,7 @@ them ([encounter fact sources](https://github.com/nplhse/collaborative-ivena-sta
 
 ## Cards on the statistics overview
 
-Implemented in [#2844](https://github.com/nplhse/collaborative-ivena-statistics/issues/2844) (ADR 059). `EdVisitWidgets` describes the cards. The application shows them below "Patients and
+Implemented in [#2844](https://github.com/nplhse/collaborative-ivena-statistics/issues/2844) (ADR 059 of the application). `EdVisitWidgets` describes the cards. The application shows them below "Patients and
 care" when the scope holds only hospitals of the user and the user has `ENCOUNTER_VIEW_AGGREGATES` for this plugin at each
 of them ([statistics widgets](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/extension-points.md#statistics-widgets)). Every count is exact.
 
@@ -126,7 +126,7 @@ without the beta role the page is forbidden. Content tabs (`?tab=`): overview (f
 section arrival and initial assessment: arrival route, MTS categories, top 10 presentations; section after the emergency department:
 disposition, care level; last the data coverage of the period and of all stored data), process times (box plots and table), IVENA link (route × link) and distributions (full
 tables). The page carries no explanatory texts; the definitions are documented here. Every figure belongs to exactly one hospital; the page never adds up
-hospitals and compares with none. Reads: `EncounterOverviewQuery` (`Infrastructure/Query/`, ADR 009)
+hospitals and compares with none. Reads: `EncounterOverviewQuery` (`Infrastructure/Query/`, ADR 009 of the application)
 behind `EncounterOverviewReaderInterface`; shares and ordering: `EncounterOverviewFactory`.
 Statistics depends on these Encounter application contracts (documented partnership,
 [bounded-contexts.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/bounded-contexts.md)); Encounter does not depend on Statistics.
@@ -209,7 +209,7 @@ The card is an excerpt that gives an impression of the ED stay ([#1401](https://
   and a measurement time.
 - **Vitals:** only documented values, at most three per row. With `documented_initial` labelled "documented
   first value"; the note that the time of measurement is not assured is the label's tooltip.
-- **Records of other schemas** (ADR 037, [#1274](https://github.com/nplhse/collaborative-ivena-statistics/issues/1274)): below the blocks, the sections that encounter schemas
+- **Records of other schemas** (ADR 037 of the application, [#1274](https://github.com/nplhse/collaborative-ivena-statistics/issues/1274)): below the blocks, the sections that encounter schemas
   contribute for the linked encounter (`RecordSectionProviderInterface`, tag `encounter.record_section`,
   [extension point](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/extension-points.md#encounter-record-sections)). The card has
   checked `VIEW_CASES` before; each schema adds one query at most.
@@ -266,7 +266,7 @@ the [Explore overview extension point](https://github.com/nplhse/collaborative-i
 
 - `/explore/ed-visits` (`ListVisitHospitalsController`) lists the hospitals whose visits the user may see
   (`VisitListHospitals`: grant action `VIEW_CASES`, also set by `REVIEW`; every hospital with visits for
-  `ROLE_ADMIN`); with exactly one it redirects to its list. There is no list across hospitals (ADR 028).
+  `ROLE_ADMIN`); with exactly one it redirects to its list. There is no list across hospitals (ADR 028 of the application).
 - `/explore/ed-visits/{publicId}` (`ListVisitsController`) needs `VIEW_CASES` on the hospital (403 otherwise).
   The header switches between the user's hospitals.
 - **Period:** like the match review (`from`/`to`, default the month of the latest visit), by the matching

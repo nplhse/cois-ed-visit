@@ -5,7 +5,7 @@
 The tables of the ED visit plugin that refer to an account, and what happens to them when an account is removed. The
 rules and the codes are those of the application's
 [personal data inventory](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/user/personal-data-inventory.md#treatment)
-([ADR 052](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/052-account-removal-by-pseudonymisation-in-place.md)).
+([ADR 052 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/052-account-removal-by-pseudonymisation-in-place.md)).
 
 The plugin declares these foreign keys as person columns of `EdVisitBundle::dataTables()`; the overview of stored
 data for users counts them as encounter decisions, and `app:plugin:status --strict` of the application fails when a

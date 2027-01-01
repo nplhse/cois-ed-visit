@@ -2,7 +2,7 @@
 
 ## Layout
 
-Symfony bundle layout (ADR 037), not the context layout of the application:
+Symfony bundle layout (ADR 037 of the application), not the context layout of the application:
 
 | Path | Contents |
 |---|---|
@@ -76,14 +76,14 @@ Synthetic ED visits for the encounter pilot ([#1052](https://github.com/nplhse/c
 - **Linked visits:** ED admission −5 … +15 min after the IVENA arrival (mostly 0 … +5), first assessment contact 1–15 min later; gender as in IVENA; arrival mode `physician_vehicle` with an emergency physician or by air, otherwise `ambulance` (a fifth of urgency 3 `patient_transport`), mapped to the arrival route as documented in [the encounter README](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/encounter/README.md#population); work accident `1` when IVENA has one; an admission goes to the allocation's department. MTS category follows the urgency.
 - **Other groups** lie on random days of the month with a daily rhythm. Triage, times, disposition, care level and vitals are plausible but coarse (general knowledge, not measured); vitals are `documented_initial` as with the ORBIS profile.
 - **Case numbers** are digits (`9` + `yymm` + counter) in order of admission; fingerprint and case key are computed with the hospital's synthetic key when a row is written.
-- **Reproducible:** one random stream per seed, hospital and month (`encounters`, ADR 022); the order of the given allocations does not matter. No clock access.
+- **Reproducible:** one random stream per seed, hospital and month (`encounters`, ADR 022 of the application); the order of the given allocations does not matter. No clock access.
 
 Two output paths:
 
 - **Database** (`SyntheticEncounterLoader::load()`, `SyntheticEncounterWriter`): one completed import of type `ENCOUNTER` per month, path `synthetic/encounters/seed-<seed>/<hospital public id>/<month>.csv` (no file; the dataset engine sees neither real nor generated allocation data in it), profile `synthetic`. Rows go through the import's row mapper and `insertIfNew()`, so they are stored as an upload would store them. The hospital's key state gets the check value of the synthetic key (`SyntheticEncounterKey`, derived from seed and hospital); a hospital with encounter data under another key, or with a key change in progress, is refused. The writer returns the encounter id with the truth of each visit.
 - **Files** (`app:generate:encounter-files --hospital=<id> --month=YYYY-MM [--seed=] [--output-dir=]`, default `var/encounter-synthetic/<hospital public id>/<month>/`): the key file `encounter-key.json` for the data preparation tool, two overlapping canonical `ed_visit` exports (`SyntheticEncounterExports`: part 1 days 1–20, part 2 from day 11) and `truth.json` (case key, fingerprints, group, true allocation id and noise flags per visit, allocations without visit). Uploaded in order as "Encounter data (beta)", part 2 counts the visits of days 11–20 as known, and a late assessment on those days gets a new fingerprint and is reported as a suspected duplicate.
 
-**Sample data of an installation:** `AddSampleVisits` listens to `SampleDataGenerated` (ADR 061), so `app:fixtures:load` adds the visits after the sample data of the application. For an existing demo, run `app:fixtures:load-plugins`; `doctrine:fixtures:load` alone loads no visits.
+**Sample data of an installation:** `AddSampleVisits` listens to `SampleDataGenerated` (ADR 061 of the application), so `app:fixtures:load` adds the visits after the sample data of the application. For an existing demo, run `app:fixtures:load-plugins`; `doctrine:fixtures:load` alone loads no visits.
 
 - **Hospitals:** the number depends on `FIXTURES_PROFILE`: one with `single` and `minimal`, two with `medium` (default of the development), three with `realistic` and `large` (default of the demo). The first is the hospital of the demo user `foo`, the others have the other sizes, the small one first. The ED statistics show one hospital at a time, so more hospitals would mainly take more time.
 - **Period:** the last twelve calendar months of the event, one import per month. Earlier allocations of a longer period have no visits. The random days of the visits without allocation can lie anywhere in the first month, and a repeat visit up to 36 hours after the last day.

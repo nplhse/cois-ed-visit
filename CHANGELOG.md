@@ -3,7 +3,7 @@
 All notable changes to the ED visit plugin are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The plugin follows
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html); its first release is `v0.1.0` (ADR 057).
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html); its first release is `v0.1.0` (ADR 057 of the application).
 
 ## [Unreleased]
 

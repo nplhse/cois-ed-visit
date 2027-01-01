@@ -16,7 +16,7 @@ as a conflict. It never changes, moves or deletes anything on the target. Change
 the curation in the back office and on the plausibility page.
 
 The pattern follows the reference catalog package
-([ADR 020](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/020-portable-reference-catalog.md)): a versioned file with a checksum,
+([ADR 020 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/020-portable-reference-catalog.md)): a versioned file with a checksum,
 full validation before any write, and a dry run.
 
 ## Commands
@@ -193,6 +193,6 @@ one in the curation and run the import again.
 - [MTS glossary](mts-glossary.md) and [plausibility table](plausibility.md)
 - [ADR 002](decisions/002-mts-catalog-as-maintained-data.md),
   [ADR 003](decisions/003-learning-plausibility-table.md),
-  [ADR 020](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/020-portable-reference-catalog.md)
+  [ADR 020 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/020-portable-reference-catalog.md)
 - [Backup and restore](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/05-operations/backup-restore.md): a package is not a backup
 - [Console commands](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/06-reference/console-commands.md#encounter-curation)

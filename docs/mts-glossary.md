@@ -69,7 +69,7 @@ the links to the data catalog need the participant role.
 - **Visibility.** Definitions are shown to every participant (`^/explore` rule). Counts are shown only
   to users with `VIEW_CASES` or `VIEW_AGGREGATES` on a hospital (`EncounterVoter`), summed over exactly
   those hospitals (`EncounterCountScopeResolver`); administrators with the beta role count all
-  hospitals, as ADR 028 gives them every action. Other hospitals are never counted.
+  hospitals, as ADR 028 of the application gives them every action. Other hospitals are never counted.
 - **What is counted.** Encounters by the initial triage (`mts_category`, `mts_diagram`,
   `mts_indicator`), all key generations, no period filter; retriage values are not counted. Population:
   every stored encounter of the hospitals in scope; encounters without a value are not counted for that

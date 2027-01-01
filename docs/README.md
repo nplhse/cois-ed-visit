@@ -5,7 +5,7 @@ System).
 
 The encounter core of the application (treatment case, keys, grants, import shell, assignment conflicts, data
 preparation tool) is described in the [encounter docs of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/encounter/README.md).
-These pages describe what only the plugin does (ADR 057, "Docs").
+These pages describe what only the plugin does (ADR 057 of the application, "Docs").
 
 | Page | Content |
 |---|---|

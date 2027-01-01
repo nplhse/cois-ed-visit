@@ -60,7 +60,7 @@ report since [#1155](https://github.com/nplhse/collaborative-ivena-statistics/is
   diagrams (`unwohlsein_bei_erwachsenen`, `hautausschlaege` and others) have no rule. The seed needs the clinical
   review in the app before the first activation.
 - **Review pages** as the tool "Plausibility table" under `/tools/encounter-plausibility` (routes
-  `app_tools_encounter_plausibility*`, [ADR 031](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/031-tools-section-and-tool-registry.md)),
+  `app_tools_encounter_plausibility*`, [ADR 031 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/031-tools-section-and-tool-registry.md)),
   listed by `EncounterToolProvider` with the beta badge only for users with `ROLE_ENCOUNTER_CATALOG_REVIEWER` and
   `ROLE_ENCOUNTER_BETA`; the controllers check both roles (`^/tools` itself only needs `ROLE_USER`). Administrators
   also reach it from Admin → Data → MTS catalog:
