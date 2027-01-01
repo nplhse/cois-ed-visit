@@ -101,7 +101,8 @@ The plugin works without any configuration. To change how visits are matched, se
 
 | I want to … | Read |
 |---|---|
-| prepare an export | [Exchange format](docs/exchange-format.md) |
+| know what the plugin adds to the application | [The application and the plugin](docs/application-and-plugin.md) |
+| prepare an export | [Data preparation](docs/data-preparation.md) |
 | understand how visits and allocations are linked | [Matching](docs/matching.md) |
 | know what the figures mean | [ED visits in the statistics](docs/statistics.md) |
 | change settings | [Configuration](docs/configuration.md) |
