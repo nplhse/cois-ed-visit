@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Contract;
 use Cois\Plugin\EdVisit\Application\VisitList\VisitListFilter;
 
 /**
- * Visit list of one hospital (#1178): exactly one row per visit, whatever the number of match candidates.
+ * Visit list of one hospital: exactly one row per visit, whatever the number of match candidates.
  * Callers check VIEW_CASES on the hospital; the hospital is always part of the query.
  */
 interface VisitListReaderInterface
@@ -55,7 +55,7 @@ interface VisitListReaderInterface
     public function visitUids(array $encounterIds): array;
 
     /**
-     * Initial triage by encounter id, for the given encounters that have an ED visit (#1203).
+     * Initial triage by encounter id, for the given encounters that have an ED visit.
      *
      * @param list<int> $encounterIds
      *

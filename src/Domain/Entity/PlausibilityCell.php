@@ -9,13 +9,13 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * A cell of a plausibility snapshot (ADR 033), keyed by the canonical MTS diagram code and a PZC or a problem area.
+ * A cell of a plausibility snapshot (ADR 003), keyed by the canonical MTS diagram code and a PZC or a problem area.
  *
  * - an exact PZC (exact cell; with an MTS indicator: indicator cell, reserved and not read for the bonus), or
  * - the code of a problem area (fallback cell).
  *
  * Points are 0 … +3, never negative. Positives and negatives are the learning job's counts over all hospitals; they
- * decide whether an exact cell has enough observations and are never shown on a page (ADR 033, Privacy). Not audited:
+ * decide whether an exact cell has enough observations and are never shown on a page (ADR 003, Privacy). Not audited:
  * written in bulk while the snapshot is a draft.
  *
  * The constructor states the invariants of a cell (the check constraints of the table say the same). The rows are
@@ -34,7 +34,7 @@ class PlausibilityCell
 {
     public const int MIN_POINTS = 0;
 
-    /** Cap of the bonus (ADR 033). */
+    /** Cap of the bonus (ADR 003). */
     public const int MAX_POINTS = 3;
 
     #[ORM\Id]
@@ -55,7 +55,7 @@ class PlausibilityCell
     #[ORM\Column(length: 64)]
     private string $diagramCode;
 
-    /** Reserved finer level (ADR 033); the matcher does not read indicator cells. */
+    /** Reserved finer level (ADR 003); the matcher does not read indicator cells. */
     #[ORM\Column(length: 64, nullable: true)]
     private ?string $indicatorCode;
 

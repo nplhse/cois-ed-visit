@@ -21,9 +21,9 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * Detail page of one ED visit (#1178), independent of IVENA: works with and without an allocation link.
- * Needs VIEW_CASES on the visit's hospital (ADR 028). Open proposals are review information and are read
- * only with REVIEW; nothing is decided here.
+ * Detail page of one ED visit, independent of IVENA: works with and without an allocation link.
+ * Needs VIEW_CASES on the visit's hospital (ADR 028 of the application). Open proposals are review information and are
+ * read only with REVIEW; nothing is decided here.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]
 final class ShowVisitController extends AbstractController
@@ -54,7 +54,7 @@ final class ShowVisitController extends AbstractController
             'hospital' => $hospital,
             'course' => $this->factory->forEncounter($encounter, $link),
             'proposals' => $showProposals ? $this->reader->openProposalsOfVisit($encounter) : [],
-            // The sections of other plugins only with their grant (#2900).
+            // The sections of other plugins only with their grant.
             'record_sections' => $this->recordSections->visibleSections((int) $encounter->getId(), (int) $hospital->getId()),
         ]);
     }

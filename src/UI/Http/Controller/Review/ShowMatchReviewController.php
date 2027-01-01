@@ -23,7 +23,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Pagination\PaginatorInterface;
 
 /**
- * Worklist of the match review (#1054), laid out like the indication review worklist: one DataTable with
+ * Worklist of the match review, laid out like the indication review worklist: one DataTable with
  * three tabs (open, without proposal, done) and their counts, "start review" in the page header, and the
  * period and the segment's filter in a filter drawer. The counts with denominators live on the overview
  * page, unlinked visits on their own page.

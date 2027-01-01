@@ -10,7 +10,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\ArrivalRoute;
 use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 
 /**
- * Read model of the match review (ADR 030, #1054): counts with denominators and the review lists of one
+ * Read model of the match review (ADR 001): counts with denominators and the review lists of one
  * hospital and period.
  */
 interface MatchReviewReaderInterface
@@ -72,7 +72,7 @@ interface MatchReviewReaderInterface
     public function countAllocationsWithoutProposal(int $hospitalId, ReviewPeriod $period): int;
 
     /**
-     * Progress of the worklist (#1402): the period's allocations and those decided, that is linked automatically or by
+     * Progress of the worklist: the period's allocations and those decided, that is linked automatically or by
      * confirmation, or without link and open proposal after a person rejected a pair. Open proposals, conflicts and
      * allocations without proposal that nobody rejected are not decided.
      *
@@ -98,7 +98,7 @@ interface MatchReviewReaderInterface
 
     /**
      * Optional context for unclear cases: IVENA urgency and normalized indication of the allocation, MTS
-     * category, diagram and indicator of the visits. None of these is a matching feature (ADR 030).
+     * category, diagram and indicator of the visits. None of these is a matching feature (ADR 001).
      *
      * @param list<int> $encounterIds
      *

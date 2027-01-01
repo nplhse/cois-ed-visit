@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\UI\Review;
 
 /**
- * Columns of the data pool tables on the entry page of the match review and of the validation (#1402): one row
+ * Columns of the data pool tables on the entry page of the match review and of the validation: one row
  * per hospital the user may review. The sort keys are the single source for the controller.
  */
 final class ReviewPoolColumns

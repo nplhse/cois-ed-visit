@@ -29,9 +29,9 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The production matcher (1.2.0, without plausibility snapshot) against the database (ADR 030, #1053): stored explanation, reruns, manual decisions,
- * conflicts, deletion and the triggers. Every visit scores 9 points against an allocation at its
- * arrival time unless stated otherwise (score 512 / 528 = 0.9697).
+ * The production matcher (1.2.0, without plausibility snapshot) against the database (ADR 001): stored explanation,
+ * reruns, manual decisions, conflicts, deletion and the triggers. Every visit scores 9 points against an allocation at
+ * its arrival time unless stated otherwise (score 512 / 528 = 0.9697).
  */
 #[ResetDatabase]
 final class EncounterMatcherTest extends KernelTestCase
@@ -253,7 +253,8 @@ final class EncounterMatcherTest extends KernelTestCase
         $ed = $this->encounterImport($hospital, 'ED');
         $a = $this->allocationAt($hospital, $ivena, '10:00');
         $v = $this->visitAt($hospital, $ed, '10:05');
-        // A–V was confirmed before V's times changed on a reprocess (ADR 050): now a proposal marked "previously confirmed".
+        // A–V was confirmed before V's times changed on a reprocess (ADR 004): now a proposal marked "previously
+        // confirmed".
         $this->encounterEntityManager()->getConnection()->executeStatement(
             "INSERT INTO encounter_match (hospital_id, allocation_id, encounter_id, status, conflict, score, points, contributions, pass, matcher_version, time_anchor, time_difference_minutes, previously_confirmed, decided_by_id, decided_at, created_at, plausibility_decisive)
              VALUES (?, ?, ?, 'proposed', false, 0.9697, 9, '{}', 1, '1.2.0', 'admission', 5, true, ?, '2026-11-12 09:30:00', '2026-11-12 09:00:00', false)",

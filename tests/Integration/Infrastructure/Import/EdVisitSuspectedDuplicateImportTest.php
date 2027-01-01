@@ -14,8 +14,8 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Suspected duplicates of ED visits through the import run (ADR 029): a new visit of a known case within 15 minutes of
- * an earlier visit is reported, never merged. Moved from the core EncounterImportRunTest (#2714).
+ * Suspected duplicates of ED visits through the import run (ADR 029 of the application): a new visit of a known case
+ * within 15 minutes of an earlier visit is reported, never merged. Moved from the core EncounterImportRunTest.
  */
 #[ResetDatabase]
 final class EdVisitSuspectedDuplicateImportTest extends KernelTestCase

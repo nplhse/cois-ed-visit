@@ -15,7 +15,7 @@ use Cois\Plugin\EdVisit\Infrastructure\Query\MatchReviewQuery;
 
 /**
  * Loads what the swap planner compares and returns the swap proposals whose allocation (A) arrives in
- * the given range (#1054).
+ * the given range.
  *
  * The other allocation of a chain (B) and the visits may lie outside the range: allocations are read with
  * a margin of one review window, visits with two.

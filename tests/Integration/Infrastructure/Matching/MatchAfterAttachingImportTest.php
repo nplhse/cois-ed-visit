@@ -22,7 +22,7 @@ use Symfony\Component\Messenger\Event\SendMessageToTransportsEvent;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The matcher runs after imports that change ED visits (MatchAfterImportListener, EncounterMatchDataRemover, ADR 030),
+ * The matcher runs after imports that change ED visits (MatchAfterImportListener, EncounterMatchDataRemover, ADR 001),
  * not after an import of an attaching schema: a stay of the test bundle `inpatient_stay` adds no encounter, and
  * deleting stays frees no hospital-day. Hospital H has the ED visits A, B and C of InpatientStayPoc; the stay file is
  * InpatientStayPoc::stays().

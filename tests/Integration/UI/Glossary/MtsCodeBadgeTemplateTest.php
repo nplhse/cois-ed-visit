@@ -8,7 +8,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Twig\Environment;
 
 /**
- * The code badge of the MTS glossary (#1509) adds break opportunities after underscores with `raw`, so the code itself
+ * The code badge of the MTS glossary adds break opportunities after underscores with `raw`, so the code itself
  * must be escaped first: codes come from imported visits too.
  */
 final class MtsCodeBadgeTemplateTest extends KernelTestCase

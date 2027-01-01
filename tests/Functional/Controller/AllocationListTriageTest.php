@@ -31,7 +31,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Triage columns of the Explore allocation list (#1203): category, diagram and indicator, picked on purpose and loaded
+ * Triage columns of the Explore allocation list: category, diagram and indicator, picked on purpose and loaded
  * after the page. Hospital A grants the user VIEW_CASES, hospital B does not; both have an ED visit linked to an
  * allocation. Each encounter id is checked by its own hospital, so asking for B's encounter returns nothing.
  */

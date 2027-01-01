@@ -15,7 +15,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * Deletes a curated problem area (ADR 033); its codes then belong to no area. Rebuilds the seed draft snapshot.
+ * Deletes a curated problem area (ADR 003); its codes then belong to no area. Rebuilds the seed draft snapshot.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]
 #[IsGranted('ROLE_ENCOUNTER_CATALOG_REVIEWER')]

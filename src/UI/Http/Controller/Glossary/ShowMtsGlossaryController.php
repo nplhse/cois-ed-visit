@@ -12,10 +12,10 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * MTS glossary in the help (#1056): categories, presentation diagrams and indicators. Definitions for
- * every registered user (`^/help/glossary` access rule, #1541); counts only for users with encounter access, for
- * their hospitals (ADR 028). Each section links to the catalog variables that store its codes, if the user may
- * open the data catalog and see them (#1507).
+ * MTS glossary in the help: categories, presentation diagrams and indicators. Definitions for
+ * every registered user (`^/help/glossary` access rule); counts only for users with encounter access, for
+ * their hospitals (ADR 028 of the application). Each section links to the catalog variables that store its codes, if
+ * the user may open the data catalog and see them.
  */
 #[IsGranted('ROLE_USER')]
 final class ShowMtsGlossaryController extends AbstractController

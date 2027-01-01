@@ -10,7 +10,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogStatus;
 use Doctrine\DBAL\Connection;
 
 /**
- * Reads the MTS catalog tables (ADR 032) for MtsCatalog.
+ * Reads the MTS catalog tables (ADR 002) for MtsCatalog.
  */
 final readonly class MtsCatalogQuery implements MtsCatalogReaderInterface
 {

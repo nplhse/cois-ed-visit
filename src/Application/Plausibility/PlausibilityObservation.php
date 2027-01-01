@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Plausibility;
 
 /**
- * One eligible pair of the learning job (ADR 033) with the other candidates of its allocation: the allocation's PZC,
+ * One eligible pair of the learning job (ADR 003) with the other candidates of its allocation: the allocation's PZC,
  * the canonical MTS diagram of the partner visit (positive) and those of the other candidate visits in the pass-2
  * window (negatives). Visits without a diagram are left out of the negatives; a partner without one adds no positive.
  */

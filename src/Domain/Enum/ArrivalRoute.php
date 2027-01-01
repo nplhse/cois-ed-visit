@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Domain\Enum;
 
 /**
- * Documented arrival route of an ED visit, derived from the arrival mode (#1047).
+ * Documented arrival route of an ED visit, derived from the arrival mode.
  *
- * Separate from the IVENA link status: a missing link says nothing about the arrival route (ADR 026).
+ * Separate from the IVENA link status: a missing link says nothing about the arrival route (ADR 026 of the
+ * application).
  */
 enum ArrivalRoute: string
 {

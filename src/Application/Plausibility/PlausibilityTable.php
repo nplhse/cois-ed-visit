@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Domain\Entity\PlausibilityCell;
 use Cois\Plugin\EdVisit\Domain\Enum\PlausibilityCellSource;
 
 /**
- * The cells and PZC → problem-area memberships of one snapshot in memory, with the lookup rule of ADR 033:
+ * The cells and PZC → problem-area memberships of one snapshot in memory, with the lookup rule of ADR 003:
  *
  * 1. the exact cell (PZC × diagram) if it has at least the minimum number of observations (positives + negatives),
  * 2. otherwise the fallback cell of the PZC's problem area × diagram,

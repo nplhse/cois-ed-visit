@@ -12,7 +12,7 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Messenger\MessageBusInterface;
 
 /**
- * After a successful run of an allocation import, restores the decisions kept before it (ADR 050, #2108), then
+ * After a successful run of an allocation import, restores the decisions kept before it (ADR 004), then
  * queues the matcher run for the days of the removed allocations; MatchAfterImportListener queues the one for the
  * new allocations. Runs before it (priority), so the matcher finds the restored decisions in place.
  *

@@ -10,8 +10,8 @@ use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 
 /**
  * Hospital course of one ED visit: triage, process times, disposition and initial vitals, with the link
- * origin when the visit has an effective link. Shown as the case card of an allocation (#1055, always with
- * a link) and on the visit detail page (#1178, link optional).
+ * origin when the visit has an effective link. Shown as the case card of an allocation (always with
+ * a link) and on the visit detail page (link optional).
  *
  * Vitals with the reference `documented_initial` are documented first values without an assured time
  * reference: `vitalsOnTimeline` is false and they never appear on the timeline. Only

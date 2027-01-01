@@ -9,7 +9,7 @@ use Cois\Plugin\EdVisit\Application\Review\SwapProposal;
 /**
  * @psalm-api Read by the validation templates.
  *
- * How a validation verdict would link an allocation and a visit (#1057), see {@see ValidationLinkPlanner}:
+ * How a validation verdict would link an allocation and a visit, see {@see ValidationLinkPlanner}:
  *
  * - `confirm`: confirm the pair (a link the allocation had to another visit is rejected, as a review "change")
  * - `swap`: apply the review's swap proposal of `allocationId`, which links the pair

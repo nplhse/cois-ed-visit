@@ -10,9 +10,9 @@ use Cois\Plugin\EdVisit\Domain\Enum\Disposition;
 use Cois\Plugin\EdVisit\Domain\Enum\MtsCategory;
 
 /**
- * Filters of the visit list of one hospital (#1178). `includeProposals` is true only for callers that checked
+ * Filters of the visit list of one hospital. `includeProposals` is true only for callers that checked
  * REVIEW on the hospital; without it `Pending` is never a state and a `Pending` filter is dropped. With `importId`
- * the list holds the visits of that import of the hospital and the period does not apply (#1413).
+ * the list holds the visits of that import of the hospital and the period does not apply.
  */
 final readonly class VisitListFilter
 {

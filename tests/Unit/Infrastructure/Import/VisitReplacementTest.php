@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Infrastructure\Import\VisitReplacement;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Which visits of an `ed_visit` reprocess count as "the same" visit with a changed fingerprint (ADR 050, E5): exactly
+ * Which visits of an `ed_visit` reprocess count as "the same" visit with a changed fingerprint (ADR 004): exactly
  * one visit of a case key left the file and exactly one new row with it arrived.
  */
 final class VisitReplacementTest extends TestCase

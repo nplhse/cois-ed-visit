@@ -8,7 +8,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * The problem area of a PZC in one snapshot (ADR 033), copied from the curated areas when the snapshot is built, so the
+ * The problem area of a PZC in one snapshot (ADR 003), copied from the curated areas when the snapshot is built, so the
  * fallback lookup of an active snapshot never changes when the areas are edited. Not audited: written in bulk while
  * the snapshot is a draft.
  *

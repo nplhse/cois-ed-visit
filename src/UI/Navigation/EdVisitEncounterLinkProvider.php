@@ -9,7 +9,7 @@ use Cois\Plugin\EdVisit\Application\Contract\VisitListReaderInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
- * Links encounters with an ED visit to the visit page (assignment conflicts, #1300).
+ * Links encounters with an ED visit to the visit page (assignment conflicts).
  */
 final readonly class EdVisitEncounterLinkProvider implements EncounterLinkProviderInterface
 {

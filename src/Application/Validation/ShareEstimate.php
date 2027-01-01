@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Validation;
 /**
  * @psalm-api Read by the validation templates and the evaluation command.
  *
- * Observed share x / n with its Wilson score interval at 95 % (#1057). With few judged items the interval
+ * Observed share x / n with its Wilson score interval at 95 %. With few judged items the interval
  * is wide; it is what the report shows next to the share instead of a bare percentage.
  */
 final readonly class ShareEstimate

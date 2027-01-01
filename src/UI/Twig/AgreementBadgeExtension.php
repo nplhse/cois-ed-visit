@@ -8,10 +8,10 @@ use Cois\Plugin\EdVisit\Application\Matching\MatchingSettings;
 use Cois\Plugin\EdVisit\Application\Validation\ScoreBands;
 
 /**
- * Colour of an agreement badge (#1401), from the matcher's thresholds and the validation's score bands:
+ * Colour of an agreement badge, from the matcher's thresholds and the validation's score bands:
  * below the proposal threshold red, proposals orange and, from the first band bound between both thresholds,
  * yellow, from the auto-accept threshold green. Display only: the score is a ranking, not a probability
- * (ADR 030).
+ * (ADR 001).
  */
 final readonly class AgreementBadgeExtension
 {

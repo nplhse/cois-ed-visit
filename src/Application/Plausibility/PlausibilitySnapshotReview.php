@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Plausibility;
 use Cois\Plugin\EdVisit\Domain\Entity\PlausibilitySnapshot;
 
 /**
- * What a reviewer sees of a snapshot before activating it (ADR 033, Privacy): per problem area its PZC codes and the
+ * What a reviewer sees of a snapshot before activating it (ADR 003, Privacy): per problem area its PZC codes and the
  * points and source of its fallback cells, and the change against the active snapshot; per PZC × diagram the
  * effective bonus (lookup rule, so a learned exact value shows only for cells with enough observations) where it
  * differs from the active snapshot. No counts, totals or rates.

@@ -8,7 +8,7 @@ use Doctrine\DBAL\Connection;
 
 /**
  * Test fixtures that persist effective EncounterMatch rows directly (without the matcher or the match decider)
- * call this afterwards, so that `encounter.allocation_id` (#1300) says the same as the ED matching history,
+ * call this afterwards, so that `encounter.allocation_id` says the same as the ED matching history,
  * as the production write paths guarantee.
  */
 final class EffectiveAssignments

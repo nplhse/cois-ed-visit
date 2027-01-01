@@ -12,7 +12,7 @@ use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
- * The raw catalog rows `MtsCatalogQuery` reads for `MtsCatalog` (ADR 032, #1942). How `MtsCatalog` resolves codes is
+ * The raw catalog rows `MtsCatalogQuery` reads for `MtsCatalog` (ADR 002). How `MtsCatalog` resolves codes is
  * in `MtsCatalogTest`; the endpoint of the data preparation tool in `MtsCatalogForDataPrepControllerTest`.
  *
  * The seeded catalog (40 diagrams, 70 indicators) is removed first, so the fixture is the whole catalog:

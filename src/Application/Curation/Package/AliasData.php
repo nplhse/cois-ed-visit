@@ -9,7 +9,7 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * Another spelling of a curated entry of the same kind (ADR 032). A former merge travels as its alias only, so the old
+ * Another spelling of a curated entry of the same kind (ADR 002). A former merge travels as its alias only, so the old
  * code resolves the same way on the target.
  */
 final readonly class AliasData

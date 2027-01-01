@@ -8,7 +8,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 
 /**
- * The last carry-over of match decisions of an import for its detail page (ADR 050, #2108).
+ * The last carry-over of match decisions of an import for its detail page (ADR 004).
  */
 final readonly class MatchCarryOverReportQuery
 {

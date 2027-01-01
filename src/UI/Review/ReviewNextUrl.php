@@ -10,7 +10,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * Where the review continues after "skip" or a decision: the next allocation of the segment, or the
- * segment's list when none is left (#1054).
+ * segment's list when none is left.
  */
 final readonly class ReviewNextUrl
 {

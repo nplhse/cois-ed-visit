@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Infrastructure\Matching\CarryOver;
 use Symfony\Contracts\Service\ResetInterface;
 
 /**
- * Allocation imports whose rerun cleanup runs in this process right now (ADR 050): the snapshot marks the import
+ * Allocation imports whose rerun cleanup runs in this process right now (ADR 004): the snapshot marks the import
  * before the data removers run, and EncounterMatchDataRemover then queues no matcher run, because the restore after
  * the run queues it. Deleting an import never marks it.
  *

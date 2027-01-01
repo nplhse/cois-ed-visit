@@ -33,7 +33,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Visit list (#1178) of hospital A on 12 October 2026:
+ * Visit list of hospital A on 12 October 2026:
  * - A1 09:00, two open proposals and one rejected pair,
  * - A2 10:00, linked automatically and one rejected pair,
  * - A3 11:00, only a rejected pair, self-referral,

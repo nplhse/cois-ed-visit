@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * One match validation item of an allocation (with or without verdict), kept before a rerun of its import removed
- * it by cascade (ADR 050, #2108). Holds the allocation's carry-over key instead of the allocation and otherwise the
+ * it by cascade (ADR 004). Holds the allocation's carry-over key instead of the allocation and otherwise the
  * columns of `encounter_validation_item`, so the restore can write the same item for the new allocation with the
  * same key, in the same sample and position.
  *

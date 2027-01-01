@@ -13,7 +13,7 @@ use Cois\Plugin\EdVisit\Infrastructure\Persistence\EncounterInsertStatement;
 
 /**
  * The ED part of the tests with two database sessions: the visit both sessions write and the production insert
- * statements on the plain `pgsql` session. Moved from the core TwoSessionEncounterFixtures (#2714). Needs
+ * statements on the plain `pgsql` session. Moved from the core TwoSessionEncounterFixtures. Needs
  * TwoSessionEncounterFixtures; call removeEdVisitsOfTwoSessionFixture() before removeTwoSessionFixture().
  */
 trait EdVisitTwoSessionFixtures
@@ -46,7 +46,7 @@ trait EdVisitTwoSessionFixtures
     }
 
     /**
-     * The core writer's insert of the race visit's encounter (#2885) for the plain sessions of the race tests.
+     * The core writer's insert of the race visit's encounter for the plain sessions of the race tests.
      *
      * @return array{string, list<string>} SQL and its values
      */

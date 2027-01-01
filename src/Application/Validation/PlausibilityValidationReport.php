@@ -10,11 +10,11 @@ use Cois\Plugin\EdVisit\Domain\Enum\ValidationVerdict;
 /**
  * @psalm-api Read by the validation overview template.
  *
- * Verdicts on sampled pairs by matcher version, plausibility snapshot and whether the bonus was decisive (#1156,
- * ADR 030 amendment, ADR 033). Pure.
+ * Verdicts on sampled pairs by matcher version, plausibility snapshot and whether the bonus was decisive
+ * (ADR 001 amendment, ADR 003). Pure.
  *
- * A group is one matcher version (of the pair as sampled, else of its sample) and one of: not recorded (drawn before
- * #1156, nothing is guessed), no snapshot (pass 1, versions before 1.2.0, no active snapshot), a snapshot whose bonus
+ * A group is one matcher version (of the pair as sampled, else of its sample) and one of: not recorded (older
+ * samples, nothing is guessed), no snapshot (pass 1, versions before 1.2.0, no active snapshot), a snapshot whose bonus
  * did not decide the pair, or a snapshot whose bonus decided it. Within a group each pair stratum (automatic link, proposal) is one row counted as in
  * {@see ValidationReport}, without score bands, population or weighting: samples can overlap, and the point is to set
  * the bonus-decided pairs against the rest. Unlinked cases have no pair and stay out.

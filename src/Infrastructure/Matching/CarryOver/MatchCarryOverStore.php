@@ -10,7 +10,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 
 /**
- * SQL of the carry-over of match decisions and validation items (ADR 050, #2108): keeps the manual decisions and
+ * SQL of the carry-over of match decisions and validation items (ADR 004): keeps the manual decisions and
  * the match validation items of an allocation import before its rerun removes them (`encounter_match_carry_over`,
  * `encounter_match_carry_over_item`, `encounter_match_carry_over_validation_item`), finds the new allocations with
  * the same carry-over key (AllocationIdentityKey) and stores the report of the restore.
@@ -27,7 +27,7 @@ final readonly class MatchCarryOverStore
 
     /**
      * Keeps the manual decisions of the import's allocations, or of the given allocations (of other imports, which
-     * the deduplication after this import is about to delete, E6), in the carry-over of the import. A carry-over that
+     * the deduplication after this import is about to delete), in the carry-over of the import. A carry-over that
      * is still pending (an earlier attempt failed, or a rerun and a deduplication in one run) is added to: an entry is
      * only replaced by a decision on the same key and encounter that exists now. A restored carry-over starts again.
      *

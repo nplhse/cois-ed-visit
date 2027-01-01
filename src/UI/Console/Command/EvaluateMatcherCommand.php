@@ -25,7 +25,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
  * Replays the matcher on the stored allocations and visits of one hospital and period with changed
- * thresholds or points, and compares the result with the reviewers' verdicts or a synthetic truth (#1057).
+ * thresholds or points, and compares the result with the reviewers' verdicts or a synthetic truth.
  * Read-only: it writes no link, so it serves to check weights and thresholds before a new matcher version
  * is introduced.
  *
@@ -176,7 +176,7 @@ final readonly class EvaluateMatcherCommand
             ]]);
         }
 
-        $io->note('Nothing was written. The score stays an agreement until it is calibrated (ADR 030).');
+        $io->note('Nothing was written. The score stays an agreement until it is calibrated (ADR 001).');
 
         return Command::SUCCESS;
     }

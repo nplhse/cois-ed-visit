@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Plausibility;
 
 /**
- * The plausibility table one matcher run reads (ADR 033): the cells of one snapshot, usually the active one, and the
- * rule that resolves a stored MTS diagram code to its canonical code (ADR 032). Without a table the bonus is 0 and no
+ * The plausibility table one matcher run reads (ADR 003): the cells of one snapshot, usually the active one, and the
+ * rule that resolves a stored MTS diagram code to its canonical code (ADR 002). Without a table the bonus is 0 and no
  * snapshot is recorded. Pure once built, so the matcher stays testable without a database.
  */
 final readonly class PlausibilityBonus

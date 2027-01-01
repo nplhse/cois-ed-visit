@@ -6,7 +6,7 @@ namespace Cois\Plugin\EdVisit\Application\Overview;
 
 /**
  * One count of the encounter overview with its share of a stated denominator. The overview shows the figures of the
- * viewer's own hospitals exactly (#2876); a count of 0 has no share.
+ * viewer's own hospitals exactly; a count of 0 has no share.
  */
 final readonly class OverviewCount
 {

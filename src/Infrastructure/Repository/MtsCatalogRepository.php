@@ -18,7 +18,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * Lookups over the MTS catalog entities (diagram, indicator, alias, assignment; ADR 032).
+ * Lookups over the MTS catalog entities (diagram, indicator, alias, assignment; ADR 002).
  */
 final readonly class MtsCatalogRepository implements MtsCatalogRepositoryInterface
 {

@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * Initial Manchester Triage System assessment (`mts_*`, `pain_score`). Diagram and indicator are
- * codes of the MTS catalog; the catalog itself is finalised with the import (#1048).
+ * codes of the MTS catalog; the catalog itself is finalised with the import.
  */
 #[ORM\Embeddable]
 class Triage

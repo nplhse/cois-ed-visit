@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * One manual decision (`confirmed` or `rejected`) of an allocation, kept before a rerun of its import removed it
- * (ADR 050, #2108). Instead of the allocation it holds the carry-over key (`AllocationIdentityKey`: hospital of the
+ * (ADR 004). Instead of the allocation it holds the carry-over key (`AllocationIdentityKey`: hospital of the
  * carry-over, `case_id_hash`, event fingerprint) and otherwise the columns of the encounter_match row, so the
  * restore can write the same decision for the new allocation with the same key.
  *

@@ -13,7 +13,7 @@ use Cois\Plugin\EdVisit\EdVisitBundle;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 /**
- * Hospitals whose visit list (#1178) the user may open: grant action VIEW_CASES (also set by REVIEW), or every
+ * Hospitals whose visit list the user may open: grant action VIEW_CASES (also set by REVIEW), or every
  * hospital with visits for ROLE_ADMIN, mirroring EncounterVoter::VIEW_CASES. Each list page still checks the
  * voter; this only fills the hospital choice.
  */

@@ -11,7 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Clock\Clock;
 
 /**
- * Common fields of an MTS diagram or indicator (ADR 032).
+ * Common fields of an MTS diagram or indicator (ADR 002).
  *
  * The code is derived once from the German name when the entry is created and never changes afterwards, even when
  * the German name is corrected: encounters store it as a plain code. Status `merged` is set and cleared only by

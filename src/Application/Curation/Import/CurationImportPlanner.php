@@ -15,7 +15,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogKind;
 use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogStatus;
 
 /**
- * Compares a valid package with this instance by business key (#1198). The import only adds: a row the target lacks
+ * Compares a valid package with this instance by business key. The import only adds: a row the target lacks
  * is new, an identical row is unchanged, any difference is a conflict. Rows only the target has are kept and not
  * reported.
  *

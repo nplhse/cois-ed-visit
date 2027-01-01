@@ -12,7 +12,7 @@ use Cois\Plugin\EdVisit\Application\Review\SwapProposal;
 use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 
 /**
- * Decides how a validation verdict links allocation A and visit V (#1057), on the links as they are now.
+ * Decides how a validation verdict links allocation A and visit V, on the links as they are now.
  *
  * A link is never moved silently:
  * - V linked to another allocation C: only the review's swap proposal of C that hands V to A applies
@@ -21,7 +21,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
  *   from X to V applies; otherwise refused, decide in A's review.
  * - Otherwise the pair is confirmed; a pair confirmed already needs nothing.
  *
- * Swaps are the review's (ADR 030, {@see SwapProposal}): automatic links only, a confirmed link stays.
+ * Swaps are the review's (ADR 001, {@see SwapProposal}): automatic links only, a confirmed link stays.
  */
 final readonly class ValidationLinkPlanner
 {

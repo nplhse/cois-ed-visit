@@ -9,7 +9,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogKind;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * An MTS indicator of the catalog (ADR 032). Encounters store its code as a plain string, without a foreign key.
+ * An MTS indicator of the catalog (ADR 002). Encounters store its code as a plain string, without a foreign key.
  */
 #[Audit\Audited]
 #[ORM\Entity]

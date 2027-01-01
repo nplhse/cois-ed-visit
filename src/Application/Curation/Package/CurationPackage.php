@@ -9,7 +9,7 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * The curated MTS catalog and plausibility problem areas of one instance (#1198, ADR 032, ADR 033).
+ * The curated MTS catalog and plausibility problem areas of one instance (ADR 002, ADR 003).
  *
  * Field rules run in the default group; package rules (unique codes, references, counts, checksum) run in the group
  * "package" once the fields are valid.

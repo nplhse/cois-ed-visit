@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\DataFixtures\Application;
 
 /**
- * The features of one IVENA allocation that the encounter generator needs (#1052).
+ * The features of one IVENA allocation that the encounter generator needs.
  *
  * `id` is the allocation's database id; it is what the truth of a generated visit points to.
  */

@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * Links an ED visit import to the visit list of its hospital, filtered to the visits of that import (#1413).
+ * Links an ED visit import to the visit list of its hospital, filtered to the visits of that import.
  */
 final readonly class EdVisitImportRecordsLinkProvider implements ImportRecordsLinkProviderInterface
 {

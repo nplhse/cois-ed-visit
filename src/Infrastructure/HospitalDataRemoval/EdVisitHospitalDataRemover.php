@@ -12,10 +12,10 @@ use Cois\Plugin\EdVisit\Domain\Entity\MatchValidationSample;
 use Doctrine\DBAL\Connection;
 
 /**
- * Removes what the ED visit plugin keeps about a hospital beyond its imports (#1539, ADR 052 section 9): validation
- * samples (with their items), matches and carry-overs (with their items), and any ED visit left without an import.
- * Called after the hospital's imports were deleted and before its encounters are. Before the imports are deleted, the
- * audit entries of the hospital's matches, validation samples and validation items lose their `changes`.
+ * Removes what the ED visit plugin keeps about a hospital beyond its imports (ADR 052 of the application, section 9):
+ * validation samples (with their items), matches and carry-overs (with their items), and any ED visit left without an
+ * import. Called after the hospital's imports were deleted and before its encounters are. Before the imports are
+ * deleted, the audit entries of the hospital's matches, validation samples and validation items lose their `changes`.
  */
 final readonly class EdVisitHospitalDataRemover implements EncounterHospitalDataRemoverInterface
 {

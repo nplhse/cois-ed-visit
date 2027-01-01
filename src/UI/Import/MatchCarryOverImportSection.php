@@ -19,7 +19,7 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 /**
  * Shows on an allocation import how many match decisions its last reprocess carried over, dropped or found
  * ambiguous, or that they wait for the next successful run, and on an `ed_visit` import how many visits with changed
- * times kept their encounter and what became of their decisions (ADR 050, #2108). Only for people who may review the
+ * times kept their encounter and what became of their decisions (ADR 004). Only for people who may review the
  * hospital's matches: the counts are part of the match review.
  */
 final readonly class MatchCarryOverImportSection implements ImportDetailSectionProviderInterface

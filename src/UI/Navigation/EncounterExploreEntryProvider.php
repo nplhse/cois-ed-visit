@@ -11,8 +11,8 @@ use App\User\Domain\Security\UserRole;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * The ED visit list (#1178) on the Explore overview, in the group of case data, for the beta role as its sidebar
- * entry. The tiles of other encounter schemas are forwarded by the core (SchemaExploreEntryForwarder, #1300).
+ * The ED visit list on the Explore overview, in the group of case data, for the beta role as its sidebar
+ * entry. The tiles of other encounter schemas are forwarded by the core (SchemaExploreEntryForwarder).
  */
 final readonly class EncounterExploreEntryProvider implements ExploreEntryProviderInterface
 {

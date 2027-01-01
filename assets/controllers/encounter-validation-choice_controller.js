@@ -1,7 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 
 /*
- * Validation item (#1057, #1402): choosing an entry in the candidate column shows its comparison and turns the
+ * Validation item: choosing an entry in the candidate column shows its comparison and turns the
  * decision bar to it. The sampled pair (empty value) offers "correct"; another candidate offers "link", labelled
  * and enabled by what linking it would do. The server checks every decision again.
  */

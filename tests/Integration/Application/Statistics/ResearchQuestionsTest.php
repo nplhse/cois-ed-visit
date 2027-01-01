@@ -24,8 +24,9 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The six research questions of ADR 059, section 12 (#2845), over ten allocations of one hospital. "Physician" is the
- * time from admission to physician contact in minutes, "stay" the length of the inpatient stay in days (test plugin).
+ * The six research questions of ADR 059 of the application, section 12, over ten allocations of one hospital.
+ * "Physician" is the time from admission to physician contact in minutes, "stay" the length of the inpatient stay in
+ * days (test plugin).
  *
  * | No. | Urgency | Age | MTS    | Disposition | Physician | Stay |
  * |-----|---------|-----|--------|-------------|-----------|------|
@@ -104,7 +105,8 @@ final class ResearchQuestionsTest extends KernelTestCase
     }
 
     /**
-     * 8 of 10 allocations are linked (80 %). The table of both plugins holds the four cases of ADR 059, section 5.
+     * 8 of 10 allocations are linked (80 %). The table of both plugins holds the four cases of ADR 059 of the
+     * application, section 5.
      */
     public function testLinkageCoverageCountsAllocationsThatAreNotLinked(): void
     {

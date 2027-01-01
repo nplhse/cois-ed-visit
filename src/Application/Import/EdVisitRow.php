@@ -52,7 +52,7 @@ final readonly class EdVisitRow implements EncounterRecordRow
     }
 
     /**
-     * The time anchor of the visit (ADR 029); a mapped row always has one.
+     * The time anchor of the visit (ADR 029 of the application); a mapped row always has one.
      */
     #[\Override]
     public function coverageAt(): ?\DateTimeImmutable

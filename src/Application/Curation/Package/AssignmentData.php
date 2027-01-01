@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Curation\Package;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * A diagram–indicator assignment between two curated entries, by code (ADR 032).
+ * A diagram–indicator assignment between two curated entries, by code (ADR 002).
  */
 final readonly class AssignmentData
 {

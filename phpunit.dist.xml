@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
-    The plugin tests run in the kernel of the application (ADR 057). tests/bootstrap.php loads the application from
+    The plugin tests run in the kernel of the application (its ADR 057). tests/bootstrap.php loads the application from
     the folder that APP names, by default ../.. (the plugin inside the application repository). The settings follow
     the phpunit.dist.xml of the application.
 -->

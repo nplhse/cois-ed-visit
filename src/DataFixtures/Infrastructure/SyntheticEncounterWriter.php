@@ -23,7 +23,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * Writes generated visits straight into the database for dev fixtures, the demo and DB tests (#1052).
+ * Writes generated visits straight into the database for dev fixtures, the demo and DB tests.
  *
  * One completed import of type ENCOUNTER per call, marked `synthetic/encounters/seed-<seed>/<hospital
  * public id>/<name>.csv` (no file exists; the dataset engine treats the path as neither real nor

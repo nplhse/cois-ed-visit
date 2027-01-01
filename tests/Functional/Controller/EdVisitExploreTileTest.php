@@ -11,7 +11,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
  * The ED visit list comes first among the case tiles on the Explore overview, before the tiles of schema bundles
- * such as the test bundle's `inpatient_stay`. Moved from the core SchemaContributionsControllerTest (#2714).
+ * such as the test bundle's `inpatient_stay`. Moved from the core SchemaContributionsControllerTest.
  */
 #[ResetDatabase]
 final class EdVisitExploreTileTest extends WebTestCase

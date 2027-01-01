@@ -10,8 +10,8 @@ use Cois\Plugin\EdVisit\Domain\Entity\EncounterMatch;
 use Cois\Plugin\EdVisit\Domain\Enum\VitalsReference;
 
 /**
- * Builds the hospital course of one ED visit: for the case card of an effective link (#1055) and for the
- * visit detail page (#1178), which needs no link. Pure: durations are recomputed from the visit's
+ * Builds the hospital course of one ED visit: for the case card of an effective link and for the
+ * visit detail page, which needs no link. Pure: durations are recomputed from the visit's
  * timestamps exactly as in the overview (ProcessInterval), in whole minutes of the local wall clock.
  * Clinical times and durations come only from the visit; the allocation's arrival time is added to the
  * timeline as `ivena_arrival` when there is an effective link, and never enters a duration.

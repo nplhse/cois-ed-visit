@@ -26,13 +26,13 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogStatus;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * Adds the new rows of an import plan in one database transaction (#1198). Every addition is flushed under its own
+ * Adds the new rows of an import plan in one database transaction. Every addition is flushed under its own
  * audit intent `encounter.curation.*` with the package checksum, source environment and export time. Existing rows are
  * never changed: entries keep their names, areas keep their PZC codes and rules.
  *
  * Entries and aliases are created with the code from the package, not derived again from a name that may have been
- * corrected since (the code never changes, ADR 032). When areas changed, the seed draft is rebuilt once from all
- * areas (created when there is none); the active snapshot never changes and activation stays a manual step (ADR 033).
+ * corrected since (the code never changes, ADR 002). When areas changed, the seed draft is rebuilt once from all
+ * areas (created when there is none); the active snapshot never changes and activation stays a manual step (ADR 003).
  */
 final readonly class CurationImportApplier
 {

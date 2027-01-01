@@ -6,7 +6,7 @@ namespace Cois\Plugin\EdVisit\DataFixtures\Application;
 
 /**
  * The visits generated for one hospital and month, ordered by matching anchor and case number, and
- * the allocations that have no visit (#1052).
+ * the allocations that have no visit.
  */
 final readonly class GeneratedEncounters
 {

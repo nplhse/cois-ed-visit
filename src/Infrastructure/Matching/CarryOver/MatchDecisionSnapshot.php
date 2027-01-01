@@ -11,11 +11,11 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Before a rerun of an allocation import removes its allocations, keeps their manual match decisions under the
- * allocations' carry-over key (ADR 050, #2108). RestoreMatchDecisionsListener writes them for the new allocations
+ * allocations' carry-over key (ADR 004). RestoreMatchDecisionsListener writes them for the new allocations
  * after the next successful run. Deleting an import does not come here: its decisions go as before.
  *
  * Runs in the transaction of the cleanup, before EncounterMatchDataRemover, which then queues no matcher run. The
- * same is done for the allocations the deduplication after a run deletes (E6).
+ * same is done for the allocations the deduplication after a run deletes.
  * Pending carry-overs older than the retention period end here with their decisions counted as dropped.
  */
 final readonly class MatchDecisionSnapshot implements ImportRerunParticipantInterface
@@ -46,7 +46,7 @@ final readonly class MatchDecisionSnapshot implements ImportRerunParticipantInte
     }
 
     /**
-     * The deduplication after a run of the import deletes these allocations (E6): their decisions and validation
+     * The deduplication after a run of the import deletes these allocations: their decisions and validation
      * items are kept in the import's carry-over and restored for the kept allocation with the same key after the run,
      * like those of a rerun. EncounterMatchDataRemover is not involved, so nothing is marked.
      */

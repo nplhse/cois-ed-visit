@@ -14,7 +14,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 
 /**
- * Read model of the match review (ADR 030, #1054): counts with their denominators and the review lists
+ * Read model of the match review (ADR 001): counts with their denominators and the review lists
  * of one hospital and period.
  *
  * Population: allocations of the hospital with IVENA arrival in the period, visits of the hospital with
@@ -398,8 +398,8 @@ SQL,
     }
 
     /**
-     * Optional context for unclear cases (#1054): IVENA urgency and normalized indication of the allocation,
-     * MTS category, diagram and indicator of the visits. None of these is a matching feature (ADR 030).
+     * Optional context for unclear cases: IVENA urgency and normalized indication of the allocation,
+     * MTS category, diagram and indicator of the visits. None of these is a matching feature (ADR 001).
      *
      * @param list<int> $encounterIds
      *
@@ -542,7 +542,7 @@ SQL,
             'status' => MatchStatus::from((string) $row['status']),
             'conflict' => (bool) $row['conflict'],
             'open_conflict' => (bool) $row['open_conflict'],
-            // A proposal offered again after the visit's fingerprint changed (ADR 050); only open rows select it.
+            // A proposal offered again after the visit's fingerprint changed (ADR 004); only open rows select it.
             'previously_confirmed' => (bool) ($row['previously_confirmed'] ?? false),
             'score' => null === $row['score'] ? null : (float) $row['score'],
             'points' => null === $row['points'] ? null : (int) $row['points'],

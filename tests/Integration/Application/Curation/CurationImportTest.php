@@ -29,7 +29,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Add-only import of an encounter curation package (#1198) against the seeded catalog (40 diagrams, 70 indicators,
+ * Add-only import of an encounter curation package against the seeded catalog (40 diagrams, 70 indicators,
  * no aliases or assignments) and the seeded problem areas (24, one seed draft snapshot).
  */
 #[ResetDatabase]

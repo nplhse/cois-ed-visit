@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Overview;
 
 /**
- * Period of the encounter overview (#1055): whole calendar days, both bounds inclusive and optional.
+ * Period of the encounter overview: whole calendar days, both bounds inclusive and optional.
  * A visit belongs to the period by its time anchor (`encounter.anchor_at`: first assessment contact,
  * else ED admission; local wall clock as exchanged), the same day the import coverage uses.
  * Internally the period is the half-open window `[from 00:00, to + 1 day 00:00)`.

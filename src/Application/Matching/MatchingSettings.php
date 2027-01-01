@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Matching;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * Thresholds and windows of the matcher (`ed_visit.matching`, ADR 030).
+ * Thresholds and windows of the matcher (`ed_visit.matching`, ADR 001).
  */
 final readonly class MatchingSettings
 {
@@ -46,7 +46,7 @@ final readonly class MatchingSettings
     }
 
     /**
-     * Window of the match review (#1054): the widest bounds of all passes, every arrival route.
+     * Window of the match review: the widest bounds of all passes, every arrival route.
      */
     public function reviewWindow(): PassWindow
     {

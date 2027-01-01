@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Overview;
 
 /**
- * One box of the process time box plot: an MTS category of one interval, drawn from one valid duration on (#2876).
+ * One box of the process time box plot: an MTS category of one interval, drawn from one valid duration on.
  * Without valid durations every value is null.
  */
 final readonly class ProcessTimeBox

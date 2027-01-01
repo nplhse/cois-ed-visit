@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Domain\Enum;
 
 /**
- * `referral_source` of the `ed_visit` exchange format (#1047).
+ * `referral_source` of the `ed_visit` exchange format.
  */
 enum ReferralSource: string
 {

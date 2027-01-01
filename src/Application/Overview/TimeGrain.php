@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Overview;
 
 /**
- * Bucket size of the visits time series (#1055). The statistics page chooses it from the statistics
+ * Bucket size of the visits time series. The statistics page chooses it from the statistics
  * period as every statistics time series does: a month period in days, every other period in months.
  */
 enum TimeGrain: string

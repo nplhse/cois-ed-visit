@@ -9,7 +9,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 
 /**
- * The allocations of a hospital in a period, as input of the encounter generator (#1052).
+ * The allocations of a hospital in a period, as input of the encounter generator.
  */
 final readonly class AllocationSnapshotQuery
 {

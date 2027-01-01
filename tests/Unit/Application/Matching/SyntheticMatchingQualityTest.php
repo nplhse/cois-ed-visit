@@ -20,10 +20,10 @@ use Random\Engine\Mt19937;
 use Random\Randomizer;
 
 /**
- * Guard rail on synthetic visits with known truth (#1052): 30 allocations a day in October 2026 and the
+ * Guard rail on synthetic visits with known truth: 30 allocations a day in October 2026 and the
  * visits the generator makes for them. The bounds lie well below what the matcher reached on such data
- * when it was written (precision of automatic links about 0.99–1.00, recall about 0.75–0.80, reported in
- * the #1053 pull request); they catch a broken matcher and say nothing about real data.
+ * when it was written (precision of automatic links about 0.99–1.00, recall about 0.75–0.80); they catch a broken
+ * matcher and say nothing about real data.
  */
 final class SyntheticMatchingQualityTest extends TestCase
 {

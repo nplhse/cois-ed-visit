@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Synthetic encounters of the 100 hand-made allocations of HandMadeAllocations (#1052).
+ * Synthetic encounters of the 100 hand-made allocations of HandMadeAllocations.
  *
  * With the default shares: 85 linked visits (15 allocations without visit), 13 EMS arrivals without
  * allocation (85 × 0.15 = 12.75), 128 self-presenters (127.5), 4 unknown routes (4.25), 230 visits so

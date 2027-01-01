@@ -10,7 +10,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 
 /**
- * Eligible pairs and manual decisions for the learning job of the plausibility table (ADR 033, #1155).
+ * Eligible pairs and manual decisions for the learning job of the plausibility table (ADR 003).
  */
 final readonly class PlausibilityLearningQuery implements PlausibilityLearningReaderInterface
 {

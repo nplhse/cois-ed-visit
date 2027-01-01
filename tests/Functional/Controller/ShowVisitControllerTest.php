@@ -40,7 +40,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Detail page of one ED visit (#1178), on 12 October 2026:
+ * Detail page of one ED visit, on 12 October 2026:
  * - "linked": admitted 10:07, first assessment 10:12, first physician 10:40, discharged 13:07; linked
  *   automatically to an allocation expected at 10:00.
  * - "pending": admitted 14:20; two open proposals (allocations at 14:00 and 14:05), no effective link.
@@ -380,7 +380,7 @@ final class ShowVisitControllerTest extends WebTestCase
     {
         $viewer = $this->user();
         $this->encounterGrant($this->hospital, $viewer, [EncounterGrantAction::ViewCases]);
-        // The allocation case file in Explore needs access to the hospital as well (#1566).
+        // The allocation case file in Explore needs access to the hospital as well.
         $this->hospitalGrant($this->hospital, $viewer);
 
         return $viewer;

@@ -20,7 +20,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
  * Deleting an encounter import removes the visits it created through EdVisitSchemaHandler::removeForImport()
- * (ADR 029), with one visit per day:
+ * (ADR 029 of the application), with one visit per day:
  *
  * - import A covers 1–15 October: visits on the 1st, 5th, 10th, 12th and 15th
  * - import B covers 10–31 October: visits on the 10th, 12th, 15th, 20th and 31st
@@ -68,7 +68,8 @@ final class EdVisitImportDeletionTest extends KernelTestCase
     {
         $this->deletionService()->delete($this->importA);
 
-        // Documented consequence (ADR 029): B must be reprocessed to restore the 10th, 12th and 15th.
+        // Documented consequence (ADR 029 of the application): B must be reprocessed to restore the 10th, 12th and
+        // 15th.
         self::assertSame(['B' => ['2026-10-20', '2026-10-31']], $this->visitDaysByImport($this->hospital));
     }
 

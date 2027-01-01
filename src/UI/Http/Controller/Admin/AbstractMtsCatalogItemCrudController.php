@@ -40,10 +40,10 @@ use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Back-office maintenance of MTS diagrams or indicators (ADR 032, ROLE_ADMIN): German and English name, source and
+ * Back-office maintenance of MTS diagrams or indicators (ADR 002, ROLE_ADMIN): German and English name, source and
  * status. The code is derived from the German name on creation and never changes; entries are never deleted. A
  * provisional entry can be merged into an active entry of the same kind, and the merge undone (MtsCatalogCuration).
- * The detail page links to the assignments and aliases of the entry, the index page to all of them (#2719).
+ * The detail page links to the assignments and aliases of the entry, the index page to all of them.
  *
  * @template T of MtsCatalogItem
  *
@@ -103,7 +103,7 @@ abstract class AbstractMtsCatalogItemCrudController extends AbstractCrudControll
             ->askConfirmation($this->undoMergeConfirmation(...))
             ->displayIf(static fn (MtsCatalogItem $entry): bool => MtsCatalogStatus::Merged === $entry->getStatus());
 
-        // Aliases and assignments are reached from here, not from the menu (#2719).
+        // Aliases and assignments are reached from here, not from the menu.
         $assignments = Action::new('assignments', new TranslatableMessage('encounter.mts_catalog.action.'.$this->counterpartKey(), domain: 'EdVisit'), 'fas fa-link')
             ->linkToUrl(fn (MtsCatalogItem $entry): string => $this->listUrl(MtsDiagramIndicatorCrudController::class, [
                 $this->kind()->value => ['comparison' => '=', 'value' => $entry->getId()],

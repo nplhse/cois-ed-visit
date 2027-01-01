@@ -13,7 +13,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogStatus;
 use PHPUnit\Framework\TestCase;
 
 /**
- * A curated problem area (ADR 033) keeps the codes and rules that stay when it is edited, so editing never deletes and
+ * A curated problem area (ADR 003) keeps the codes and rules that stay when it is edited, so editing never deletes and
  * re-inserts a row (the unique PZC constraint would see both); PZC codes have three digits, rules 0 … +3 points.
  */
 final class PlausibilityProblemAreaTest extends TestCase

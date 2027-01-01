@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\DataFixtures\Application;
 
 /**
- * One generated ED visit with its truth (#1052).
+ * One generated ED visit with its truth.
  *
  * `cells` holds the values of the `ed_visit` v1 fields in their exchange form (exchange-format.md),
  * without the two keys: `visit_fingerprint` and `case_key` follow from the case number and the key of
@@ -79,7 +79,7 @@ final readonly class SyntheticVisit
     }
 
     /**
-     * The arrival anchor of matching (ADR 030): ED admission, otherwise first assessment contact.
+     * The arrival anchor of matching (ADR 001): ED admission, otherwise first assessment contact.
      */
     public function matchingAnchor(): \DateTimeImmutable
     {

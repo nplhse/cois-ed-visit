@@ -11,14 +11,14 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 
 /**
- * Activation, retirement and deletion of plausibility snapshots by administrators and catalog reviewers (ADR 033).
+ * Activation, retirement and deletion of plausibility snapshots by administrators and catalog reviewers (ADR 003).
  *
  * - Activating a draft retires the active snapshot, in one transaction; at most one snapshot is active.
  * - Retiring the active snapshot leaves none active: the bonus is 0 everywhere.
  * - Only drafts can be deleted; active and retired snapshots stay so every scored pair remains reproducible.
  *
  * Each change is audited (`encounter.plausibility.snapshot_*`). Links and manual decisions are never touched; open
- * proposals are recomputed by the next matcher run over their allocations (#1154).
+ * proposals are recomputed by the next matcher run over their allocations.
  */
 final readonly class PlausibilitySnapshots
 {

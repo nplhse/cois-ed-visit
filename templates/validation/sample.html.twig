@@ -66,7 +66,7 @@
             </div>
         </div>
         <div class="col-lg-4">
-            {# The sample's cases by outcome on top, as the overall status of the other tool pages (#1402). #}
+            {# The sample's cases by outcome on top, as the overall status of the other tool pages. #}
             {% set colors = constant('Cois\\Plugin\\EdVisit\\Application\\Validation\\ValidationReportRow::OUTCOME_COLORS') %}
             {% set segments = [] %}
             {% for key, value in report.breakdown() %}

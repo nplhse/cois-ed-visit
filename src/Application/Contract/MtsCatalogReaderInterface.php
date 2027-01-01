@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogKind;
 use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogStatus;
 
 /**
- * Raw rows of the MTS catalog tables (ADR 032) for MtsCatalog, which applies the resolution rule.
+ * Raw rows of the MTS catalog tables (ADR 002) for MtsCatalog, which applies the resolution rule.
  */
 interface MtsCatalogReaderInterface
 {
@@ -25,7 +25,7 @@ interface MtsCatalogReaderInterface
     public function aliases(MtsCatalogKind $kind): array;
 
     /**
-     * Diagram–indicator assignments (definitions, ADR 032), ordered by diagram code and indicator code.
+     * Diagram–indicator assignments (definitions, ADR 002), ordered by diagram code and indicator code.
      *
      * @return list<array{diagram: string, indicator: string}>
      */

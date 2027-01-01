@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Domain\Enum;
 
 /**
- * One code of the `isolation` set of the `ed_visit` exchange format (#1047).
+ * One code of the `isolation` set of the `ed_visit` exchange format.
  */
 enum IsolationCode: string
 {

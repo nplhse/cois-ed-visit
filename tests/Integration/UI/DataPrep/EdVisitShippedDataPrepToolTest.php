@@ -14,7 +14,7 @@ use Symfony\Component\Process\Process;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The shipped data preparation tool with the ed_visit contribution (#1301): the HTML page the download serves is run
+ * The shipped data preparation tool with the ed_visit contribution: the HTML page the download serves is run
  * offline with the ORBIS MTS sample (run-shipped-tool.js of the application tests: its own inline scripts, its
  * bundled catalogs, no network). The import of the file it writes: DataPrepToolOutputImportTest, through the
  * reference file that ed-visit-exchange-fixture.test.js writes.

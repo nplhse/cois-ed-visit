@@ -19,7 +19,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
  * The ED matching writes its history in `encounter_match` and the effective assignment `encounter.allocation_id`
- * in the same transaction (#1300). Moved from the core EncounterAllocationAssignmentsTest (#2714), which covers the
+ * in the same transaction. Moved from the core EncounterAllocationAssignmentsTest, which covers the
  * core service itself.
  */
 #[ResetDatabase]

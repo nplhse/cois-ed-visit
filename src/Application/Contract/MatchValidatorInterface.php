@@ -14,7 +14,7 @@ use Cois\Plugin\EdVisit\Domain\Entity\MatchValidationSample;
 use Cois\Plugin\EdVisit\Domain\Enum\ValidationVerdict;
 
 /**
- * Writes of the match validation (#1057): drawing a stratified sample and recording verdicts. Callers
+ * Writes of the match validation: drawing a stratified sample and recording verdicts. Callers
  * check EncounterAttribute::REVIEW on the hospital first.
  */
 interface MatchValidatorInterface

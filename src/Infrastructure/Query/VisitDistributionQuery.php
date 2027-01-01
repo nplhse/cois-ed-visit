@@ -10,7 +10,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 
 /**
- * Visits per value and hospital for the widgets of the statistics overview (#2844), see VisitDistributionReaderInterface.
+ * Visits per value and hospital for the widgets of the statistics overview, see VisitDistributionReaderInterface.
  */
 final readonly class VisitDistributionQuery implements VisitDistributionReaderInterface
 {

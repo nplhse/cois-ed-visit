@@ -1,5 +1,5 @@
 /*
- * Schema module `ed_visit` of the encounter data preparation tool (#1301): what the generic core
+ * Schema module `ed_visit` of the encounter data preparation tool: what the generic core
  * (data-prep-core.js) does not know about ED visits. Required age and gender, vital signs, blood pressure,
  * dispositions with care levels, departments and stations of the local map, the MTS catalog format and the
  * vitals reference. Loaded after the core, before the app; the server inlines it into the offline HTML file.
@@ -38,8 +38,8 @@
         'spo2',
         'gcs',
     ];
-    /** Name of a department of the reference catalog, as the import resolves it (#1048). */
-    // Patterns of the server's content check (IdentifyingContentDetector, #1048): a value that matches
+    /** Name of a department of the reference catalog, as the import resolves it. */
+    // Patterns of the server's content check (IdentifyingContentDetector): a value that matches
     // rejects the whole file there, so the local map must not produce one.
     const SERVER_NAME_LIKE =
         /\p{Lu}\p{Ll}+\s*,\s*\p{Lu}\p{Ll}+|\b(?:Dr|Prof|Herr|Frau|Mr|Mrs|Ms)\.?\s+\p{Lu}/u;
@@ -89,7 +89,7 @@
     }
 
     /**
-     * Validate an MTS catalog in the tool's format (`encounter-mts-catalog` version 1, #1157), as served by the
+     * Validate an MTS catalog in the tool's format (`encounter-mts-catalog` version 1), as served by the
      * public catalog endpoint and bundled as offline fallback. Returns a normalised copy; throws on anything else.
      */
     function parseCatalog(payload) {
@@ -193,7 +193,7 @@
     }
 
     /**
-     * Map editor of the `dispositions` section (#2743): the disposition and, for an admission or a transfer, the
+     * Map editor of the `dispositions` section: the disposition and, for an admission or a transfer, the
      * care level; the core passes its DOM helpers and the texts of this schema's contribution.
      */
     function dispositionEditor({ ariaLabel, value, label, element, option }) {
@@ -382,7 +382,7 @@
 
         localMap: {
             sections: [
-                // Names the import resolves, bundled into the tool at download (#1638).
+                // Names the import resolves, bundled into the tool at download.
                 { name: 'departments', valid: isDepartmentName, catalog: 'department-names' },
                 {
                     name: 'stations',

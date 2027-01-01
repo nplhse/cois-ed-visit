@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Cells hold 0 … +3 points and either a PZC or a problem area (ADR 033); snapshots go draft → active → retired.
+ * Cells hold 0 … +3 points and either a PZC or a problem area (ADR 003); snapshots go draft → active → retired.
  */
 final class PlausibilityCellTest extends TestCase
 {

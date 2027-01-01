@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Review;
 use Cois\Plugin\EdVisit\Application\Contract\MatchReviewReaderInterface;
 
 /**
- * Walks through the allocations of a review segment in list order (#1054), like the indication review
+ * Walks through the allocations of a review segment in list order, like the indication review
  * worklist: "start" opens the first one, "skip" and every decision continue with the next one.
  *
  * After a decision the current allocation usually leaves its segment (a confirmed proposal is no longer a

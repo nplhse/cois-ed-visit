@@ -23,7 +23,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Figures of the encounter overview (#1055) on the hand-made data of OverviewDataFixtures: period
+ * Figures of the encounter overview on the hand-made data of OverviewDataFixtures: period
  * 10–12 October 2026 holds V1–V7, B2 (10 Oct 00:00) and B3 (12 Oct 23:59) = 9 visits; B1 (9 Oct
  * 23:59) and B4 (13 Oct 00:00) lie outside. The other hospital is never counted.
  */
@@ -72,7 +72,7 @@ final class EncounterOverviewQueryTest extends KernelTestCase
     }
 
     /**
-     * Automatic links the plausibility bonus decided (#1156): V1 and B3 (EMS, automatic) and V2 (EMS, confirmed) carry
+     * Automatic links the plausibility bonus decided: V1 and B3 (EMS, automatic) and V2 (EMS, confirmed) carry
      * the flag; only V1 and B3 count, confirmed links never. 2 of 3 automatic EMS links, 2 × 100 / 3 = 66.7 %.
      * All 6 automatic links of the other hospital carry it too: 6 of 6, 100 %, counted only there.
      */

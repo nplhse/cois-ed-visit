@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Application\Contract\PlausibilityTableReaderInterface;
 use Cois\Plugin\EdVisit\Domain\Entity\PlausibilitySnapshot;
 
 /**
- * Builds the review of a snapshot against the active snapshot (PlausibilitySnapshotReview, ADR 033).
+ * Builds the review of a snapshot against the active snapshot (PlausibilitySnapshotReview, ADR 003).
  */
 final readonly class PlausibilityReviewer
 {

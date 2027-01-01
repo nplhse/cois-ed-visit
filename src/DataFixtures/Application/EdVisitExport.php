@@ -9,7 +9,7 @@ use Cois\Plugin\EdVisit\Application\Dimension\EdVisitDimension;
 
 /**
  * One synthetic export of a hospital: the visits whose day lies in its range, as the source showed
- * them at the time of the export (#1052).
+ * them at the time of the export.
  */
 final readonly class EdVisitExport
 {

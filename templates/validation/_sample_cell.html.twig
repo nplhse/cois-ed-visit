@@ -1,4 +1,4 @@
-{# Cells of the validation sample list (#1402). `row` is a MatchValidationSample; `context` carries hospital_id. #}
+{# Cells of the validation sample list. `row` is a MatchValidationSample; `context` carries hospital_id. #}
 {% if column.key == 'period' %}
     <a href="{{ path('app_tools_encounter_validation_sample', {id: context.hospital_id, sampleId: row.id}) }}" target="_top">{{ row.periodFrom|date('d.m.Y') }} – {{ row.periodTo|date('d.m.Y') }}</a>
 {% elseif column.key == 'drawn' %}

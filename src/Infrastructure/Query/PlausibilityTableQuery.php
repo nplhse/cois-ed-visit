@@ -10,7 +10,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\PlausibilityCellSource;
 use Doctrine\DBAL\Connection;
 
 /**
- * Reads the cells and memberships of a plausibility snapshot (ADR 033). Indicator cells are reserved and not read.
+ * Reads the cells and memberships of a plausibility snapshot (ADR 003). Indicator cells are reserved and not read.
  * Positives and negatives are summed to observations for the lookup rule only.
  */
 final readonly class PlausibilityTableQuery implements PlausibilityTableReaderInterface

@@ -38,7 +38,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Match validation (#1057): drawing a stratified sample, verdicts with their links ("correct" confirms,
+ * Match validation: drawing a stratified sample, verdicts with their links ("correct" confirms,
  * "wrong" rejects, another visit or a missed partner is linked, a link elsewhere only through the review's
  * swap), the report per score band and access.
  *
@@ -96,7 +96,7 @@ final class MatchValidationControllerTest extends WebTestCase
         $crawler = $this->client->request(Request::METHOD_GET, $this->validationUrl().'?from=2026-10-01&to=2026-10-31');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('[data-test="encounter-validation-samples"]', 'No sample drawn yet');
-        // Drawing is the page's primary action and has its own page; the period carries over (#1402).
+        // Drawing is the page's primary action and has its own page; the period carries over.
         $draw = $crawler->filter('.page-header__primary [data-test="encounter-validation-draw"]');
         self::assertSame($this->validationUrl().'/new?from=2026-10-01&to=2026-10-31', $draw->attr('href'));
         $crawler = $this->client->click($draw->link());
@@ -109,7 +109,7 @@ final class MatchValidationControllerTest extends WebTestCase
         self::assertResponseRedirects();
         $crawler = $this->client->followRedirect();
         self::assertSelectorTextContains('[data-test="encounter-validation-sample-meta"]', 'Matcher '.MatchPlanner::VERSION);
-        // The sample list names the reviewer who drew it by display name (#1240).
+        // The sample list names the reviewer who drew it by display name.
         $this->client->request(Request::METHOD_GET, $this->validationUrl());
         self::assertSelectorTextContains('[data-testid="encounter-validation-sample"]', 'Rita Review');
 
@@ -118,9 +118,9 @@ final class MatchValidationControllerTest extends WebTestCase
         self::assertSame(['0 of 1 judged', '1 in period'], $this->reportCells($crawler, 'report-proposal-0.70–0.90', ['progress', 'population']));
         self::assertSame(['0 of 1 judged', '2 in period'], $this->reportCells($crawler, 'report-unlinked_allocation', ['progress', 'population']));
         self::assertSame(['0 of 1 judged', '1 in period'], $this->reportCells($crawler, 'report-unlinked_visit', ['progress', 'population']));
-        // The cases of the new sample, in a DataTable (#1402).
+        // The cases of the new sample, in a DataTable.
         self::assertCount(4, $crawler->filter('[data-test="encounter-validation-items"] [data-testid="encounter-validation-item"]'));
-        // Progress above the cases, as in the other worklists (#1402): 0 of 4 judged.
+        // Progress above the cases, as in the other worklists: 0 of 4 judged.
         $this->assertSampleProgress($crawler, 0, 4, '0%');
         // Drawing changes no link.
         self::assertSame($before, $this->matchRows($this->hospital));
@@ -151,7 +151,7 @@ final class MatchValidationControllerTest extends WebTestCase
             ['btn-outline-secondary', 'btn-outline-danger', 'btn-success'],
             $crawler->filter('[data-test="encounter-validation-decision"] button.btn')->each(static fn (Crawler $button): string => (string) preg_replace('/^btn (\S+).*$/', '$1', (string) $button->attr('class'))),
         );
-        // "Skip" sits left in the bar, not in the page header (#1402).
+        // "Skip" sits left in the bar, not in the page header.
         self::assertCount(1, $crawler->filter('[data-test="encounter-validation-decision"] .review-action-bar__row > [data-test="encounter-validation-skip"]'));
         self::assertCount(0, $crawler->filter('.page-header__tools [data-test="encounter-validation-skip"]'));
         // "Correct" confirms the automatic link.
@@ -182,7 +182,7 @@ final class MatchValidationControllerTest extends WebTestCase
         self::assertStringEndsWith($this->validationUrl().'/'.$this->sample()->getId(), $this->client->getRequest()->getUri());
         self::assertSelectorTextContains('.alert-info', 'Every case of the sample has a verdict');
         $this->assertSampleProgress($crawler, 4, 4, '100%');
-        // The donut on the right counts every case once by outcome (#1402): the automatic link correct, the proposal
+        // The donut on the right counts every case once by outcome: the automatic link correct, the proposal
         // wrong without partner, both unlinked cases without counterpart.
         self::assertSame(
             ['correct' => '1', 'wrong_other' => '0', 'wrong_no_partner' => '1', 'missed' => '0', 'no_counterpart' => '2', 'unclear' => '0', 'open' => '0'],
@@ -205,7 +205,7 @@ final class MatchValidationControllerTest extends WebTestCase
         self::assertSelectorTextContains('[data-test="weighted-automatic"]', '100%');
         self::assertSelectorTextContains('[data-test="encounter-validation-report-note"]', 'not a hit probability');
 
-        // The overview adds up every sample per matcher version, in grouped columns (#1402): stratum with band,
+        // The overview adds up every sample per matcher version, in grouped columns: stratum with band,
         // judged "x of y", the verdicts in one line, the share.
         $crawler = $this->client->request(Request::METHOD_GET, $this->validationUrl());
         self::assertSelectorExists('[data-test="encounter-validation-combined"][data-version="'.MatchPlanner::VERSION.'"]');
@@ -236,7 +236,7 @@ final class MatchValidationControllerTest extends WebTestCase
     }
 
     /**
-     * Report by plausibility snapshot (#1156), with the seed snapshot of the migration active (PZC 711 × diagram
+     * Report by plausibility snapshot, with the seed snapshot of the migration active (PZC 711 × diagram
      * `urologisches_problem` +3, see EncounterMatcherPlausibilityTest):
      * - 10:00 → visit 10:05: 9 points in pass 1, automatic link without snapshot; judged correct
      * - 14:00 (PZC 711) → visit 14:07, male, `urologisches_problem`: 5 points (0.6667) without, 8 points (0.9412) with
@@ -324,7 +324,7 @@ final class MatchValidationControllerTest extends WebTestCase
         self::assertSame((string) $other, $option->attr('data-partner'));
         self::assertSame('confirm', $option->attr('data-plan'));
         self::assertCount(1, $option->filter('[data-test="encounter-review-features"]'));
-        // On phones the comparison stacks each feature over its values, so the points stay in view (#2426).
+        // On phones the comparison stacks each feature over its values, so the points stay in view.
         self::assertCount(1, $option->filter('table.comparison-table[data-test="encounter-review-features"]'));
 
         // "Link instead" with the alternative chosen: verdict wrong, A–W rejected, A–V confirmed, in one step. A–V is
@@ -453,7 +453,7 @@ final class MatchValidationControllerTest extends WebTestCase
         $this->client->request(Request::METHOD_POST, $this->itemUrl($sample, $item), ['_token' => $token, 'verdict' => 'missed']);
         self::assertResponseStatusCodeSame(Response::HTTP_BAD_REQUEST);
 
-        // A verdict other than "link" ignores the chosen candidate: "unclear" links nothing (#1402).
+        // A verdict other than "link" ignores the chosen candidate: "unclear" links nothing.
         $this->client->request(Request::METHOD_POST, $this->itemUrl($sample, $item), ['_token' => $token, 'verdict' => 'unclear', 'partner' => (string) $v]);
         self::assertResponseRedirects();
         self::assertSame(ValidationVerdict::Unclear, $this->reload($item)->getVerdict());
@@ -490,7 +490,7 @@ final class MatchValidationControllerTest extends WebTestCase
         });
         self::assertSame([(int) $a->getId() => 'refused', (int) $c->getId() => 'confirm'], $plans);
         self::assertStringContainsString('Linked to visit #'.$w, $crawler->filter(sprintf('[data-test="encounter-validation-choice"][data-key="o%d"] [data-test="option-linked"]', (int) $a->getId()))->text());
-        // Each offered allocation links to its own case file (#1177).
+        // Each offered allocation links to its own case file.
         foreach ([$a, $c] as $allocation) {
             self::assertSame('/explore/allocation/'.$allocation->getPublicIdString(), $crawler->filter(sprintf('[data-test="encounter-validation-option"][data-partner="%d"] [data-test="encounter-review-case-file"]', (int) $allocation->getId()))->attr('href'));
         }
@@ -504,7 +504,7 @@ final class MatchValidationControllerTest extends WebTestCase
     }
 
     /**
-     * #1177: the page header of a validation item links its allocation to the case file in Explore ("View
+     * The page header of a validation item links its allocation to the case file in Explore ("View
      * allocation", before "Open in review"), for the sampled pair and for an allocation without link (the
      * options of an unlinked visit link each allocation in its comparison: see
      * testUnlinkedVisitLinksAnAllocationWithoutLinkAndRefusesAConfirmedOne). Without ROLE_PARTICIPANT (needed

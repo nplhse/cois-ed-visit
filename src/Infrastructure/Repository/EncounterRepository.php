@@ -30,7 +30,7 @@ final class EncounterRepository extends ServiceEntityRepository
 
     /**
      * Inserts a new ED visit with its encounter, or skips it when the hospital already has a visit with the same
-     * fingerprint in the same key generation (ADR 029). A known visit is never changed.
+     * fingerprint in the same key generation (ADR 029 of the application). A known visit is never changed.
      *
      * The inserts run directly on the connection (inside the caller's transaction, if any); the given object is
      * not managed by the EntityManager afterwards.
@@ -43,7 +43,7 @@ final class EncounterRepository extends ServiceEntityRepository
     /**
      * Like insertIfNew(), but returns the id of the new visit's encounter (which identifies the visit), or null
      * for a duplicate. Encounter and visit are written in one savepoint; for a duplicate (also one a parallel
-     * import committed first) the savepoint is rolled back, so no encounter stays without its visit (#1300).
+     * import committed first) the savepoint is rolled back, so no encounter stays without its visit.
      */
     public function insertIfNewReturningId(EdVisit $visit): ?int
     {
@@ -81,7 +81,7 @@ final class EncounterRepository extends ServiceEntityRepository
     }
 
     /**
-     * Gives a known visit of a reprocessed import the values of the file (#1300): the ED fields and the base data
+     * Gives a known visit of a reprocessed import the values of the file: the ED fields and the base data
      * of its encounter (case key, anchor, age, gender). Identity, uid, IVENA assignment and ED matching history stay.
      */
     public function updateKnown(EdVisit $visit, int $encounterId): void
@@ -96,7 +96,7 @@ final class EncounterRepository extends ServiceEntityRepository
 
     /**
      * Earlier visits of the hospital and key generation with the same case key and a time anchor
-     * within $windowMinutes of the given visit's anchor (suspected duplicates, ADR 029).
+     * within $windowMinutes of the given visit's anchor (suspected duplicates, ADR 029 of the application).
      *
      * @return list<array{id: int, anchor_source: string, difference_minutes: int}>
      */

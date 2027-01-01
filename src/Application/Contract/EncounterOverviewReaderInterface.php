@@ -12,7 +12,7 @@ use Cois\Plugin\EdVisit\Application\Overview\ProcessTimeStatistics;
 use Cois\Plugin\EdVisit\Application\Overview\TimeGrain;
 
 /**
- * Descriptive aggregates of the stored visits of exactly one hospital (#1055). Every method counts
+ * Descriptive aggregates of the stored visits of exactly one hospital. Every method counts
  * the visits whose time anchor lies in the period, all key generations, and never another hospital.
  */
 interface EncounterOverviewReaderInterface
@@ -32,7 +32,7 @@ interface EncounterOverviewReaderInterface
 
     /**
      * Visits per arrival route whose automatic link (`auto_accepted`) the plausibility bonus decided
-     * (`plausibility_decisive`, matcher 1.2.0, ADR 033, #1156). Confirmed links are not counted.
+     * (`plausibility_decisive`, matcher 1.2.0, ADR 003). Confirmed links are not counted.
      *
      * @return array<string, int> route => visits
      */

@@ -12,10 +12,11 @@ use App\User\Domain\Security\UserRole;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * Adds the ED visit list (#1178) to the case group of the explore sidebar, the encounter analytics (#1055) to
- * the clinical group of the statistics sidebar, and the MTS diagrams and indicators (ADR 032) to the encounter data
- * of the back office (#2698, #2719). Aliases and assignments are reached from the diagram and indicator pages. The entries need only the beta role, because navigation must not
- * query the database; the pages check VIEW_CASES or VIEW_AGGREGATES per hospital (ADR 028).
+ * Adds the ED visit list to the case group of the explore sidebar, the encounter analytics to
+ * the clinical group of the statistics sidebar, and the MTS diagrams and indicators (ADR 002) to the encounter data
+ * of the back office. Aliases and assignments are reached from the diagram and indicator pages. The entries need only
+ * the beta role, because navigation must not query the database; the pages check VIEW_CASES or VIEW_AGGREGATES per
+ * hospital (ADR 028 of the application).
  */
 final readonly class EncounterNavigationProvider implements NavigationProviderInterface
 {

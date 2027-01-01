@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Review;
 
 /**
- * Period of the match review: whole days from `from` to `to`, both inclusive (#1054). Allocations count by
+ * Period of the match review: whole days from `from` to `to`, both inclusive. Allocations count by
  * their IVENA arrival, visits by their matching anchor, both on the local wall clock as stored.
  */
 final readonly class ReviewPeriod

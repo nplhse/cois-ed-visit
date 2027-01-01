@@ -10,7 +10,7 @@ use Cois\Plugin\EdVisit\Application\Curation\Package\CatalogEntryData;
 use Cois\Plugin\EdVisit\Application\Curation\Package\ProblemAreaData;
 
 /**
- * What an import of a package would add, and the rows that differ from the target (#1198). The dry run shows it, the
+ * What an import of a package would add, and the rows that differ from the target. The dry run shows it, the
  * import applies the same plan.
  */
 final readonly class CurationImportPlan

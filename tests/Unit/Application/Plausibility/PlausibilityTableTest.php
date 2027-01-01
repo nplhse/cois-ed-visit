@@ -11,7 +11,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\PlausibilityCellSource;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Lookup rule of the plausibility table (ADR 033) on a hand-made snapshot with minimum 10 observations:
+ * Lookup rule of the plausibility table (ADR 003) on a hand-made snapshot with minimum 10 observations:
  *
  * | Key                          | Cell                                  |
  * |------------------------------|---------------------------------------|

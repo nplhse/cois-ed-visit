@@ -17,7 +17,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * `app:encounter:learn-plausibility` (ADR 033, #1155): learns a draft from the eligible pairs and prints aggregates for
+ * `app:encounter:learn-plausibility` (ADR 003): learns a draft from the eligible pairs and prints aggregates for
  * operators; refuses invalid days and does nothing without eligible pairs.
  */
 #[ResetDatabase]

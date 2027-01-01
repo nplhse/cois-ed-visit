@@ -10,7 +10,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 
 /**
- * What a key change with "delete" removes of the ED match review (#1053, #1375): effective IVENA links
+ * What a key change with "delete" removes of the ED match review: effective IVENA links
  * (automatic or confirmed) and manual decisions (confirmed or rejected) in the matching history `encounter_match`.
  */
 final readonly class KeyChangeFiguresQuery implements KeyChangeFiguresProviderInterface

@@ -8,7 +8,8 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 /**
  * SHA-256 over the canonical JSON encoding of the data sections (everything except `meta`), as for the reference
- * catalog package (ADR 020): whitespace and layout of a file do not matter, any change of content or order does.
+ * catalog package (ADR 020 of the application): whitespace and layout of a file do not matter, any change of content or
+ * order does.
  */
 final readonly class CurationChecksum
 {

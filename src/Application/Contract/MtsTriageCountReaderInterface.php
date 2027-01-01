@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Contract;
 use Cois\Plugin\EdVisit\Application\Glossary\EncounterHospitalScope;
 
 /**
- * Encounter counts per MTS code of the initial triage (`mts_*`) for the MTS glossary (#1056).
+ * Encounter counts per MTS code of the initial triage (`mts_*`) for the MTS glossary.
  * Retriage values are not counted. Every method counts only encounters of the hospitals in the scope.
  */
 interface MtsTriageCountReaderInterface
@@ -28,7 +28,7 @@ interface MtsTriageCountReaderInterface
     public function countByIndicator(EncounterHospitalScope $scope): array;
 
     /**
-     * Indicators seen with any of the diagram codes (a diagram and its alias codes, ADR 032); key `''` counts
+     * Indicators seen with any of the diagram codes (a diagram and its alias codes, ADR 002); key `''` counts
      * encounters of these codes without an indicator.
      *
      * @param list<string> $diagrams

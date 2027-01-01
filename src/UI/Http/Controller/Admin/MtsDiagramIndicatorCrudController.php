@@ -33,7 +33,7 @@ use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Diagram–indicator assignments of the MTS catalog in the back office (ADR 032): definitions, not counts. Created
+ * Diagram–indicator assignments of the MTS catalog in the back office (ADR 002): definitions, not counts. Created
  * and removed, never edited.
  *
  * @extends AbstractCrudController<MtsDiagramIndicator>

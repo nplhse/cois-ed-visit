@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Application\Matching\PlannedMatch;
 use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 
 /**
- * Replay figures of a learned snapshot per hospital (ADR 033, #1155), stored with the snapshot.
+ * Replay figures of a learned snapshot per hospital (ADR 003), stored with the snapshot.
  *
  * Per hospital: the eligible pairs it contributed, how many of them a person confirmed from a proposal the bonus had
  * decided, and per variant a clean replay of the production matcher over the learning period:
@@ -23,7 +23,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
  * bonus decided; automatic links that agree with the reference (a confirmed pair or a "correct" verdict) and that
  * contradict it (a rejected pair or "wrong" verdict, or another visit or allocation than a known partner).
  *
- * Privacy (ADR 033): the figures are kept per hospital and shown only for the hospitals on which the viewer holds the
+ * Privacy (ADR 003): the figures are kept per hospital and shown only for the hospitals on which the viewer holds the
  * encounter grant `REVIEW` ({@see self::forHospitals()}); administrators see all. The console may print aggregates.
  *
  * @phpstan-type Outcome array{allocations: int, automatic: int, proposal: int, none: int, decisive: int, agree: int, disagree: int}

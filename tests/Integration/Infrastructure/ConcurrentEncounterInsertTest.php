@@ -14,8 +14,8 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Two database sessions insert the same visit at the same time (ADR 029) with the production statements of
- * EncounterRepository::insertIfNew() (core encounter writer and EncounterInsertStatement).
+ * Two database sessions insert the same visit at the same time (ADR 029 of the application) with the production
+ * statements of EncounterRepository::insertIfNew() (core encounter writer and EncounterInsertStatement).
  *
  * Session 1 inserts inside an open transaction. Session 2 sends the same insert asynchronously, so it really runs
  * while session 1 holds the uncommitted row and has to wait for it. After session 1 commits, session 2 inserts

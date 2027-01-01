@@ -12,7 +12,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * MTS diagrams of the catalog in the back office (ADR 032). Linked from the admin menu by route name: no other context
+ * MTS diagrams of the catalog in the back office (ADR 002). Linked from the admin menu by route name: no other context
  * may use Encounter classes.
  *
  * @extends AbstractMtsCatalogItemCrudController<MtsDiagram>

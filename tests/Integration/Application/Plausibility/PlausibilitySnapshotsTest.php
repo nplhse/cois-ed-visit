@@ -18,7 +18,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Snapshot life cycle (ADR 033): at most one active snapshot, activation retires the previous one, retiring leaves
+ * Snapshot life cycle (ADR 003): at most one active snapshot, activation retires the previous one, retiring leaves
  * none (bonus 0), only drafts are deleted, every change audited.
  */
 #[ResetDatabase]

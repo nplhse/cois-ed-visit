@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Review;
 
 /**
- * Segments (tabs) of the match review worklist (#1054). Each lists allocations of the period by their
+ * Segments (tabs) of the match review worklist. Each lists allocations of the period by their
  * IVENA arrival; finer distinctions are filters of a segment ({@see ReviewContext}).
  */
 enum ReviewFilter: string

@@ -22,9 +22,9 @@ use Symfony\Component\Clock\Clock;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * Exactly one ED visit of a hospital (ADR 026, ADR 029): the clinical record of schema `ed_visit` (ADR 037,
- * #1300). Its encounter holds the base data of the case (hospital, key generation, case pseudonym, anchor
- * time, age, gender) and the effective IVENA assignment; the visit is identified by that encounter's id.
+ * Exactly one ED visit of a hospital (ADR 026, 029 and 037 of the application): the clinical record of schema
+ * `ed_visit`. Its encounter holds the base data of the case (hospital, key generation, case pseudonym, anchor time,
+ * age, gender) and the effective IVENA assignment; the visit is identified by that encounter's id.
  *
  * Identity: the internal `visitUid`; duplicates are detected by the keyed visit fingerprint, unique per
  * hospital and key generation (database constraint). The case key (pseudonym of the administrative
@@ -63,7 +63,7 @@ class EdVisit
     #[ORM\Column(type: Types::STRING, length: 64)]
     private string $visitFingerprint;
 
-    /** The import that created this visit; a later import never takes it over (ADR 029). */
+    /** The import that created this visit; a later import never takes it over (ADR 029 of the application). */
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private Import $import;

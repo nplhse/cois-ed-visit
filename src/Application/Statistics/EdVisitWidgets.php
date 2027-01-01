@@ -26,7 +26,7 @@ use Symfony\Component\Translation\StaticMessage;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * The cards of the ED visit on the statistics overview (ADR 059, #2844). The rules of each card are in
+ * The cards of the ED visit on the statistics overview (ADR 059 of the application). The rules of each card are in
  * `docs/statistics.md`.
  *
  * @psalm-api Collected through the tag of the interface.

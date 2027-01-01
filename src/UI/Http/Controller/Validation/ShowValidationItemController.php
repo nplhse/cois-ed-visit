@@ -29,7 +29,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * One validation item (#1057): one question, one decision.
+ * One validation item: one question, one decision.
  *
  * A verdict comes from the decision buttons (`verdict`). Linking a candidate sends `verdict=link` with the
  * chosen candidate as `partner` (a request with only `partner` does the same): on a pair "wrong, another visit

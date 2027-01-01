@@ -13,9 +13,9 @@ use Doctrine\ORM\EntityManagerInterface;
 /**
  * Insert and update of an ED visit, built from the entity's Doctrine mapping so that columns and conversions always
  * follow the entity (no second column list to keep in sync). The insert uses the id of the visit's encounter, which
- * the core writer created (#2885), and does nothing on a conflict with its identity
- * `(hospital_id, key_generation, visit_fingerprint)` (ADR 029). Under READ COMMITTED a second inserter of the same
- * visit waits for the first transaction and then inserts nothing.
+ * the core writer created, and does nothing on a conflict with its identity
+ * `(hospital_id, key_generation, visit_fingerprint)` (ADR 029 of the application). Under READ COMMITTED a second
+ * inserter of the same visit waits for the first transaction and then inserts nothing.
  *
  * EncounterRepository creates the encounter and inserts the visit in one savepoint and rolls it back for a duplicate,
  * so no encounter stays without its visit.
@@ -52,7 +52,7 @@ final readonly class EncounterInsertStatement
     }
 
     /**
-     * Refreshes a known visit from a reprocessed file (#1300): every ED value of the row; its identity (encounter,
+     * Refreshes a known visit from a reprocessed file: every ED value of the row; its identity (encounter,
      * uid, hospital, key generation, fingerprint), owning import and creation time stay.
      */
     public static function forVisitUpdate(EntityManagerInterface $em, EdVisit $visit, int $encounterId): self

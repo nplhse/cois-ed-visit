@@ -8,7 +8,7 @@ use App\Allocation\Application\Explore\Catalog\CatalogGlossaryEntry;
 use App\Allocation\Application\Explore\Catalog\CatalogGlossaryEntryProviderInterface;
 
 /**
- * Adds the MTS glossary (#1056) to the Explore glossary hub through the Allocation extension point,
+ * Adds the MTS glossary to the Explore glossary hub through the Allocation extension point,
  * so Allocation does not depend on Encounter. Definitions are for every participant, so the entry is
  * always shown.
  */

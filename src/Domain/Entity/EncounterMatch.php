@@ -15,14 +15,14 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * One pair of ED visit and IVENA allocation with its matching result or manual decision (ADR 030, #1053).
+ * One pair of ED visit and IVENA allocation with its matching result or manual decision (ADR 001).
  *
  * The row keeps how the pair was scored: score (agreement 0.0–1.0, not a probability), points per
  * feature, the pass, the matcher version, the time anchor used (ED admission, or the first assessment
  * contact as marked substitute) and the time difference. Since matcher 1.2.0 a pair of pass 2 also keeps the
- * plausibility snapshot and cell level of its bonus and whether the bonus was decisive (ADR 030 amendment, ADR 033);
+ * plausibility snapshot and cell level of its bonus and whether the bonus was decisive (ADR 001 amendment, ADR 003);
  * analyses comparing PZC with the MTS diagram leave out or separate decisive pairs. Automatic rows are written by the matcher
- * (`EncounterMatchRepository`), manual decisions by the review (#1054).
+ * (`EncounterMatchRepository`), manual decisions by the review.
  *
  * Deletion: the row goes with its visit (ON DELETE CASCADE from `encounter`: import deletion, reprocess,
  * key change "delete") and with its allocation (ON DELETE CASCADE from `allocation`: deletion or
@@ -31,10 +31,10 @@ use Doctrine\ORM\Mapping as ORM;
  *
  * Audited: manual decisions go through the entity under the review's audit intents
  * (`encounter.match.decided`, `encounter.match.swapped`), and so do decisions carried over to the new allocations
- * of a reprocessed import (`encounter.match.carried_over`, ADR 050); the matcher's rows are written without the ORM.
+ * of a reprocessed import (`encounter.match.carried_over`, ADR 004); the matcher's rows are written without the ORM.
  *
  * The partial index conditions are written in the form PostgreSQL stores them (pg_get_expr), so the schema diff
- * stays empty (#1398).
+ * stays empty.
  */
 #[ORM\Entity]
 #[Audit\Audited]
@@ -101,7 +101,7 @@ class EncounterMatch
 
     /**
      * Snapshot of the plausibility table the bonus was read from (matcher 1.2.0, pass 2); null otherwise. Active and
-     * retired snapshots are never deleted (ADR 033), so the reference restricts deletion.
+     * retired snapshots are never deleted (ADR 003), so the reference restricts deletion.
      */
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: true)]
@@ -111,12 +111,12 @@ class EncounterMatch
     #[ORM\Column(type: Types::STRING, length: 8, nullable: true)]
     private ?string $plausibilityLevel;
 
-    /** The pair would not have reached its automatic status without the bonus (ADR 030 amendment). */
+    /** The pair would not have reached its automatic status without the bonus (ADR 001 amendment). */
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
     private bool $plausibilityDecisive;
 
     /**
-     * A proposal that was a confirmed link of a visit whose fingerprint changed on a reprocess (ADR 050): kept by
+     * A proposal that was a confirmed link of a visit whose fingerprint changed on a reprocess (ADR 004): kept by
      * matcher runs and reserving both sides until a person decides; `decided_by`/`decided_at` keep the earlier
      * confirmation as provenance.
      */
@@ -190,7 +190,7 @@ class EncounterMatch
     /**
      * Records a manual decision (confirm or reject); no matcher run changes it afterwards.
      *
-     * @psalm-api Used by the match review (#1054).
+     * @psalm-api Used by the match review.
      */
     public function decide(MatchStatus $decision, User $decidedBy, \DateTimeImmutable $decidedAt): void
     {
@@ -205,7 +205,7 @@ class EncounterMatch
     }
 
     /**
-     * Writes a decision kept before a rerun of the allocation's import onto the new allocation (ADR 050), with the
+     * Writes a decision kept before a rerun of the allocation's import onto the new allocation (ADR 004), with the
      * person and time of the original decision. The person may be gone (`decided_by` was set to null).
      */
     public function carryOverDecision(MatchStatus $decision, ?User $decidedBy, \DateTimeImmutable $decidedAt): void
@@ -220,7 +220,7 @@ class EncounterMatch
     }
 
     /**
-     * Turns a confirmed link into a proposal marked "previously confirmed" (ADR 050): the visit's time anchor changed,
+     * Turns a confirmed link into a proposal marked "previously confirmed" (ADR 004): the visit's time anchor changed,
      * so the confirmation is offered again instead of staying effective. Who confirmed it and when stay as provenance.
      */
     public function reopenAsPreviouslyConfirmed(): void

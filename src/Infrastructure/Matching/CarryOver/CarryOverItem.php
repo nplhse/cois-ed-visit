@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\AnchorSource;
 use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 
 /**
- * One kept decision as read from `encounter_match_carry_over_item` (ADR 050).
+ * One kept decision as read from `encounter_match_carry_over_item` (ADR 004).
  */
 final readonly class CarryOverItem
 {

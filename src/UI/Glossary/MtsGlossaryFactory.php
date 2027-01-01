@@ -13,12 +13,12 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogKind;
 use Cois\Plugin\EdVisit\Domain\Enum\MtsCategory;
 
 /**
- * View data of the MTS glossary pages (#1056). Definitions come from the MTS catalog and the
+ * View data of the MTS glossary pages. Definitions come from the MTS catalog and the
  * MtsCategory enum and are the same for every participant. Counts come from the initial triage of
  * the encounters the current user may see (EncounterCountScopeResolver) and are null for everyone else.
  *
  * Encounters keep the code as sent; counts are summed per entry over its code and every alias code that resolves
- * to it (ADR 032). Codes that resolve to nothing are listed as they are.
+ * to it (ADR 002). Codes that resolve to nothing are listed as they are.
  */
 final readonly class MtsGlossaryFactory
 {
@@ -80,7 +80,7 @@ final readonly class MtsGlossaryFactory
      * Null when the code resolves to no diagram. An alias code shows its target diagram; the page code is the
      * target's code (MtsCatalogEntry::$code).
      *
-     * Indicators: the indicators assigned to the diagram in the catalog (definitions, ADR 032, #1157) for everyone;
+     * Indicators: the indicators assigned to the diagram in the catalog (definitions, ADR 002) for everyone;
      * with encounter access also the indicators seen with the diagram in the encounters in scope, with counts.
      * Indicators seen but not assigned are marked when the diagram has assignments.
      *

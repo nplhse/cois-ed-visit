@@ -12,8 +12,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * Plausibility table (ADR 033): the curated problem areas and the snapshots, for administrators and catalog reviewers.
- * Shows points, sources and statuses only, never counts (ADR 033, Privacy).
+ * Plausibility table (ADR 003): the curated problem areas and the snapshots, for administrators and catalog reviewers.
+ * Shows points, sources and statuses only, never counts (ADR 003, Privacy).
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]
 #[IsGranted('ROLE_ENCOUNTER_CATALOG_REVIEWER')]

@@ -23,14 +23,14 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Path;
 
 /**
- * Imports a curation package (#1198): adds missing entries, aliases, assignments, problem areas, PZC codes and rules,
+ * Imports a curation package: adds missing entries, aliases, assignments, problem areas, PZC codes and rules,
  * skips identical rows, and reports every difference as a conflict. Any conflict stops the import before anything is
  * written; nothing on this instance is changed, moved or deleted. When areas were added to, the seed draft is rebuilt;
  * a person activates it on the plausibility page.
  */
 #[AsCommand(
     name: 'app:encounter:curation:import',
-    description: 'Add the curated MTS catalog and plausibility problem areas of a package to this instance; conflicts stop the import (#1198; preview unless --apply).',
+    description: 'Add the curated MTS catalog and plausibility problem areas of a package to this instance; conflicts stop the import (preview unless --apply).',
 )]
 final readonly class ImportCurationPackageCommand
 {

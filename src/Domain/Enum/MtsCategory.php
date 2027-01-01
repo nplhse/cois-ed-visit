@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Domain\Enum;
 
 /**
- * Manchester Triage System category, `mts_category` and `retriage_category` of the `ed_visit` exchange format (#1047).
+ * Manchester Triage System category, `mts_category` and `retriage_category` of the `ed_visit` exchange format.
  */
 enum MtsCategory: string
 {

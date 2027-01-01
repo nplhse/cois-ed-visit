@@ -13,7 +13,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Migration Version20261206161347 (#2758): the plugin creates its tables itself when the application did not. The test
+ * Migration Version20261206161347: the plugin creates its tables itself when the application did not. The test
  * database comes from the migrations of the application, so it is the reference for the tables the plugin creates.
  */
 #[ResetDatabase]

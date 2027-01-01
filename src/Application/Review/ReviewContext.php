@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Review;
 use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 
 /**
- * Where a reviewer is in the match review (#1054): segment, period, the segment's filter and the sort order.
+ * Where a reviewer is in the match review: segment, period, the segment's filter and the sort order.
  * It travels with every link and form so that "skip" and decisions continue in the same list.
  *
  * Filters: "open" by kind (`conflicts`, `swaps`), "done" by status (`auto_accepted`, `confirmed`,

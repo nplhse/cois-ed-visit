@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Application\Matching\PlannedMatch;
 use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 
 /**
- * Compares a replayed plan of the matcher with a reference (#1057): reviewers' verdicts on pairs, or
+ * Compares a replayed plan of the matcher with a reference: reviewers' verdicts on pairs, or
  * the truth of synthetic data. Pure.
  *
  * Per status (automatic link, proposal) and score band: pairs, correct, wrong, unknown (the reference
@@ -125,7 +125,7 @@ final readonly class MatcherEvaluation
      * Allocations whose outcome is worse with the plausibility bonus than without it: an automatic link becomes a
      * proposal or nothing, a proposal becomes nothing. This happens when a competing candidate's bonus takes share of
      * the score; the decisive flag cannot mark it, because the pair is either stored with a lower status or not at all
-     * (ADR 030 amendment). Counts only.
+     * (ADR 001 amendment). Counts only.
      *
      * @param list<PlannedMatch> $withBonus
      * @param list<PlannedMatch> $withoutBonus

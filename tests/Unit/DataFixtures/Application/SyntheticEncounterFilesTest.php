@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Keys, exports and truth of synthetic encounter files (#1052), with five hand-made visits.
+ * Keys, exports and truth of synthetic encounter files, with five hand-made visits.
  */
 final class SyntheticEncounterFilesTest extends TestCase
 {

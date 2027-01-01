@@ -22,7 +22,7 @@ use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Creates or edits a curated problem area (ADR 033). Saving rebuilds the seed draft snapshot; the active snapshot
+ * Creates or edits a curated problem area (ADR 003). Saving rebuilds the seed draft snapshot; the active snapshot
  * never changes.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]

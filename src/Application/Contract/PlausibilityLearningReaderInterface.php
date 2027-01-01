@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Contract;
 
 /**
- * Reads what the learning job of the plausibility table learns from (ADR 033, #1155), over all hospitals.
+ * Reads what the learning job of the plausibility table learns from (ADR 003), over all hospitals.
  */
 interface PlausibilityLearningReaderInterface
 {

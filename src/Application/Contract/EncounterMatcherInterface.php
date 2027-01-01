@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Application\Matching\MatchRunResult;
 use Cois\Plugin\EdVisit\Application\Matching\MatchScope;
 
 /**
- * Runs the matcher of ED visits and IVENA allocations for a scope (ADR 030).
+ * Runs the matcher of ED visits and IVENA allocations for a scope (ADR 001).
  */
 interface EncounterMatcherInterface
 {

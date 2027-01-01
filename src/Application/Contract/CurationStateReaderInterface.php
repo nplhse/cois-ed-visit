@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Contract;
 use Cois\Plugin\EdVisit\Application\Curation\CurationState;
 
 /**
- * Reads the MTS catalog and the plausibility problem areas for the curation package (#1198).
+ * Reads the MTS catalog and the plausibility problem areas for the curation package.
  */
 interface CurationStateReaderInterface
 {

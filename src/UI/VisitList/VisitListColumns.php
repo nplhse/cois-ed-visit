@@ -10,7 +10,7 @@ use App\Shared\UI\Twig\DataTable\DataTableColumns;
 use Cois\Plugin\EdVisit\Application\Contract\VisitListReaderInterface;
 
 /**
- * Columns of the visit list (#1178). The visit time in the first, required column links to the visit detail
+ * Columns of the visit list. The visit time in the first, required column links to the visit detail
  * page, so the list needs no action column; on narrow screens it is the card title.
  */
 final class VisitListColumns implements DataTablePreferenceDefinitionInterface

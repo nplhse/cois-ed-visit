@@ -10,7 +10,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\ArrivalRoute;
 use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 
 /**
- * Decides which pairs of allocations and ED visits become automatic links or proposals (ADR 030; by
+ * Decides which pairs of allocations and ED visits become automatic links or proposals (ADR 001; by
  * default with the production points, matcher v1.2). Pure: it reads nothing and writes nothing.
  *
  * Score: each candidate visit of an allocation weighs 2^points (sum of the feature points,
@@ -25,7 +25,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
  * visit in that pass: then every such claim becomes a proposal marked as conflict and nothing is
  * reserved. Claims at or above the proposal threshold become proposals.
  *
- * Plausibility bonus (since v1.2, ADR 030 amendment, ADR 033): in pass 2 only, every candidate gets the bonus of its
+ * Plausibility bonus (since v1.2, ADR 001 amendment, ADR 003): in pass 2 only, every candidate gets the bonus of its
  * PZC × MTS diagram cell from the given snapshot ({@see PlausibilityBonus}), at most {@see MatchWeights::$plausibilityCap},
  * as contribution `plausibility` (0 included). It competes like any other point. A pair is marked decisive when its
  * score with the bonus removed from every candidate of the allocation stays below the threshold of its status
@@ -129,7 +129,7 @@ final readonly class MatchPlanner
 
     /**
      * Every candidate of one allocation in the given window, scored against each other and the "no match"
-     * option, without reservations or rejected pairs (match review, #1054). The review uses the widest
+     * option, without reservations or rejected pairs (match review). The review uses the widest
      * window ({@see MatchingSettings::reviewWindow()}), so a candidate's agreement there can differ from the
      * score stored by the pass that found the pair.
      *

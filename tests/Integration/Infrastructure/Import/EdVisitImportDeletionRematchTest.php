@@ -13,8 +13,8 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Deleting an ED import frees the allocations its encounters held (#1644): a corrected file of the same day is then
- * matched completely, as in a clean run. Moved from the core EncounterImportDeletionCleanupTest (#2714).
+ * Deleting an ED import frees the allocations its encounters held: a corrected file of the same day is then
+ * matched completely, as in a clean run. Moved from the core EncounterImportDeletionCleanupTest.
  *
  * Allocations X (10:00) and Y (11:00); ED import A with visits at 10:05 and 11:05, both linked by the matcher.
  */

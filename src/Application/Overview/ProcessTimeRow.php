@@ -6,7 +6,7 @@ namespace Cois\Plugin\EdVisit\Application\Overview;
 
 /**
  * One process interval of the overview. Mean, median and quartiles come from the valid durations: none without valid
- * durations, and from a single valid duration the mean and the median are that duration (#2876).
+ * durations, and from a single valid duration the mean and the median are that duration.
  */
 final readonly class ProcessTimeRow
 {

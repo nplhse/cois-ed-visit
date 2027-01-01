@@ -11,7 +11,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 
 /**
- * Populations of the match validation strata of one hospital and period (#1057), each in a reproducible
+ * Populations of the match validation strata of one hospital and period, each in a reproducible
  * random order: rows are ordered by md5(seed, stratum, id), so the same seed on the same data draws the
  * same sample. Period rules as in the match review: allocations by IVENA arrival, visits by matching
  * anchor (ED admission, else first assessment contact), whole days on the stored local wall clock.

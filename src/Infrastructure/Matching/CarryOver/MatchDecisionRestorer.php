@@ -22,7 +22,7 @@ use Psr\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * Writes the decisions kept before a rerun of an allocation import for its new allocations (ADR 050, #2108); the
+ * Writes the decisions kept before a rerun of an allocation import for its new allocations (ADR 004); the
  * kept match validation items follow in the same transaction and audit intent (ValidationItemRestorer).
  *
  * An item is restored for the one allocation of the hospital with its carry-over key, with its original

@@ -22,7 +22,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\VitalsReference;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Case card "Hospital course" (#1055). IVENA arrival 10:00, ED admission 10:07, first assessment
+ * Case card "Hospital course". IVENA arrival 10:00, ED admission 10:07, first assessment
  * 10:12, first physician 10:40, ED discharge 13:07.
  */
 final class HospitalCourseFactoryTest extends TestCase

@@ -33,8 +33,8 @@ use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * EncounterRepository::insertIfNew(): stored fields, the anchor and duplicate detection by fingerprint (ADR 029).
- * Visits of EncounterDataFixtures: one visit per day, identified by its date.
+ * EncounterRepository::insertIfNew(): stored fields, the anchor and duplicate detection by fingerprint (ADR 029 of the
+ * application). Visits of EncounterDataFixtures: one visit per day, identified by its date.
  *
  * Reprocessing an import with overlapping visits is tested in
  * tests/Encounter/Integration/Infrastructure/Import/EncounterImportRunTest::testReprocessKeepsTheImportsUnchangedVisitsAndTouchesNoOtherImport.

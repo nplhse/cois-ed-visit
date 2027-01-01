@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Learning job on the plausibility tool pages (ADR 033, #1155): only catalog reviewers with the beta role and
+ * Learning job on the plausibility tool pages (ADR 003): only catalog reviewers with the beta role and
  * administrators run it; the report shows replay figures only for hospitals on which the viewer holds the encounter
  * grant REVIEW (administrators: every hospital and the sum), never the count over all hospitals to a reviewer.
  */
@@ -166,7 +166,7 @@ final class PlausibilityLearningControllerTest extends WebTestCase
 
     /**
      * Visible text of the page. Figures are matched as whole numbers in it, so random values such as CSRF tokens or
-     * asset hashes in attributes cannot contain them by chance (#1337).
+     * asset hashes in attributes cannot contain them by chance.
      */
     private function pageText(Crawler $crawler): string
     {

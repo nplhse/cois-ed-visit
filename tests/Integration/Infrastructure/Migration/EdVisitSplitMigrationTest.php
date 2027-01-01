@@ -25,7 +25,7 @@ use Symfony\Component\Uid\Uuid;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Migration Version20261116183100 (the split of `ed_visit` out of `encounter`, #1300) and the plugin readers on its
+ * Migration Version20261116183100 (the split of `ed_visit` out of `encounter`) and the plugin readers on its
  * result. The split is 1:1 and fully reversible for today's data: down moves
  * every visit back into the encounter with the same id, uid and ED fields, up splits it again. The ED matching
  * history, the effective IVENA assignment and the encounter analytics are the same before and after.

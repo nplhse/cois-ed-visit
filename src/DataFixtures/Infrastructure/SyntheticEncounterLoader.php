@@ -12,7 +12,7 @@ use Cois\Plugin\EdVisit\DataFixtures\Application\PersistedVisit;
 use Cois\Plugin\EdVisit\DataFixtures\Application\SyntheticEncounterGenerator;
 
 /**
- * Generates the visits of one hospital and month from the allocations in the database (#1052):
+ * Generates the visits of one hospital and month from the allocations in the database:
  * `generate()` only samples, `load()` also writes them as one synthetic encounter import.
  */
 final readonly class SyntheticEncounterLoader
@@ -41,7 +41,7 @@ final readonly class SyntheticEncounterLoader
      *
      * @return list<PersistedVisit>
      *
-     * @psalm-api The fixture ignores the truth; DB tests (matcher, #1053) compare against it.
+     * @psalm-api The fixture ignores the truth; DB tests (matcher) compare against it.
      */
     public function load(Hospital $hospital, int $seed, string $month, \DateTimeImmutable $lastDay, User $createdBy, \DateTimeImmutable $uploadedAt, EncounterShares $shares = new EncounterShares()): array
     {

@@ -14,8 +14,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * Writes the matcher's rows (ADR 030). Automatic rows go straight to the connection inside the caller's
- * transaction; manual decisions go through the entity (#1054).
+ * Writes the matcher's rows (ADR 001). Automatic rows go straight to the connection inside the caller's
+ * transaction; manual decisions go through the entity.
  *
  * @extends ServiceEntityRepository<EncounterMatch>
  */
@@ -29,7 +29,7 @@ final class EncounterMatchRepository extends ServiceEntityRepository
 
     /**
      * Removes the open proposals of the given allocations; links, decisions and proposals marked "previously
-     * confirmed" (ADR 050, kept until a person decides) stay.
+     * confirmed" (ADR 004, kept until a person decides) stay.
      *
      * @param list<int> $allocationIds
      */
@@ -131,7 +131,7 @@ SQL,
 
     /**
      * The allocation of each encounter's effective pair (auto-accepted or confirmed), null without one: what
-     * `encounter.allocation_id` must say after an ED matching decision (#1300).
+     * `encounter.allocation_id` must say after an ED matching decision.
      *
      * @param list<int> $encounterIds
      *

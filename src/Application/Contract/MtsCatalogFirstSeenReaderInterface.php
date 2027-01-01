@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Contract;
 use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogKind;
 
 /**
- * Reads for the provisional MTS catalog entries of codes seen for the first time (ADR 032, #1157).
+ * Reads for the provisional MTS catalog entries of codes seen for the first time (ADR 002).
  */
 interface MtsCatalogFirstSeenReaderInterface
 {

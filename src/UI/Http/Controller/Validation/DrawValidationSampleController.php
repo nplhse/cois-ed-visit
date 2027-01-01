@@ -23,7 +23,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * Draws a new validation sample of one hospital (#1057) on its own page (#1402): the primary action of the
+ * Draws a new validation sample of one hospital on its own page: the primary action of the
  * hospital's validation page. After drawing, the new sample opens.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]

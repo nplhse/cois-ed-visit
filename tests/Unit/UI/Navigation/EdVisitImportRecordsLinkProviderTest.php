@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * The link from an ED visit import to its visits on the import detail page. Whether the page shows it (VIEW_CASES) is
- * tested in the core EncounterImportDetailPageTest with the test bundle's link (#2714).
+ * tested in the core EncounterImportDetailPageTest with the test bundle's link.
  */
 final class EdVisitImportRecordsLinkProviderTest extends TestCase
 {

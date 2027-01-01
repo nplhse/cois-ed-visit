@@ -39,7 +39,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Card "Hospital course" on the allocation case file (#1055): only with VIEW_CASES on the allocation's
+ * Card "Hospital course" on the allocation case file: only with VIEW_CASES on the allocation's
  * hospital (administrators implicitly). Allocation "linked" arrives at 10:00 on 12 October 2026 and is
  * linked automatically (score 0.9697) to a visit admitted at 10:07, first assessment 10:12, first
  * physician 10:40, ED discharge 13:07, with documented first vitals. Allocation "open" only has a
@@ -145,7 +145,7 @@ final class HospitalCourseCardTest extends WebTestCase
 
     public function testAnAssignmentTheEdVisitDecidesCannotBeRemovedByHand(): void
     {
-        // The core asks the course providers (#1375): while the ED visit returns a course, its review decides.
+        // The core asks the course providers: while the ED visit returns a course, its review decides.
         $reviewer = $this->user();
         $this->encounterGrant($this->hospital, $reviewer, [EncounterGrantAction::Review, EncounterGrantAction::ViewCases]);
         $this->hospitalGrant($this->hospital, $reviewer);
@@ -229,7 +229,7 @@ final class HospitalCourseCardTest extends WebTestCase
     {
         $viewer = $this->user();
         $this->encounterGrant($this->hospital, $viewer, [EncounterGrantAction::ViewCases]);
-        // The allocation case file in Explore needs access to the hospital as well (#1566).
+        // The allocation case file in Explore needs access to the hospital as well.
         $this->hospitalGrant($this->hospital, $viewer);
 
         return $viewer;

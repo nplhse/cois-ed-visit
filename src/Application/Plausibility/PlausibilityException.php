@@ -6,7 +6,7 @@ namespace Cois\Plugin\EdVisit\Application\Plausibility;
 
 /**
  * A change to the plausibility table that PlausibilityCuration, PlausibilitySnapshots or PlausibilityLearner refuses
- * (ADR 033). The message
+ * (ADR 003). The message
  * is the translation key `encounter.plausibility.error.<reason>` with parameters() in the `EdVisit` domain.
  */
 final class PlausibilityException extends \DomainException
@@ -33,7 +33,7 @@ final class PlausibilityException extends \DomainException
 
     public const string SNAPSHOT_NOT_ACTIVE = 'snapshot_not_active';
 
-    /** The learning job found no eligible pair (#1155). */
+    /** The learning job found no eligible pair. */
     public const string NO_ELIGIBLE_PAIRS = 'no_eligible_pairs';
 
     /**

@@ -14,10 +14,10 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 
 /**
- * Visit list of one hospital (#1178). One row per visit: the effective link is joined (the partial unique index
+ * Visit list of one hospital. One row per visit: the effective link is joined (the partial unique index
  * `uniq_encounter_match_effective_encounter` allows at most one), open proposals are only tested with EXISTS,
  * never joined. The period uses the matching anchor of the review (ED admission, else first assessment); a list
- * of one import ignores it (#1413).
+ * of one import ignores it.
  */
 final readonly class VisitListQuery implements VisitListReaderInterface
 {
@@ -176,7 +176,7 @@ SQL,
         $types = ['hospital' => Types::INTEGER];
 
         if (null !== $filter->importId) {
-            // All visits of the import, whatever their date (#1413).
+            // All visits of the import, whatever their date.
             $conditions[] = 'v.import_id = :import';
             $parameters['import'] = $filter->importId;
             $types['import'] = Types::INTEGER;

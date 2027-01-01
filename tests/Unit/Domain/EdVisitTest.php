@@ -89,7 +89,7 @@ final class EdVisitTest extends TestCase
     }
 
     /**
-     * The age as the source documents it (#1981): infants with 0, people older than 99 with their age.
+     * The age as the source documents it: infants with 0, people older than 99 with their age.
      *
      * @return iterable<string, array{int}>
      */

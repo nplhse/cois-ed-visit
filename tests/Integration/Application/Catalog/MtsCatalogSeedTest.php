@@ -11,7 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The migration seeds the MTS catalog with the content of mts-de.json (ADR 032, #1082): 40 diagrams and
+ * The migration seeds the MTS catalog with the content of mts-de.json (ADR 002): 40 diagrams and
  * 70 indicators, curated, source orbis_export, codes derived like the tool, English names for 39 diagrams, no
  * aliases and no assignments.
  */

@@ -13,7 +13,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
- * Learns a draft snapshot of the global plausibility table from the eligible pairs of all hospitals (ADR 033, #1155).
+ * Learns a draft snapshot of the global plausibility table from the eligible pairs of all hospitals (ADR 003).
  * The active snapshot stays as it is; a person activates the draft on the tool page after reading its report.
  *
  * For operators: prints the period, the number of eligible pairs and the replay over all hospitals and per hospital
@@ -21,7 +21,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 #[AsCommand(
     name: 'app:encounter:learn-plausibility',
-    description: 'Learn a draft snapshot of the plausibility table from confirmed pairs and links the bonus did not decide (ADR 033; preview unless --apply).',
+    description: 'Learn a draft snapshot of the plausibility table from confirmed pairs and links the bonus did not decide (ADR 003; preview unless --apply).',
 )]
 final readonly class LearnPlausibilityCommand
 {

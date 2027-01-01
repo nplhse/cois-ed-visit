@@ -18,7 +18,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * app:encounter:curation:export and app:encounter:curation:import (#1198).
+ * app:encounter:curation:export and app:encounter:curation:import.
  */
 #[ResetDatabase]
 final class CurationPackageCommandTest extends KernelTestCase

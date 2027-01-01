@@ -104,7 +104,7 @@ jobs:
                   DATABASE_URL: postgres://app:password@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/app
 
             # The plugin tests migrated the test database. app:plugin:status --strict is what a deploy runs after the
-            # migrations: compatibility, migrations, plugin key and plugin obligations (#2893).
+            # migrations: compatibility, migrations, plugin key and plugin obligations.
             - name: Plugin status and obligations
               run: php bin/console app:plugin:status --env=test --strict
               env:

@@ -14,8 +14,9 @@ use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Score, passes, conflict, reservation and gap filling of the production matcher (v1.2 without plausibility snapshot, ADR 030) on
- * hand-checkable inputs. Score = 2^points / (2^4 "no match" + sum of 2^points of the allocation's candidates).
+ * Score, passes, conflict, reservation and gap filling of the production matcher (v1.2 without plausibility snapshot,
+ * ADR 001) on hand-checkable inputs. Score = 2^points / (2^4 "no match" + sum of 2^points of the allocation's
+ * candidates).
  */
 final class MatchPlannerTest extends TestCase
 {

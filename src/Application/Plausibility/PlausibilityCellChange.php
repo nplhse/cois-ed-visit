@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Plausibility;
 use Cois\Plugin\EdVisit\Domain\Enum\PlausibilityCellSource;
 
 /**
- * Points of one cell in a reviewed snapshot and in the active snapshot (ADR 033, Privacy: points, source and change
+ * Points of one cell in a reviewed snapshot and in the active snapshot (ADR 003, Privacy: points, source and change
  * only, never counts). A null value means the snapshot has no such cell.
  */
 final readonly class PlausibilityCellChange

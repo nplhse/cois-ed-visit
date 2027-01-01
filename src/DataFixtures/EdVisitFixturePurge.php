@@ -8,8 +8,8 @@ use App\DataFixtures\Purger\FixturePurgeParticipantInterface;
 use Cois\Plugin\EdVisit\Application\Plausibility\PlausibilityCuration;
 
 /**
- * What a fixture load keeps of the ED visit data (#1300): the MTS catalog, seeded by its migration and maintained in
- * the app (ADR 032), and the curated problem areas of the plausibility table (ADR 033, #1219). Their snapshots and
+ * What a fixture load keeps of the ED visit data: the MTS catalog, seeded by its migration and maintained in
+ * the app (ADR 002), and the curated problem areas of the plausibility table (ADR 003). Their snapshots and
  * cells are derived from them and from the purged data, so they are purged and the seed draft is rebuilt afterwards;
  * nothing is activated.
  */

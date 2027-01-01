@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Overview;
 
 /**
- * Descriptive overview of the encounter data of one hospital for one period (#1055). Each list
+ * Descriptive overview of the encounter data of one hospital for one period. Each list
  * states its denominator; see docs/hospital-overview.md of the plugin.
  */
 final readonly class EncounterOverview

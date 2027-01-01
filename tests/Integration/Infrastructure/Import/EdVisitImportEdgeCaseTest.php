@@ -18,8 +18,8 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Edge cases of the ED visit import (#1048): the admitting department and the suspected-duplicate mapping. Moved from
- * the core EncounterImportEdgeCaseTest (#2714). The department lookup itself is tested in
+ * Edge cases of the ED visit import: the admitting department and the suspected-duplicate mapping. Moved from
+ * the core EncounterImportEdgeCaseTest. The department lookup itself is tested in
  * tests/Encounter/Integration/Infrastructure/Query/DepartmentCatalogQueryTest.
  */
 #[ResetDatabase]

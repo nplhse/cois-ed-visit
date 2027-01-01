@@ -10,14 +10,14 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogStatus;
 use Symfony\Contracts\Service\ResetInterface;
 
 /**
- * The Manchester Triage System catalog (ADR 032, #1082): diagrams and indicators maintained in the database, read
+ * The Manchester Triage System catalog (ADR 002): diagrams and indicators maintained in the database, read
  * by the MTS glossary in Explore and the encounter pages.
  *
  * Resolution: an active entry (curated or provisional) resolves to itself; a merged entry and any other alias code
  * resolve through their alias to the active target, in one step. A code that resolves to nothing has no entry and
  * is shown as a code by the callers. Encounters keep the code as sent; only reading resolves it.
  *
- * The data preparation tool fetches the catalog from the public endpoint (toolCatalog(), #1157) and keeps the bundled
+ * The data preparation tool fetches the catalog from the public endpoint (toolCatalog()) and keeps the bundled
  * `mts-de.json` (bundledToolCatalog()) as offline fallback.
  *
  * Codes are derived from the German name exactly as the tool's `catalogCode()` does: lowercase,
@@ -28,7 +28,7 @@ final class MtsCatalog implements ResetInterface
 {
     public const string ID = 'mts-de';
 
-    /** Format name and version of the catalog the data preparation tool reads (#1157). */
+    /** Format name and version of the catalog the data preparation tool reads. */
     public const string TOOL_CATALOG_FORMAT = 'encounter-mts-catalog';
 
     public const int TOOL_CATALOG_VERSION = 1;
@@ -77,11 +77,11 @@ final class MtsCatalog implements ResetInterface
     }
 
     /**
-     * The catalog in the tool's format (#1157), from the database: curated entries with code, German and English name,
+     * The catalog in the tool's format, from the database: curated entries with code, German and English name,
      * and the aliases that resolve to a curated entry (alias code => target code). Served by the public catalog
      * endpoint; the tool recognises a source label when its code is an entry or alias code of the list.
      *
-     * Provisional entries are left out (user decision, #1157): their codes come from hospital exports and nobody has
+     * Provisional entries are left out (user decision): their codes come from hospital exports and nobody has
      * reviewed them, while the endpoint needs no login. The tool lists such codes as new values and writes them as
      * usual; nothing else changes.
      *
@@ -117,7 +117,7 @@ final class MtsCatalog implements ResetInterface
     }
 
     /**
-     * The bundled copy (`mts-de.json`, German labels) in the tool's format, the tool's offline fallback (#1157). Codes
+     * The bundled copy (`mts-de.json`, German labels) in the tool's format, the tool's offline fallback. Codes
      * are derived from the labels; the bundled copy has no English names and no aliases.
      *
      * @return array{format: string, version: int, id: string, diagrams: list<array{code: string, name: string, englishName: ?string}>, indicators: list<array{code: string, name: string, englishName: ?string}>, aliases: array{diagrams: array<string, string>, indicators: array<string, string>}}
@@ -150,7 +150,7 @@ final class MtsCatalog implements ResetInterface
     }
 
     /**
-     * Codes of the active indicators assigned to an active diagram (definitions, ADR 032), ordered by code.
+     * Codes of the active indicators assigned to an active diagram (definitions, ADR 002), ordered by code.
      *
      * @return list<string>
      */

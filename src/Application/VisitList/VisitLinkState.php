@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\VisitList;
 
 /**
- * Link state of one ED visit in the visit list and on its detail page (#1178).
+ * Link state of one ED visit in the visit list and on its detail page.
  *
  * `Linked`: an effective link (`auto_accepted` or `confirmed`). `Pending`: no effective link and at least one
  * open proposal; review information, shown only with REVIEW. `Unlinked`: everything else, including visits

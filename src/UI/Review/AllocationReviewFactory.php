@@ -23,7 +23,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 use Cois\Plugin\EdVisit\UI\Glossary\MtsNames;
 
 /**
- * View data of the review page of one allocation (#1054): the allocation, every candidate visit of the
+ * View data of the review page of one allocation: the allocation, every candidate visit of the
  * review window with its feature contributions, the stored pair and the visit's links elsewhere, and the
  * swap proposal of the allocation.
  *
@@ -165,7 +165,7 @@ final readonly class AllocationReviewFactory
     }
 
     /**
-     * MTS triage of a visit with display names (MTS glossary, #1056); codes not in the catalog are shown as
+     * MTS triage of a visit with display names (MTS glossary); codes not in the catalog are shown as
      * stored.
      *
      * @param array{category: ?string, diagram: ?string, indicator: ?string}|null $triage

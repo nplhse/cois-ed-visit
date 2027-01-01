@@ -8,7 +8,7 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Life cycle of a plausibility snapshot (ADR 033): `draft` → `active` → `retired`. At most one snapshot is active;
+ * Life cycle of a plausibility snapshot (ADR 003): `draft` → `active` → `retired`. At most one snapshot is active;
  * active and retired snapshots never change.
  */
 enum PlausibilitySnapshotStatus: string implements TranslatableInterface

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Rector with the rules of the application (ADR 057), only for the plugin's own code. Runs in the folder of the
+// Rector with the rules of the application (its ADR 057), only for the plugin's own code. Runs in the folder of the
 // application with the plugin in plugins/ed-visit, see the Makefile.
 
 use Rector\Config\RectorConfig;

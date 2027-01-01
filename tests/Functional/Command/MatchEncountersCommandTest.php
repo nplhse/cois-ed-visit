@@ -15,7 +15,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * `app:encounter:match` for a hospital and period (#1053).
+ * `app:encounter:match` for a hospital and period.
  */
 #[ResetDatabase]
 final class MatchEncountersCommandTest extends KernelTestCase

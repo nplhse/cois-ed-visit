@@ -35,7 +35,7 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Carry-over of manual match decisions when an allocation import is reprocessed (ADR 050, #2108).
+ * Carry-over of manual match decisions when an allocation import is reprocessed (ADR 004).
  *
  * Fixture, all on 12 October 2026, every pair 9 points (0.9697, automatic link) as in EncounterMatcherTest:
  *

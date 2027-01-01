@@ -21,7 +21,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
 /**
- * Adds the ED visits to the sample data of the application (ADR 061): one to three hospitals of different sizes,
+ * Adds the ED visits to the sample data of the application (its ADR 061): one to three hospitals of different sizes,
  * depending on the fixture profile and starting with the one of the demo user `foo`, for the last twelve months of the
  * event, matched with the allocations. The ED statistics show one hospital at a time, so more hospitals would only cost
  * time.
@@ -29,7 +29,8 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
  * It can run again. A month is written completely or not at all, and a month that exists is left out. The matcher runs
  * for every month each time, because an earlier run may have stopped before it; it keeps links and decisions.
  *
- * `foo` gets the pilot role and an encounter grant for its own hospital (ADR 028). Administrators see all of them.
+ * `foo` gets the pilot role and an encounter grant for its own hospital (ADR 028 of the application). Administrators
+ * see all of them.
  */
 #[AsEventListener]
 final readonly class AddSampleVisits

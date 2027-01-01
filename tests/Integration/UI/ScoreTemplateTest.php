@@ -10,7 +10,7 @@ use Symfony\Component\DomCrawler\Crawler;
 use Twig\Environment;
 
 /**
- * The shared agreement and points of a pair (`@EdVisit/review/_score.html.twig`, #1402).
+ * The shared agreement and points of a pair (`@EdVisit/review/_score.html.twig`).
  */
 final class ScoreTemplateTest extends KernelTestCase
 {

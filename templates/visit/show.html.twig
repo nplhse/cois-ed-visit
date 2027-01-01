@@ -1,5 +1,5 @@
 {#
-    Detail page of one ED visit (#1178). Built from the visit alone; an allocation link is optional.
+    Detail page of one ED visit. Built from the visit alone; an allocation link is optional.
     Clinical times come from the visit; the allocation's time is shown only as the expected IVENA arrival.
 #}
 {% extends '@Shared/_layout_vertical.html.twig' %}
@@ -10,7 +10,7 @@
 {% set anchor_is_admission = times.edAdmissionAt is not null %}
 {% set anchor_at = times.edAdmissionAt ?? times.firstAssessmentContactAt ?? encounter.anchorAt %}
 {% set link = course.link %}
-{# A section is shown only when it holds a value (#1401). #}
+{# A section is shown only when it holds a value. #}
 {% set has_triage = encounter.triage.category is not null or encounter.triage.diagram is not null or encounter.triage.indicator is not null or encounter.triage.painScore is not null %}
 {% set has_intervals = course.intervals|filter(value => value.minutes is not null) is not empty %}
 {% set has_times = course.timeline is not empty %}
@@ -227,7 +227,7 @@
                         </twig:Card>
                     {% endif %}
 
-                    {# Records of other encounter schemas at this encounter (ADR 037). #}
+                    {# Records of other encounter schemas at this encounter (ADR 037 of the application). #}
                     {% if record_sections is not empty %}
                         <twig:Card id="further-data" class="mb-3" title="{{ 'encounter.visit.section.further'|trans({}, d) }}" padding="none">
                             {% for section in record_sections %}
@@ -269,7 +269,7 @@
                                             {% if allocation.urgency is not null %}{{ badges.render('allocation_urgency', allocation.urgency.value) }}{% else %}–{% endif %}
                                         </div>
                                     </div>
-                                    {# Further allocation data follows the allocation's own access rule (ADR 011). #}
+                                    {# Further allocation data follows the allocation's own access rule (ADR 011 of the application). #}
                                     {% if is_granted('VIEW', allocation) %}
                                         {% set resources = [
                                             {on: allocation.requiresResus, label: 'field.requiresResus'|trans({}, 'messages')},

@@ -24,10 +24,10 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * Review of one plausibility snapshot before it is activated (ADR 033): per problem area the points and source of its
+ * Review of one plausibility snapshot before it is activated (ADR 003): per problem area the points and source of its
  * cells and the change against the active snapshot; per PZC × diagram the changed bonus. No counts per cell (Privacy).
  *
- * A learned snapshot (#1155) also shows its learning period and parameters and the replay figures of its report, only
+ * A learned snapshot also shows its learning period and parameters and the replay figures of its report, only
  * for the hospitals on which the viewer holds the encounter grant `REVIEW` (EncounterVoter); administrators see every
  * hospital and the sum over all of them. A reviewer without a review grant sees no replay figures.
  */

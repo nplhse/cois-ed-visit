@@ -22,13 +22,13 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\UX\Pagination\PaginatorInterface;
 
 /**
- * One validation sample (#1057): its report per stratum and score band, weighted by the population when
+ * One validation sample: its report per stratum and score band, weighted by the population when
  * it was drawn, and its items with their verdicts.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]
 final class ShowValidationSampleController extends AbstractController
 {
-    /** Page sizes of the case list (DataTable footer, #1402). */
+    /** Page sizes of the case list (DataTable footer). */
     private const array PAGE_SIZES = [25, 50, 100];
 
     public function __construct(

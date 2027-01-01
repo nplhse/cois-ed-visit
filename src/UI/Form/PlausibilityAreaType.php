@@ -21,7 +21,7 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 /**
- * A curated problem area of the plausibility table (ADR 033): names, PZC codes (codes and ranges, PzcCodeList) and the
+ * A curated problem area of the plausibility table (ADR 003): names, PZC codes (codes and ranges, PzcCodeList) and the
  * points per active MTS diagram (none or +1 … +3).
  *
  * @extends AbstractType<array{germanName: ?string, englishName: ?string, pzcCodes: ?string, diagrams: array<string, ?int>}>
