@@ -241,6 +241,6 @@ them apart, and state the share. Pass-1 links and manual decisions are unaffecte
 ## References
 
 - [Plausibility table](../plausibility.md): how it works today
-- [PZC ↔ MTS comparisons](../statistics-and-pages.md#pzc--mts-comparisons-linkage-bias)
+- [PZC ↔ MTS comparisons](../statistics.md#comparing-pzc-and-mts)
 - [ADR 001](001-encounter-allocation-matching.md): matching
 - [ADR 002](002-mts-catalog-as-maintained-data.md): MTS catalog

@@ -173,5 +173,5 @@ person links them, as today. Visits with a "previously confirmed" proposal count
 
 ## References
 
-- [Carry-over on reprocess](../matching.md#carry-over-on-reprocess): how it works today
+- [Carry-over on reprocess](../matching-runs.md#carry-over-on-reprocess): how it works today
 - [ADR 001](001-encounter-allocation-matching.md): matching
