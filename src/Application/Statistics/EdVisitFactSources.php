@@ -17,7 +17,7 @@ use Symfony\Component\Translation\TranslatableMessage;
 
 /**
  * The dimensions of the ED visit in the Analysis Explorer, the view `ed_visit_facts` (ADR 059, #2845). An encounter has
- * at most one ED visit. The rules of each dimension are in `docs/statistics-and-pages.md`.
+ * at most one ED visit. The rules of each dimension are in `docs/statistics.md`.
  *
  * @psalm-api Collected through the tag of the interface.
  */

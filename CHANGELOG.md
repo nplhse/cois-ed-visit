@@ -24,6 +24,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The documentation of matching, review, plausibility and statistics is split into shorter pages for users, operators and
+  developers. It describes the current state ([#2758](https://github.com/nplhse/collaborative-ivena-statistics/issues/2758)).
 - The decisions about matching, the MTS catalog, the plausibility table and the carry-over on reprocess are in
   `docs/decisions/` as ADR 001 to 004. Before, they were ADRs of the application ([#2758](https://github.com/nplhse/collaborative-ivena-statistics/issues/2758)).
 - The plugin has its own repository. The package needs application 0.6.0-beta or later

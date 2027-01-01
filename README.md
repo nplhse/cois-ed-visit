@@ -103,7 +103,7 @@ The plugin works without any configuration. To change how visits are matched, se
 |---|---|
 | prepare an export | [Exchange format](docs/exchange-format.md) |
 | understand how visits and allocations are linked | [Matching](docs/matching.md) |
-| know what the figures mean | [Statistics and pages](docs/statistics-and-pages.md) |
+| know what the figures mean | [ED visits in the statistics](docs/statistics.md) |
 | change settings | [Configuration](docs/configuration.md) |
 | work on the code | [Development](docs/development.md) |
 

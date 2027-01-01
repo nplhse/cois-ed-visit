@@ -225,6 +225,6 @@ manual decisions stay, open proposals are recomputed by the next run over their 
 ## References
 
 - [Matching](../matching.md): how the matcher works today
-- [Match review and validation](../match-review.md)
+- [Match review](../match-review.md) and [match validation](../match-validation.md)
 - [ADR 003](003-learning-plausibility-table.md): plausibility table
 - [ADR 004](004-carry-over-of-match-decisions-on-reprocess.md): carry-over on reprocess

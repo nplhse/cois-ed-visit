@@ -6,7 +6,7 @@ namespace Cois\Plugin\EdVisit\Application\Overview;
 
 /**
  * Descriptive overview of the encounter data of one hospital for one period (#1055). Each list
- * states its denominator; see docs/statistics-and-pages.md#hospital-overview of the plugin.
+ * states its denominator; see docs/hospital-overview.md of the plugin.
  */
 final readonly class EncounterOverview
 {
