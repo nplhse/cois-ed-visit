@@ -1,10 +1,10 @@
 # Matching
 
-Summary of [ADR 030](../../../docs/02-architecture/decisions/030-encounter-allocation-matching.md):
+Summary of [ADR 030](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/030-encounter-allocation-matching.md):
 
 - Same hospital; pass 1 EMS arrivals, −20 … +45 min, age ±2; pass 2 the rest, −30 … +90 min, age ±5.
 - Features: time difference, gender, age difference, arrival route, physician vehicle, work accident.
-  MTS category, MTS indicator and admitting department are not used. Since matcher `1.2.0` (#1154) pass 2 adds
+  MTS category, MTS indicator and admitting department are not used. Since matcher `1.2.0` ([#1154](https://github.com/nplhse/collaborative-ivena-statistics/issues/1154)) pass 2 adds
   a bonus of 0 … +3 when PZC and MTS diagram are plausible together in the active snapshot
   ([plausibility table](plausibility.md)); pass 1 never uses the diagram.
 - Score 0.0–1.0 with competition between candidates, shown as agreement with feature contributions.
@@ -14,7 +14,7 @@ Summary of [ADR 030](../../../docs/02-architecture/decisions/030-encounter-alloc
 - Pass 1 reserves both sides; later runs only fill gaps and never reassign links. The review may
   propose a targeted swap.
 
-Implemented in #1053 (matcher version `1.0.0`); production matcher since #1154: `1.2.0` (`1.1.0` before; see [ADR 030](../../../docs/02-architecture/decisions/030-encounter-allocation-matching.md#matcher-versions) and the matcher versions below). The review is #1054 ([Match review](match-review.md#match-review)); the overview and the case card (#1055) show links as described in [Statistics in the pilot](statistics-and-pages.md).
+Implemented in [#1053](https://github.com/nplhse/collaborative-ivena-statistics/issues/1053) (matcher version `1.0.0`); production matcher since [#1154](https://github.com/nplhse/collaborative-ivena-statistics/issues/1154): `1.2.0` (`1.1.0` before; see [ADR 030](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/030-encounter-allocation-matching.md#matcher-versions) and the matcher versions below). The review is [#1054](https://github.com/nplhse/collaborative-ivena-statistics/issues/1054) ([Match review](match-review.md#match-review)); the overview and the case card ([#1055](https://github.com/nplhse/collaborative-ivena-statistics/issues/1055)) show links as described in [Statistics in the pilot](statistics-and-pages.md).
 
 **Table `encounter_match`**, one row per pair of allocation and visit: `status` (`auto_accepted`,
 `proposed`, `confirmed`, `rejected`), `conflict`, `score`, `points`, `contributions` (points per feature),
@@ -86,7 +86,7 @@ snapshot, `1.2.0` differs from `1.1.0` only by the rendezvous rule. To apply `1.
 open proposals and unlinked cases of past months, run `app:encounter:match --hospital=<id> --from=… --to=… --apply` per
 hospital; check the effect first with `app:encounter:evaluate-matcher --snapshot=<id>`.
 
-**Runs** (`EncounterMatcher`, one transaction under the encounter hospital lock, which the review and the import take too). An automatic link is also written as the encounter's effective assignment in the same transaction (#1300):
+**Runs** (`EncounterMatcher`, one transaction under the encounter hospital lock, which the review and the import take too). An automatic link is also written as the encounter's effective assignment in the same transaction ([#1300](https://github.com/nplhse/collaborative-ivena-statistics/issues/1300)):
 
 1. Scope: the allocations of one hospital whose IVENA arrival falls on the given days; candidate visits
    from the pass windows around them, whatever their day.
@@ -120,7 +120,7 @@ link until a person decides; a decision ends the mark.
 
 ## Carry-over on reprocess
 
-ADR 050, #2108. Manual work survives reprocessing, requeueing and the deduplication; deletion still removes
+ADR 050, [#2108](https://github.com/nplhse/collaborative-ivena-statistics/issues/2108). Manual work survives reprocessing, requeueing and the deduplication; deletion still removes
 everything.
 
 **Allocation imports.** The carry-over key of an allocation is the deduplication key (`AllocationIdentityKey`):
@@ -144,13 +144,13 @@ department, assignment, dispatch area, raw indication).
    a carry-over is kept or restored.
 
 **ED visit imports.** A visit whose fingerprint changed takes over its encounter when it is the only replacement
-within its `case_key` (see [Reprocess](../../../docs/04-features/encounter/README.md#import)). Its confirmed links become proposals marked "previously
+within its `case_key` (see [Reprocess](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/encounter/README.md#import)). Its confirmed links become proposals marked "previously
 confirmed" that keep the earlier person and time; its rejected pairs are dropped and counted; validation items stay as
 the history of their samples. With several visits on one side the case is ambiguous.
 
 **Report.** The detail page of the import shows the counts of its last carry-over (allocation import) or of its last
 reprocess with replaced visits (ED visit import) to people with `EncounterAttribute::REVIEW` on the hospital, with a
-link to the match review ([extension point](../../../docs/02-architecture/extension-points.md#import-detail-sections)).
+link to the match review ([extension point](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/extension-points.md#import-detail-sections)).
 Numbers: only the share of linked visits and what derives from links changes, by keeping links that were lost before;
 a "previously confirmed" proposal counts as unlinked until confirmed.
 
@@ -163,5 +163,5 @@ sample data are matched when they are loaded.
 30/90/5). A change applies from the next run; existing links stay.
 
 **Read model**: `EncounterKeyChangeSummaryQuery` counts links and decisions per hospital;
-`EncounterOverviewQuery` and `HospitalCourseQuery` read them for the pages of #1055; `MatchReviewQuery` reads
+`EncounterOverviewQuery` and `HospitalCourseQuery` read them for the pages of [#1055](https://github.com/nplhse/collaborative-ivena-statistics/issues/1055); `MatchReviewQuery` reads
 the review (below).

@@ -2,7 +2,7 @@
 
 ## Synthetic data
 
-Implemented in #1052: development, tests and the demo use generated encounters of synthetic
+Implemented in [#1052](https://github.com/nplhse/collaborative-ivena-statistics/issues/1052): development, tests and the demo use generated encounters of synthetic
 allocations with known true links, never real data. The generator creates linked visits with time
 and age noise, self-presenters, EMS arrivals without allocation, repeat visits under one case number,
 visits without ED admission time and late assessments; it writes them straight into the database
@@ -12,13 +12,13 @@ overlapping exports and a truth file (`app:generate:encounter-files`). Details:
 
 The contract between the tool and the import is tested end to end in the ED visit plugin:
 `ed-visit-exchange-fixture.test.js` runs the tool core on the synthetic ORBIS-like sample and keeps its output in
-`plugins/ed-visit/tests/JavaScript/DataPrep/fixtures/orbis-mts-sample.ed_visit.csv`; `DataPrepToolOutputImportTest`
+`tests/JavaScript/DataPrep/fixtures/orbis-mts-sample.ed_visit.csv`; `DataPrepToolOutputImportTest`
 imports that file and expects no file or row rejects. The core tests the same contract with the test schema
 `test_visit` (`ShippedDataPrepToolTest`).
 
 ## Synthetic data generator
 
-Synthetic ED visits for the encounter pilot (#1052, [encounter README](../../../docs/04-features/encounter/README.md)) are generated from the synthetic allocations of a hospital, so matcher tests (#1053, #1057) know the true links. `app:encounter:evaluate-matcher --truth=<truth.json>` compares a replay of the matcher with that truth ([match validation](match-review.md#match-validation)). Code: `plugins/ed-visit/src/DataFixtures/`.
+Synthetic ED visits for the encounter pilot ([#1052](https://github.com/nplhse/collaborative-ivena-statistics/issues/1052), [encounter README](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/encounter/README.md)) are generated from the synthetic allocations of a hospital, so matcher tests ([#1053](https://github.com/nplhse/collaborative-ivena-statistics/issues/1053), [#1057](https://github.com/nplhse/collaborative-ivena-statistics/issues/1057)) know the true links. `app:encounter:evaluate-matcher --truth=<truth.json>` compares a replay of the matcher with that truth ([match validation](match-review.md#match-validation)). Code: `src/DataFixtures/`.
 
 `SyntheticEncounterGenerator` takes the allocations of one hospital and month (`AllocationSnapshot`: id, arrival, age, gender, urgency, emergency physician, air transport, work accident, department) and returns the visits with their truth (`SyntheticVisit`: case number, group, `ed_visit` cells, true allocation id, noise flags). Every group size is an exact rounded share (`EncounterShares`), not a random draw:
 
@@ -34,7 +34,7 @@ Synthetic ED visits for the encounter pilot (#1052, [encounter README](../../../
 | No ED admission time (first assessment contact only) | 5 % of all visits | 12 |
 | Late assessment: first assessment contact documented only after the first export | 2 % of all visits | 5 |
 
-- **Linked visits:** ED admission −5 … +15 min after the IVENA arrival (mostly 0 … +5), first assessment contact 1–15 min later; gender as in IVENA; arrival mode `physician_vehicle` with an emergency physician or by air, otherwise `ambulance` (a fifth of urgency 3 `patient_transport`), mapped to the arrival route as documented in [the encounter README](../../../docs/04-features/encounter/README.md#population); work accident `1` when IVENA has one; an admission goes to the allocation's department. MTS category follows the urgency.
+- **Linked visits:** ED admission −5 … +15 min after the IVENA arrival (mostly 0 … +5), first assessment contact 1–15 min later; gender as in IVENA; arrival mode `physician_vehicle` with an emergency physician or by air, otherwise `ambulance` (a fifth of urgency 3 `patient_transport`), mapped to the arrival route as documented in [the encounter README](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/encounter/README.md#population); work accident `1` when IVENA has one; an admission goes to the allocation's department. MTS category follows the urgency.
 - **Other groups** lie on random days of the month with a daily rhythm. Triage, times, disposition, care level and vitals are plausible but coarse (general knowledge, not measured); vitals are `documented_initial` as with the ORBIS profile.
 - **Case numbers** are digits (`9` + `yymm` + counter) in order of admission; fingerprint and case key are computed with the hospital's synthetic key when a row is written.
 - **Reproducible:** one random stream per seed, hospital and month (`encounters`, ADR 022); the order of the given allocations does not matter. No clock access.
@@ -60,7 +60,7 @@ Two output paths:
 
 The ED visit plugin (`EdVisitFixturePurge`) keeps:
 
-- the MTS catalog (`encounter_mts_*`, [ADR 032](../../../docs/02-architecture/decisions/032-mts-catalog-as-maintained-data.md));
-- the curated plausibility problem areas with their PZC codes and rules (`encounter_plausibility_area`, `_area_code`, `_area_diagram`, [ADR 033](../../../docs/02-architecture/decisions/033-learning-plausibility-table.md), #1219).
+- the MTS catalog (`encounter_mts_*`, [ADR 032](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/032-mts-catalog-as-maintained-data.md));
+- the curated plausibility problem areas with their PZC codes and rules (`encounter_plausibility_area`, `_area_code`, `_area_diagram`, [ADR 033](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/033-learning-plausibility-table.md), [#1219](https://github.com/nplhse/collaborative-ivena-statistics/issues/1219)).
 
 Plausibility snapshots and their cells are derived from the areas and from the purged data, so they are purged: the active, retired and learned snapshots are gone. After the purge, the plugin rebuilds one seed draft from the kept areas (`PlausibilityCuration::rebuildSeedDraft()`), in the same transaction as the purge and the fixtures. The draft is not activated: until an administrator or reviewer activates it on the plausibility page, the matcher's plausibility bonus is 0.

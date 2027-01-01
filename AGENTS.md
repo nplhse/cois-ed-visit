@@ -4,14 +4,14 @@ Instructions for coding agents working on the ED visit plugin (`nplhse/cois-ed-v
 through [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The plugin extends the application Collaborative IVENA Statistics. The rules of the application apply here too:
-its [AGENTS.md](../../AGENTS.md) (working with the maintainer, plan first, ask instead of assuming, checks, commits,
+its [AGENTS.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/AGENTS.md) (working with the maintainer, plan first, ask instead of assuming, checks, commits,
 pull requests, language). This file only adds what is specific to the plugin.
 
 ## The plugin and the application
 
 - The plugin is a Symfony bundle (`EdVisitBundle`) in a Composer package that requires `nplhse/cois-plugin-api`
-  ([ADR 057](../../docs/02-architecture/decisions/057-plugins-as-separate-packages.md)).
-- It uses only the [plugin API](../../docs/02-architecture/plugin-api.md) of the application. `PluginBoundaryTest`,
+  ([ADR 057](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/057-plugins-as-separate-packages.md)).
+- It uses only the [plugin API](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/plugin-api.md) of the application. `PluginBoundaryTest`,
   `PluginIntegrationSurfaceTest` and the plugin's `TranslationKeysTest` check it. If the plugin needs something that
   is not in the API, ask: the application gets a new hook first, and the test bundle uses it before the plugin does.
 - The application never names the plugin. Do not add plugin names, routes, tables or parameters to the application.
@@ -39,4 +39,4 @@ From the plugin folder, with the application in `../..` or in the folder `APP` n
 | `make cs-fix` | Fixes the code style |
 
 Psalm, Rector, twig-cs-fixer, ESLint and Prettier run with the configuration of the application (`make check` there)
-until the plugin has its own repository (#2758). Report what you ran and what you could not run.
+until the plugin has its own repository ([#2758](https://github.com/nplhse/collaborative-ivena-statistics/issues/2758)). Report what you ran and what you could not run.

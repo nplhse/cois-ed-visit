@@ -26,7 +26,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
  * - import B covers 10–31 October: visits on the 10th, 12th, 15th, 20th and 31st
  *
  * B's visits of the 10th, 12th and 15th are known from A and skipped; B creates the 20th and 31st. Inserting the
- * overlapping imports is tested in plugins/ed-visit/tests/Integration/Infrastructure/EncounterRepositoryTest.
+ * overlapping imports is tested in tests/Integration/Infrastructure/EncounterRepositoryTest.
  */
 #[ResetDatabase]
 final class EdVisitImportDeletionTest extends KernelTestCase

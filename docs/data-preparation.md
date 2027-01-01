@@ -1,11 +1,11 @@
 # Data preparation: the `ed_visit` contribution
 
-The data preparation tool is part of the encounter core ([data-preparation-tool.md](../../../docs/04-features/encounter/data-preparation-tool.md)). These sections
+The data preparation tool is part of the encounter core ([data-preparation-tool.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/encounter/data-preparation-tool.md)). These sections
 describe what the ED visit plugin contributes to it.
 
 ## MTS catalog
 
-`GET /data-prep/mts-catalog.json` (#1157, [ADR 032](../../../docs/02-architecture/decisions/032-mts-catalog-as-maintained-data.md))
+`GET /data-prep/mts-catalog.json` ([#1157](https://github.com/nplhse/collaborative-ivena-statistics/issues/1157), [ADR 032](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/032-mts-catalog-as-maintained-data.md))
 serves the maintained catalog in the tool's catalog format, with the same rules as `latest.json`: public,
 stateless, `Access-Control-Allow-Origin: *`, `X-Content-Type-Options: nosniff`, `Cache-Control: public,
 max-age=300` and an `ETag`. It only reads the catalog; entries are created by the import, never by this

@@ -1,11 +1,11 @@
 # Plausibility table
 
-Decided in [ADR 033](../../../docs/02-architecture/decisions/033-learning-plausibility-table.md) and the
-[ADR 030 amendment](../../../docs/02-architecture/decisions/030-encounter-allocation-matching.md#amendment-matcher-120)
-(#1136); implementation in #1153 (table and seed), #1154 (matcher `1.2.0`), #1155 (learning job) and #1156
-(analyses). The table, the seed and the review pages exist since #1153 (see [Implemented](#implemented-in-1153));
-matcher `1.2.0` reads the active snapshot in pass 2 since #1154 ([matching](matching.md)); the learning job and its
-report since #1155 ([learning job](#learning-job-1155)).
+Decided in [ADR 033](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/033-learning-plausibility-table.md) and the
+[ADR 030 amendment](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/030-encounter-allocation-matching.md#amendment-matcher-120)
+([#1136](https://github.com/nplhse/collaborative-ivena-statistics/issues/1136)); implementation in [#1153](https://github.com/nplhse/collaborative-ivena-statistics/issues/1153) (table and seed), [#1154](https://github.com/nplhse/collaborative-ivena-statistics/issues/1154) (matcher `1.2.0`), [#1155](https://github.com/nplhse/collaborative-ivena-statistics/issues/1155) (learning job) and [#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156)
+(analyses). The table, the seed and the review pages exist since [#1153](https://github.com/nplhse/collaborative-ivena-statistics/issues/1153) (see [Implemented](#implemented-in-1153));
+matcher `1.2.0` reads the active snapshot in pass 2 since [#1154](https://github.com/nplhse/collaborative-ivena-statistics/issues/1154) ([matching](matching.md)); the learning job and its
+report since [#1155](https://github.com/nplhse/collaborative-ivena-statistics/issues/1155) ([learning job](#learning-job-1155)).
 
 - **Cells:** exact PZC of the allocation × canonical MTS diagram of the visit's initial triage → bonus 0 … +3.
   When the exact cell has too few observations (minimum, 10 as starting value), the cell of the PZC's curated
@@ -19,7 +19,7 @@ report since #1155 ([learning job](#learning-job-1155)).
   Laplace smoothing, shrinkage towards the seed, minimum counts, cap +3; the report replays the draft
   cross-fitted by period.
 - **Snapshots:** `draft` → `active` → `retired`; activated by an administrator or a holder of
-  `ROLE_ENCOUNTER_CATALOG_REVIEWER` ([permission model](../../../docs/02-architecture/permission-model.md#encounter-grants)),
+  `ROLE_ENCOUNTER_CATALOG_REVIEWER` ([permission model](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/permission-model.md#encounter-grants)),
   audited. Active and retired snapshots are immutable.
 - **Matcher:** pass 2 only; the pair records the bonus (`plausibility` contribution), the snapshot id and
   whether the bonus was decisive. A new active snapshot changes no link or manual decision; open proposals
@@ -31,13 +31,13 @@ report since #1155 ([learning job](#learning-job-1155)).
   source (curated, learned) and the change against the active snapshot; replay counts and rates cover only
   the hospitals on which the viewer holds the encounter grant `REVIEW` (administrators: all).
 
-## Implemented in #1153
+## Implemented in [#1153](https://github.com/nplhse/collaborative-ivena-statistics/issues/1153)
 
 - **Tables** of the Encounter context: `encounter_plausibility_area` (code derived once from the German name,
   German and English name), `encounter_plausibility_area_code` (PZC → area, unique per PZC, so each PZC belongs to
   at most one area) and `encounter_plausibility_area_diagram` (curated rule: area × MTS diagram with points 0 … +3)
   hold the editable seed. `encounter_plausibility_snapshot` (status `draft` / `active` / `retired`, origin `seed` /
-  `learned`, activation and retirement time; since #1155 also period, eligible pairs, parameters and report of a
+  `learned`, activation and retirement time; since [#1155](https://github.com/nplhse/collaborative-ivena-statistics/issues/1155) also period, eligible pairs, parameters and report of a
   learned snapshot),
   `encounter_plausibility_snapshot_code` (the PZC → area membership copied into the snapshot, so editing an
   area never changes an active snapshot) and `encounter_plausibility_cell` (exact cell: PZC × canonical diagram code;
@@ -45,14 +45,14 @@ report since #1155 ([learning job](#learning-job-1155)).
   `curated` / `learned`; positives and negatives as counts for the learning job). Check constraints and a partial
   unique index keep points in range, each cell keyed by PZC or area, and at most one snapshot active.
   Development fixtures keep the three area tables but purge all snapshots and rebuild the seed draft from the
-  kept areas (#1219); no snapshot is active afterwards
-  ([Purging in development](../../../docs/03-development/fixtures.md#purging-in-development)).
+  kept areas ([#1219](https://github.com/nplhse/collaborative-ivena-statistics/issues/1219)); no snapshot is active afterwards
+  ([Purging in development](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/03-development/fixtures.md#purging-in-development)).
 - **Lookup** (`PlausibilityLookup`, `PlausibilityTable`): the stored diagram code resolves to its canonical code
   ([MTS glossary](mts-glossary.md)); then the exact cell if it has at least `ed_visit.plausibility.min_observations`
   observations (positives + negatives, default 10), otherwise the fallback cell of the PZC's area, otherwise 0. No
   PZC, no diagram or no active snapshot: 0. Indicator cells are not read. Points are capped at +3.
 - **Seed.** The migration `Version20261113235145` (and `Version20261206161347` of the plugin for a database without
-  these tables) carries the a-priori draft of #1136 (no real data, no counts) and
+  these tables) carries the a-priori draft of [#1136](https://github.com/nplhse/collaborative-ivena-statistics/issues/1136) (no real data, no counts) and
   builds one snapshot with status `draft` and origin `seed` from it: 24 problem areas with 114 PZC codes (list
   1.3.11) and 61 rules at +3, giving 61 fallback cells and 373 exact cells with counts 0. No snapshot is active, so
   the bonus is 0 until a person activates one. Codes named "sonstige" as a catch-all, transfers (KST),
@@ -60,7 +60,7 @@ report since #1155 ([learning job](#learning-job-1155)).
   diagrams (`unwohlsein_bei_erwachsenen`, `hautausschlaege` and others) have no rule. The seed needs the clinical
   review in the app before the first activation.
 - **Review pages** as the tool "Plausibility table" under `/tools/encounter-plausibility` (routes
-  `app_tools_encounter_plausibility*`, [ADR 031](../../../docs/02-architecture/decisions/031-tools-section-and-tool-registry.md)),
+  `app_tools_encounter_plausibility*`, [ADR 031](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/031-tools-section-and-tool-registry.md)),
   listed by `EncounterToolProvider` with the beta badge only for users with `ROLE_ENCOUNTER_CATALOG_REVIEWER` and
   `ROLE_ENCOUNTER_BETA`; the controllers check both roles (`^/tools` itself only needs `ROLE_USER`). Administrators
   also reach it from Admin → Data → MTS catalog:
@@ -78,13 +78,13 @@ report since #1155 ([learning job](#learning-job-1155)).
     described under [learning job](#learning-job-1155).
 - **Catalog merge.** A provisional diagram named by a curated rule cannot be merged
   (`MtsCatalogException::MERGE_HAS_PLAUSIBILITY_RULES`, [MTS glossary](mts-glossary.md)).
-- **Matcher** (#1154): `1.2.0` reads the active snapshot in pass 2 and stores the bonus, snapshot, level and
+- **Matcher** ([#1154](https://github.com/nplhse/collaborative-ivena-statistics/issues/1154)): `1.2.0` reads the active snapshot in pass 2 and stores the bonus, snapshot, level and
   decisive flag per pair ([matching](matching.md)).
-- **Transfer to another instance** (#1198): the problem areas travel with the curated catalog in a
+- **Transfer to another instance** ([#1198](https://github.com/nplhse/collaborative-ivena-statistics/issues/1198)): the problem areas travel with the curated catalog in a
   [curation package](curation-package.md); the import only adds and rebuilds the seed draft, activation stays manual.
-- **Not yet:** analyses (#1156).
+- **Not yet:** analyses ([#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156)).
 
-## Learning job (#1155)
+## Learning job ([#1155](https://github.com/nplhse/collaborative-ivena-statistics/issues/1155))
 
 `PlausibilityLearner` builds a **draft** snapshot with origin `learned` from the data of all hospitals; it never
 changes the active snapshot. Run it with the button "Learn draft" on `/tools/encounter-plausibility` (administrators and

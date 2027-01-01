@@ -1,10 +1,10 @@
 # Contributing
 
 The ED visit plugin follows the contribution rules of the application Collaborative IVENA Statistics: see its
-[CONTRIBUTING.md](../../CONTRIBUTING.md) (pull requests, Conventional Commits, English, checks before a pull request,
+[CONTRIBUTING.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/CONTRIBUTING.md) (pull requests, Conventional Commits, English, checks before a pull request,
 tests with the code). The plugin adds these rules:
 
--   The plugin uses only the [plugin API](../../docs/02-architecture/plugin-api.md) of the application. A change that
+-   The plugin uses only the [plugin API](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/plugin-api.md) of the application. A change that
     needs more starts with a new hook in the application.
 -   Texts go into the translation domain `EdVisit`, EN and DE together.
 -   Migrations of the plugin's own tables go into `migrations/` (namespace `Cois\Plugin\EdVisit\Migrations`) and are
