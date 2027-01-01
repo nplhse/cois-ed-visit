@@ -28,15 +28,25 @@ pull requests, language). This file only adds what is specific to the plugin.
   plugins the target state does not include. A migration class name never changes once it is released.
 - Never read the wall clock directly; use the clock of the application, as its AGENTS.md says.
 
+## Branches and issues
+
+- `main` is the only long-lived branch. Branch from it and open pull requests into `main`; merge commits only.
+- Releases are version tags. Create a tag only when the maintainer asks for it.
+- An issue number without a repository name in the code belongs to the application. In commit messages, issues and pull
+  requests write `nplhse/collaborative-ivena-statistics#123` for an issue of the application.
+- A change that needs the application as well starts there: first the pull request of the application, then the one of the
+  plugin.
+
 ## Checks
 
-From the plugin folder, with the application in `../..` or in the folder `APP` names:
+The tools and tests run inside a checkout of the application, with the plugin in `plugins/ed-visit`. From the plugin
+folder:
 
 | Command | Effect |
 |---|---|
 | `make test` | Plugin tests in the kernel of the application (`PATH_ARG` limits them) |
-| `make check` | PHPStan and PHP-CS-Fixer with the rules of the application |
-| `make cs-fix` | Fixes the code style |
+| `make test-js` | JavaScript tests |
+| `make check` | PHPStan, Psalm, Rector, PHP-CS-Fixer, Twig, translation files, Prettier and ESLint with the rules of the application |
+| `make cs-fix`, `make js-fix` | Fix the code style of PHP and JavaScript |
 
-Psalm, Rector, twig-cs-fixer, ESLint and Prettier run with the configuration of the application (`make check` there)
-until the plugin has its own repository ([#2758](https://github.com/nplhse/collaborative-ivena-statistics/issues/2758)). Report what you ran and what you could not run.
+Report what you ran and what you could not run.

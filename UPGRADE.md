@@ -5,5 +5,6 @@ Steps to upgrade the ED visit plugin between versions. The steps of the applicat
 
 ## To v0.1.0
 
-The plugin is not released yet. Its first release follows the release order of ADR 057: application 0.5.0 with the
-plugin still in `plugins/ed-visit`, then the plugin repository ([#2758](https://github.com/nplhse/collaborative-ivena-statistics/issues/2758)), then plugin `v0.1.0` with application 0.6.0.
+The plugin is not released yet. `v0.1.0` is the first release as a package of its own. It needs application 0.6.0 or
+later; in application 0.5 the plugin is part of the application. The release follows application 0.6.0
+([ADR 061](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/061-application-installations-and-plugins.md)).

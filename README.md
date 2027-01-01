@@ -8,15 +8,17 @@ bundle `EdVisitBundle` ([ADR 057](https://github.com/nplhse/collaborative-ivena-
 
 Source systems such as ORBIS are import profiles of the exchange format `ed_visit`, not plugins of their own.
 
-## Status
+## Contents
 
-Since [#1300](https://github.com/nplhse/collaborative-ivena-statistics/issues/1300) step 4 the bundle holds the ED visit code: schema, import, MTS catalog and curation, plausibility,
-matching with review, swap and validation, visit pages, the course in the case file, the admin pages of the
-catalog, the encounter analytics page under Statistics (Statistics page API) and the Stimulus controllers
-`encounter-match-review` and `encounter-overview-chart`, its part of the data preparation tool
-(`UI/DataPrep/EdVisitDataPrepContribution`, [#1301](https://github.com/nplhse/collaborative-ivena-statistics/issues/1301), with its files in `data-prep/`), and the synthetic ED data (`src/DataFixtures`:
-the sample data of an installation and `app:generate:encounter-files`). Its texts are in its own translation domain `EdVisit`; general
-labels and labels of core data come from the domains of the application.
+Schema, import, MTS catalog and curation, plausibility, matching with review, swap and validation, visit pages, the
+course in the case file, the admin pages of the catalog, the page with ED visits under Statistics, dimensions and cards
+for the statistics, its part of the data preparation tool (`UI/DataPrep/EdVisitDataPrepContribution`, with its files in
+`data-prep/`), and synthetic ED data (`src/DataFixtures`: the sample data of an installation and
+`app:generate:encounter-files`). Its texts are in its own translation domain `EdVisit`; general labels and labels of
+core data come from the domains of the application.
+
+The plugin was developed in the repository of the application until January 2027. Issue numbers in the code, for example
+`#1300`, belong to [that repository](https://github.com/nplhse/collaborative-ivena-statistics/issues).
 
 ## Layout
 
@@ -42,17 +44,36 @@ From the application the plugin uses only the [plugin API](https://github.com/np
 
 ## Installation
 
-The application requires the package from the Composer path repository `plugins/ed-visit` and enables
-`EdVisitBundle` in `config/bundles.php` for all environments. Run the migrations after enabling it.
+The plugin is not released yet. From `v0.1.0` on, an installation adds it with Composer
+([ADR 061](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/061-application-installations-and-plugins.md)):
+
+1. Get the package:
+
+    ```bash
+    composer require nplhse/cois-ed-visit
+    ```
+
+2. Enable the bundle in `config/bundles.php` of the installation:
+
+    ```php
+    Cois\Plugin\EdVisit\EdVisitBundle::class => ['all' => true],
+    ```
+
+3. Run the migrations and compile the assets:
+
+    ```bash
+    php bin/console doctrine:migrations:migrate
+    php bin/console asset-map:compile
+    ```
+
+4. Check the result with `php bin/console app:plugin:status --strict`.
 
 Without the bundle the application still boots and works: the encounter import offers the other registered
 schemas (or is hidden without any), the data preparation tool lists only their contributions, the conflict page
 shows candidates without a visit link, and the admin menu drops the MTS catalog. The tables stay, with their data.
 Without the bundle no entity maps them, so `doctrine:migrations:diff` and `doctrine:schema:update` propose to
 drop them ([#1372](https://github.com/nplhse/collaborative-ivena-statistics/issues/1372)): remove those statements from a generated migration, or drop the tables on purpose once the data
-is no longer needed. The tests in
-`tests/Encounter/Functional/WithoutEdVisit/` boot such a kernel (`tests/Support/Kernel/`);
-`make check-without-ed-visit` installs a copy without the package itself ([development workflow](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/03-development/development-workflow.md#install-without-the-ed-visit-plugin)).
+is no longer needed.
 
 ## Configuration
 
@@ -81,34 +102,27 @@ application configuration `app.encounter`.
 
 ## Tests and checks
 
-The tests run in the kernel of the application. From the plugin folder, with the application in `../..` (the
-current layout) or in the folder that `APP` names:
+The tests and tools run inside a checkout of the application, with the plugin in `plugins/ed-visit`, as in the
+[CI](.github/workflows/ci.yml). From the plugin folder:
 
 ```bash
+make check
 make test
-make phpstan
-make cs
+make test-js
 ```
 
-The application also runs the plugin tests (`make test PATH_ARG=plugins/ed-visit/tests`) and checks the plugin with
-its own tool configuration until the plugin has its own repository ([#2758](https://github.com/nplhse/collaborative-ivena-statistics/issues/2758)).
+`make help` lists the single checks. The plugin uses test helpers of the application (`App\Tests\Support\…`), which are
+not part of the plugin API.
 
 ## Compatibility
 
-| Plugin version | Plugin API | Tested application versions |
+| Plugin version | Plugin API | Application versions |
 |---|---|---|
-| unreleased (in the application repository) | ^1.0 | 0.5 |
+| unreleased | ^1.0 | 0.6.0-beta or later, before 1.0 |
 
-## Moving to its own repository
+Application 0.5 contains the plugin, so the separate package cannot be installed there.
 
-The plugin moves to the repository `nplhse/cois-ed-visit` in [#2758](https://github.com/nplhse/collaborative-ivena-statistics/issues/2758) (ADR 057). What still ties it to the application
-repository:
-
-| Dependency | For a separate repository |
-|---|---|
-| Tables created by core migrations from before the split (`ed_visit`, `encounter_match`, `encounter_mts_*`, `encounter_plausibility_*`, `encounter_validation_*`, `encounter_suspected_duplicate`); new tables of the plugin are in `migrations/` | solved: `Version20261206161347` creates these 15 tables and their reference data when all of them are missing and changes nothing when they exist. It stops when only some exist. `OwnTablesMigrationTest` compares both ways. The plugin therefore works with an application that still creates the tables and with one that does not ([#2755](https://github.com/nplhse/collaborative-ivena-statistics/issues/2755)) |
-| Test helpers of the application (`App\Tests\Support\…`) | not part of the plugin API; the plugin CI runs inside a checkout of the application |
-| Tool configuration: the application's `psalm.xml`, Rector, twig-cs-fixer, ESLint and Prettier still cover the plugin | own configuration in the plugin repository |
-| `.github/` of the plugin | runs only in its own repository |
-
-`make check-without-ed-visit` shows that the application side already works without the package.
+The migrations of the application before 1.0 may still create 15 tables of the plugin. `Version20261206161347` of the
+plugin creates these tables and their reference data when all of them are missing and changes nothing when they exist. It
+stops when only some exist. The plugin therefore works with both kinds of application versions
+([#2755](https://github.com/nplhse/collaborative-ivena-statistics/issues/2755)).

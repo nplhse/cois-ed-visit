@@ -24,6 +24,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The plugin has its own repository. The package needs application 0.6.0-beta or later
+  ([#2758](https://github.com/nplhse/collaborative-ivena-statistics/issues/2758)).
 - The plugin adds its synthetic ED visits through the event `SampleDataGenerated` of the application, also to an existing
   demo with `app:fixtures:load-plugins`. They cover the last twelve months instead of three and, depending on the
   fixture profile, one to three hospitals, and they are matched with the allocations. The fixture group `encounters` is
