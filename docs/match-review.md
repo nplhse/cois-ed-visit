@@ -2,23 +2,23 @@
 
 ## Match review
 
-Implemented in #1054. Pages under `/tools/encounter-review` (Tools card "ED match review"): beta role + encounter
+Implemented in [#1054](https://github.com/nplhse/collaborative-ivena-statistics/issues/1054). Pages under `/tools/encounter-review` (Tools card "ED match review"): beta role + encounter
 grant `REVIEW` on the hospital, or `ROLE_ADMIN`. The entry page shows the data pool as a table, one row per
 reviewable hospital with its linked and open allocations for the month of its latest visit, next to an overall
-status donut and the related encounter tools, also for a single hospital (#1402,
-[tools.md](../../../docs/04-features/tools.md#differences-between-the-tools)); administrators see every hospital with encounter data. Another hospital's page answers 403, an allocation
+status donut and the related encounter tools, also for a single hospital ([#1402](https://github.com/nplhse/collaborative-ivena-statistics/issues/1402),
+[tools.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/tools.md#differences-between-the-tools)); administrators see every hospital with encounter data. Another hospital's page answers 403, an allocation
 of another hospital under one's own hospital 404.
 
 **Period**: `from`/`to` (whole days, at most 92); by default the calendar month of the hospital's latest
 visit. Allocations count by expected IVENA arrival, visits by matching anchor (ED admission, else first
 assessment contact), both on the stored local wall clock.
 
-**Layout** follows the indication review ([indication-normalization.md](../../../docs/04-features/allocation/indication-normalization.md#review-worklist)):
+**Layout** follows the indication review ([indication-normalization.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/allocation/indication-normalization.md#review-worklist)):
 
 - **Worklist** `/tools/encounter-review/{hospital}`: one DataTable with three tabs and their counts (below), the
   period and the tab's filter in a filter drawer, sortable by arrival, agreement and time difference
   ("to review" and "done"), a "Review" action per row and mobile cards. "Start review" opens the first
-  allocation of the tab. Above the table the progress of the period (#1402): "x of y allocations decided", decided
+  allocation of the tab. Above the table the progress of the period ([#1402](https://github.com/nplhse/collaborative-ivena-statistics/issues/1402)): "x of y allocations decided", decided
   meaning linked automatically or by confirmation, or without link and open proposal after a person rejected a pair
   (`MatchReviewReaderInterface::progress()`; example in `MatchReviewControllerTest`: 1 of 3, after a rejection 2 of 3).
 - **Allocation page**: the comparison on the left, the candidate visits stacked in a narrower column on the
@@ -62,7 +62,7 @@ that window, the stored score of the pass that found the pair, and its status or
 The comparison column sets the chosen candidate against the allocation: expected IVENA arrival and ED admission (or the
 marked substitute, first assessment contact) side by side with the agreement between them, then per feature
 both compared values and the contribution (for, against, neutral or missing) and the total points (on phones each
-feature takes its own line above its two values and points, class `comparison-table`, #2426), and other
+feature takes its own line above its two values and points, class `comparison-table`, [#2426](https://github.com/nplhse/collaborative-ivena-statistics/issues/2426)), and other
 allocations proposed for the same visit. The total is coloured by what it would mean for a sole candidate
 (`MatchPlanner::agreementAlone()`): "fits well" (green) reaches the auto-accept threshold (8 points and more
 by default), "fits partly" (yellow) the proposal threshold (4–7), "hardly fits" (red) neither. It rates the
@@ -79,12 +79,12 @@ the candidate with the most points. The Stimulus controller `encounter-match-rev
 and enables only the decisions that apply to the chosen visit; the server checks again. The score is labelled
 "agreement" ("Übereinstimmung") and explained as a ranking, not a probability (ADR 030).
 
-**Case file link** (#1177): the page header has a button "View allocation" ("Zuweisung ansehen"; in the "More"
-menu below `xl`, #2359); it opens the allocation case file in Explore (`app_explore_allocation_show`), with the
+**Case file link** ([#1177](https://github.com/nplhse/collaborative-ivena-statistics/issues/1177)): the page header has a button "View allocation" ("Zuweisung ansehen"; in the "More"
+menu below `xl`, [#2359](https://github.com/nplhse/collaborative-ivena-statistics/issues/2359)); it opens the allocation case file in Explore (`app_explore_allocation_show`), with the
 [hospital course card](statistics-and-pages.md#case-card-hospital-course) and the full IVENA data, in a new tab, so the review
 keeps its choice and position. It is shown only with `ROLE_PARTICIPANT` and access to the hospital, which the case file requires
 (`AllocationVoter`, ADR 044) and the review does not; the case file applies its own rules to the card. The link
-from the visit list to the allocation follows the same rule (#1566). The
+from the visit list to the allocation follows the same rule ([#1566](https://github.com/nplhse/collaborative-ivena-statistics/issues/1566)). The
 validation item page has the same button before "Open in review"; for a visit without link each offered
 allocation links to its case file in its comparison instead.
 
@@ -125,10 +125,10 @@ chain A–V + B–W gives one link more and 6 + 7 − 9 = 4 points more.
 
 ## Match validation
 
-Implemented in #1057 (ADR 030, "Quality check"). Pages under `/tools/encounter-review/{hospital}/validation`,
+Implemented in [#1057](https://github.com/nplhse/collaborative-ivena-statistics/issues/1057) (ADR 030, "Quality check"). Pages under `/tools/encounter-review/{hospital}/validation`,
 linked from the review overview and from the entry page `/tools/encounter-review?mode=validation`, which
-lists the samples and the judged and open cases of each reviewable hospital (#1402); access as the review
-(beta role + encounter grant `REVIEW`, or `ROLE_ADMIN`). The hospital page has two columns (#1402): left the
+lists the samples and the judged and open cases of each reviewable hospital ([#1402](https://github.com/nplhse/collaborative-ivena-statistics/issues/1402)); access as the review
+(beta role + encounter grant `REVIEW`, or `ROLE_ADMIN`). The hospital page has two columns ([#1402](https://github.com/nplhse/collaborative-ivena-statistics/issues/1402)): left the
 samples (DataTable) and the two reports below; right the overall status (donut of judged and open cases of all
 samples, the same counts as the hospital's row in the data pool) and the related tools. Drawing a sample is the
 page's primary action and has its own page (`/tools/encounter-review/{hospital}/validation/new`, route
@@ -156,14 +156,14 @@ Score bands come from `ed_visit.validation.score_bands` (lower bounds, default 0
 `md5(seed, stratum, id)` and the first *n* are drawn, so the same seed on the same data draws the same
 sample. The sample stores period, *n*, seed, score bands, the current matcher version and the population
 of every cell; each item keeps the pair as sampled (status, score, band, points, pass, matcher version, and since
-#1156 the plausibility snapshot of its pass-2 bonus and whether the bonus was decisive; for items drawn before, the
+[#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156) the plausibility snapshot of its pass-2 bonus and whether the bonus was decisive; for items drawn before, the
 flag is empty: "not recorded").
 Drawing changes no link: automatic links stay effective while they are validated, and their origin stays
 visible on the item. Tables `encounter_validation_sample` and `encounter_validation_item`; samples go with
 their hospital, items with their sample, allocation or visit (`ON DELETE CASCADE`).
 
 **Verdicts** (item page: one item, one question, one decision; laid out like the review's allocation page,
-#1402): the case and the comparison on the left, the candidates on the right as a choice (agreement and points,
+[#1402](https://github.com/nplhse/collaborative-ivena-statistics/issues/1402)): the case and the comparison on the left, the candidates on the right as a choice (agreement and points,
 time and difference, gender/age/route marks, badges for a swap, a refusal or a link elsewhere), the verdicts in the
 decision bar below with their notes. Choosing a candidate shows its comparison on the left and turns the bar's link
 button to it; it sends `verdict=link` with the candidate as `partner`, and any other verdict ignores a chosen
@@ -194,7 +194,7 @@ A verdict and its link decisions are written in one transaction under one audit 
 - Changing a verdict later undoes no link (links are manual decisions now; change them in the review); the
   replacement follows the latest verdict.
 
-Every item page also offers "skip" on the left of the decision bar, like "Leave open" in the review (#1402): a
+Every item page also offers "skip" on the left of the decision bar, like "Leave open" in the review ([#1402](https://github.com/nplhse/collaborative-ivena-statistics/issues/1402)): a
 link to the next item without verdict after this one (wrapping
 around; the sample page when no other item is open) that records nothing and leaves the item open.
 "Unclear" is a verdict (the reviewer looked and cannot decide; it counts as judged and is left out of the
@@ -209,13 +209,13 @@ links, a matter of the thresholds), unclear, and the observed share correct (pai
 (unlinked cases) among the decisive verdicts with its Wilson 95 % interval. Per pair stratum an estimate
 weighted by the band populations, Σ N_b × share_b / Σ N_b, given only when every band with cases has a
 decisive verdict. The overview adds up the verdicts of all samples per matcher version, without population
-and weighting, because samples can overlap. Its table groups the columns (#1402): stratum (with the score band),
+and weighting, because samples can overlap. Its table groups the columns ([#1402](https://github.com/nplhse/collaborative-ivena-statistics/issues/1402)): stratum (with the score band),
 judged ("x of y judged" with a bar), the verdicts in one line (pairs: correct, wrong with another visit, wrong
 with no partner; unlinked cases: missed, no partner; unclear when there is one) and the share with its interval.
 
-**By plausibility snapshot** (#1156, `PlausibilityValidationReport`, pure; ADR 033): the overview also groups the
+**By plausibility snapshot** ([#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156), `PlausibilityValidationReport`, pure; ADR 033): the overview also groups the
 verdicts on sampled pairs (automatic links, proposals) by the matcher version of the pair as sampled, its plausibility
-snapshot and whether the bonus was decisive. Groups: "not recorded" (drawn before #1156; nothing is guessed), "no
+snapshot and whether the bonus was decisive. Groups: "not recorded" (drawn before [#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156); nothing is guessed), "no
 snapshot" (pass 1, versions before `1.2.0`, runs without an active snapshot), a snapshot whose bonus did not decide
 the pair, and a snapshot whose bonus decided it (highlighted).
 Each group shows, in the same grouped columns as the overview (matcher version and snapshot with the bonus group

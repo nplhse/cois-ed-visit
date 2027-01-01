@@ -1,7 +1,7 @@
 # Security Policy
 
 The ED visit plugin follows the security policy of the application Collaborative IVENA Statistics
-([SECURITY.md](../../SECURITY.md)).
+([SECURITY.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/SECURITY.md)).
 
 ## Supported Versions
 

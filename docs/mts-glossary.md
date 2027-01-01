@@ -1,14 +1,14 @@
 # MTS glossary
 
-Implemented in #1056. Help → Glossary → Manchester Triage System (`/help/glossary/mts`, one page
+Implemented in [#1056](https://github.com/nplhse/collaborative-ivena-statistics/issues/1056). Help → Glossary → Manchester Triage System (`/help/glossary/mts`, one page
 per diagram under `/help/glossary/mts/diagram/{code}`), contributed through the glossary
-extension point ([explore-glossary.md](../../../docs/04-features/allocation/explore-glossary.md)); Allocation does not depend
+extension point ([explore-glossary.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/allocation/explore-glossary.md)); Allocation does not depend
 on Encounter. The sections link to the triage and retriage variables of the data catalog that store their
-codes and back (#1507). Every registered user reads the definitions (#1541); counts follow encounter access, and
+codes and back ([#1507](https://github.com/nplhse/collaborative-ivena-statistics/issues/1507)). Every registered user reads the definitions ([#1541](https://github.com/nplhse/collaborative-ivena-statistics/issues/1541)); counts follow encounter access, and
 the links to the data catalog need the participant role.
 
-- **Catalog in the database.** Implemented in #1082 as decided in
-  [ADR 032](../../../docs/02-architecture/decisions/032-mts-catalog-as-maintained-data.md). Tables of the Encounter
+- **Catalog in the database.** Implemented in [#1082](https://github.com/nplhse/collaborative-ivena-statistics/issues/1082) as decided in
+  [ADR 032](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/032-mts-catalog-as-maintained-data.md). Tables of the Encounter
   context: `encounter_mts_diagram` and `encounter_mts_indicator` (stable code, German name, optional English
   name, source `orbis_export` / `mts_edition` / `manual` / `first_seen`, status `curated` / `provisional` /
   `merged`, first seen), `encounter_mts_alias` (kind, alias code, label, target code) and
@@ -37,7 +37,7 @@ the links to the data catalog need the participant role.
     assignments or curated rules of the [plausibility table](plausibility.md) name it. Undo removes the alias and makes the entry `provisional` again. Encounter rows are never
     touched.
   - Diagram–indicator assignments between active entries, created and removed.
-- **Provisional entries (#1157).** The import creates an entry for every MTS code of a stored visit (initial
+- **Provisional entries ([#1157](https://github.com/nplhse/collaborative-ivena-statistics/issues/1157)).** The import creates an entry for every MTS code of a stored visit (initial
   triage and retriage, diagram and indicator) that resolves to nothing: no entry of the kind with that code, in
   any status, and no alias code. Status `provisional`, source `first_seen`, the code as German name (the
   exchange file carries codes, not labels), `first_seen_at` the time of the import; which hospital sent it is
@@ -49,12 +49,12 @@ the links to the data catalog need the participant role.
   merge or curate.
 - **Backfill.** `php bin/console app:encounter:mts-catalog:backfill-first-seen --apply` creates the same entries for
   codes already stored in `encounter` (first seen = creation time of the oldest encounter with the code);
-  safe to run again. Run it once when releasing #1157.
-- **Catalog for the tool (#1157).** `GET /data-prep/mts-catalog.json` (public, read only) serves the curated
-  entries and the aliases to them (provisional entries stay off the public endpoint until a person curates them); the tool keeps `plugins/ed-visit/src/Application/Catalog/mts-de.json` as offline
+  safe to run again. Run it once when releasing [#1157](https://github.com/nplhse/collaborative-ivena-statistics/issues/1157).
+- **Catalog for the tool ([#1157](https://github.com/nplhse/collaborative-ivena-statistics/issues/1157)).** `GET /data-prep/mts-catalog.json` (public, read only) serves the curated
+  entries and the aliases to them (provisional entries stay off the public endpoint until a person curates them); the tool keeps `src/Application/Catalog/mts-de.json` as offline
   fallback and writes the code of the source label, also for an alias
   ([data-preparation.md](data-preparation.md#mts-catalog)).
-- **Transfer to another instance (#1198).** `app:encounter:curation:export` / `app:encounter:curation:import`
+- **Transfer to another instance ([#1198](https://github.com/nplhse/collaborative-ivena-statistics/issues/1198)).** `app:encounter:curation:export` / `app:encounter:curation:import`
   carry the curated entries, aliases (a former merge as its alias) and assignments, together with the problem
   areas, in one [curation package](curation-package.md). The import only adds; differences such as another name
   under the same code or a provisional entry on the target are conflicts, resolved here in the back office.
@@ -76,9 +76,9 @@ the links to the data catalog need the participant role.
   code. A diagram page counts all encounters with the diagram (total) and per indicator; encounters of
   the diagram without an indicator are one extra row.
 - **Small counts.** Every count is shown exactly; 0 is shown as a dash. The counts come only from hospitals the
-  viewer has encounter access to, so no small-cell rule applies (#2876).
+  viewer has encounter access to, so no small-cell rule applies ([#2876](https://github.com/nplhse/collaborative-ivena-statistics/issues/2876)).
 - **Diagram page.** Lists the indicators assigned to the diagram in the catalog (diagram–indicator
-  assignments between active entries, definitions, #1157) to every participant, without counts. Users with
+  assignments between active entries, definitions, [#1157](https://github.com/nplhse/collaborative-ivena-statistics/issues/1157)) to every participant, without counts. Users with
   encounter access also see the indicators seen with the diagram in the encounters they may see, all rows
   with counts; seen indicators that are not assigned are marked "not assigned in the catalog" when the diagram
   has assignments, and seen codes that resolve to nothing are marked "not in the catalog". Filter on name and

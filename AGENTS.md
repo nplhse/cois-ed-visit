@@ -4,14 +4,14 @@ Instructions for coding agents working on the ED visit plugin (`nplhse/cois-ed-v
 through [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The plugin extends the application Collaborative IVENA Statistics. The rules of the application apply here too:
-its [AGENTS.md](../../AGENTS.md) (working with the maintainer, plan first, ask instead of assuming, checks, commits,
+its [AGENTS.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/AGENTS.md) (working with the maintainer, plan first, ask instead of assuming, checks, commits,
 pull requests, language). This file only adds what is specific to the plugin.
 
 ## The plugin and the application
 
 - The plugin is a Symfony bundle (`EdVisitBundle`) in a Composer package that requires `nplhse/cois-plugin-api`
-  ([ADR 057](../../docs/02-architecture/decisions/057-plugins-as-separate-packages.md)).
-- It uses only the [plugin API](../../docs/02-architecture/plugin-api.md) of the application. `PluginBoundaryTest`,
+  ([ADR 057](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/057-plugins-as-separate-packages.md)).
+- It uses only the [plugin API](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/plugin-api.md) of the application. `PluginBoundaryTest`,
   `PluginIntegrationSurfaceTest` and the plugin's `TranslationKeysTest` check it. If the plugin needs something that
   is not in the API, ask: the application gets a new hook first, and the test bundle uses it before the plugin does.
 - The application never names the plugin. Do not add plugin names, routes, tables or parameters to the application.
@@ -28,15 +28,25 @@ pull requests, language). This file only adds what is specific to the plugin.
   plugins the target state does not include. A migration class name never changes once it is released.
 - Never read the wall clock directly; use the clock of the application, as its AGENTS.md says.
 
+## Branches and issues
+
+- `main` is the only long-lived branch. Branch from it and open pull requests into `main`; merge commits only.
+- Releases are version tags. Create a tag only when the maintainer asks for it.
+- An issue number without a repository name in the code belongs to the application. In commit messages, issues and pull
+  requests write `nplhse/collaborative-ivena-statistics#123` for an issue of the application.
+- A change that needs the application as well starts there: first the pull request of the application, then the one of the
+  plugin.
+
 ## Checks
 
-From the plugin folder, with the application in `../..` or in the folder `APP` names:
+The tools and tests run inside a checkout of the application, with the plugin in `plugins/ed-visit`. From the plugin
+folder:
 
 | Command | Effect |
 |---|---|
 | `make test` | Plugin tests in the kernel of the application (`PATH_ARG` limits them) |
-| `make check` | PHPStan and PHP-CS-Fixer with the rules of the application |
-| `make cs-fix` | Fixes the code style |
+| `make test-js` | JavaScript tests |
+| `make check` | PHPStan, Psalm, Rector, PHP-CS-Fixer, Twig, translation files, Prettier and ESLint with the rules of the application |
+| `make cs-fix`, `make js-fix` | Fix the code style of PHP and JavaScript |
 
-Psalm, Rector, twig-cs-fixer, ESLint and Prettier run with the configuration of the application (`make check` there)
-until the plugin has its own repository (#2758). Report what you ran and what you could not run.
+Report what you ran and what you could not run.

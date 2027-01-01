@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The bundled profiles of the ed_visit data preparation contribution (plugins/ed-visit/data-prep/profiles) only
+ * The bundled profiles of the ed_visit data preparation contribution (data-prep/profiles) only
  * write fields and codes of schema ed_visit v1. Schema file and fingerprint vectors of the tool:
  * tests/Encounter/Unit/UI/DataPrep/DataPrepContractTest.php.
  */

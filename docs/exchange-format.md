@@ -2,9 +2,9 @@
 
 **Audience:** Developers of the data preparation tool, the encounter import and source profiles.
 
-**Status:** agreed design for the pilot (#1043); implemented in #1048 (import) and #1051 (tool).
+**Status:** agreed design for the pilot ([#1043](https://github.com/nplhse/collaborative-ivena-statistics/issues/1043)); implemented in [#1048](https://github.com/nplhse/collaborative-ivena-statistics/issues/1048) (import) and [#1051](https://github.com/nplhse/collaborative-ivena-statistics/issues/1051) (tool).
 
-Context: [ADR 026](../../../docs/02-architecture/decisions/026-encounter-data-context-and-exchange-format.md).
+Context: [ADR 026](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/026-encounter-data-context-and-exchange-format.md).
 
 ## File
 
@@ -20,7 +20,7 @@ Context: [ADR 026](../../../docs/02-architecture/decisions/026-encounter-data-co
 | `schema`, `schema_version` | contract of the file; unknown values reject the file |
 | `profile`, `profile_version` | source profile that produced the file |
 | `tool` | tool version; below the server's minimum version rejects the file |
-| `key_check` | check value of the key file ([ADR 027](../../../docs/02-architecture/decisions/027-encounter-pseudonym-key.md)) |
+| `key_check` | check value of the key file ([ADR 027](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/027-encounter-pseudonym-key.md)) |
 | `fingerprint` | rule used for `visit_fingerprint`; unknown rules reject the file |
 | `rows` | number of data rows; a mismatch rejects the file |
 
@@ -32,11 +32,11 @@ Timestamps: `YYYY-MM-DDTHH:MM`, Europe/Berlin local time, minute precision.
 
 | Group | Field | Type / values | Required |
 |---|---|---|---|
-| keys | `visit_fingerprint` | hex HMAC of the fingerprint rule input, prefix `ed-visit:v1` ([ADR 029](../../../docs/02-architecture/decisions/029-encounter-import-lifecycle.md), rule [below](#visit-fingerprint-ed-visitv1)) | yes |
+| keys | `visit_fingerprint` | hex HMAC of the fingerprint rule input, prefix `ed-visit:v1` ([ADR 029](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/029-encounter-import-lifecycle.md), rule [below](#visit-fingerprint-ed-visitv1)) | yes |
 | | `case_key` | hex HMAC pseudonym of the administrative case number, prefix `case:v1`; used only for the suspected-duplicate check, not for grouping or as a key | yes |
-| demographics | `age` | integer 0–130 in years, as the source documents it (0 for infants, ages above 99 kept; #1981) | yes |
+| demographics | `age` | integer 0–130 in years, as the source documents it (0 for infants, ages above 99 kept; [#1981](https://github.com/nplhse/collaborative-ivena-statistics/issues/1981)) | yes |
 | | `gender` | `M`, `F`, `X` | yes |
-| arrival | `arrival_mode` | `self`, `ambulance`, `patient_transport`, `physician_vehicle`, `other`; the server derives the arrival route from it ([mapping](../../../docs/04-features/encounter/README.md#population)) | no |
+| arrival | `arrival_mode` | `self`, `ambulance`, `patient_transport`, `physician_vehicle`, `other`; the server derives the arrival route from it ([mapping](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/encounter/README.md#population)) | no |
 | | `referral_source` | `self`, `ems`, `emergency_physician`, `hospital_transfer`, `physician`, `kv_practice`, `other` | no |
 | | `admission_type` | `emergency`, `elective` | no |
 | | `case_status` | `outpatient`, `inpatient`, `pre_inpatient`, `post_inpatient` | no |
@@ -82,28 +82,28 @@ Rules:
 - Glucose is exchanged in whole mg/dl. Sources with decimals (ORBIS writes for example `999.99 mg/dl`)
   are rounded half up by the tool (`99.5` → `100`, `99.49` → `99`) before the range check; the server
   rejects a glucose value with decimals.
-- The server checks every field against this table (#1048): ranges are inclusive, temperature has at most
+- The server checks every field against this table ([#1048](https://github.com/nplhse/collaborative-ivena-statistics/issues/1048)): ranges are inclusive, temperature has at most
   one decimal, integers have none, timestamps are exactly `YYYY-MM-DDTHH:MM`. A value outside its range
   or code list rejects the row, never the file.
 - MTS diagram and indicator codes (and their retriage counterparts): the tool derives the code from
   the German label (lowercase, umlauts transliterated, other
-  characters `_`; the slug is cut at 64 characters before leading and trailing `_` are trimmed, #1073),
+  characters `_`; the slug is cut at 64 characters before leading and trailing `_` are trimmed, [#1073](https://github.com/nplhse/collaborative-ivena-statistics/issues/1073)),
   for example `Abdominelle Schmerzen bei Erwachsenen` → `abdominelle_schmerzen_bei_erwachsenen`; the
-  server keeps the MTS catalog in the database (ADR 032, #1082); the tool loads it from
-  `/data-prep/mts-catalog.json` and falls back to its bundled copy `plugins/ed-visit/src/Application/Catalog/mts-de.json`.
+  server keeps the MTS catalog in the database (ADR 032, [#1082](https://github.com/nplhse/collaborative-ivena-statistics/issues/1082)); the tool loads it from
+  `/data-prep/mts-catalog.json` and falls back to its bundled copy `src/Application/Catalog/mts-de.json`.
   The tool writes the code of the source label, also when the catalog knows it as an alias. The
   server accepts any value matching `^[a-z0-9_]{1,64}$`, stores it unchanged (also when it is an alias code)
   and rejects the row otherwise. Codes of stored visits that resolve to nothing become provisional catalog
-  entries ([MTS glossary](mts-glossary.md), #1157). The file carries codes, not labels.
+  entries ([MTS glossary](mts-glossary.md), [#1157](https://github.com/nplhse/collaborative-ivena-statistics/issues/1157)). The file carries codes, not labels.
 - `admitting_department` is the name of a department of the reference catalog (case-insensitive); an
   unknown or ambiguous name rejects the row.
 - Unknown manifest keys are ignored; required are the eight keys of the example line.
 - What the server rejects as a whole file and what it deletes at once:
-  [README, Import](../../../docs/04-features/encounter/README.md#import).
+  [README, Import](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/encounter/README.md#import).
 
 ## Visit fingerprint `ed-visit:v1`
 
-Decided in #1045, see [ADR 029](../../../docs/02-architecture/decisions/029-encounter-import-lifecycle.md).
+Decided in [#1045](https://github.com/nplhse/collaborative-ivena-statistics/issues/1045), see [ADR 029](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/029-encounter-import-lifecycle.md).
 
 ```
 anchor_source = "assessment" if first assessment contact is set, else "admission"
@@ -114,8 +114,8 @@ visit_fingerprint = hex(HMAC-SHA256(key, input))
 case_key          = hex(HMAC-SHA256(key, "case:v1|" + case_number))
 ```
 
-- The rule lives in `EdVisitDimension::keyRules(1)` (#1301); the data preparation tool and the synthetic
-  data take it from there ([key rules](../../../docs/04-features/encounter/data-preparation-tool.md#key-rules)). The case key `case:v1` is
+- The rule lives in `EdVisitDimension::keyRules(1)` ([#1301](https://github.com/nplhse/collaborative-ivena-statistics/issues/1301)); the data preparation tool and the synthetic
+  data take it from there ([key rules](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/encounter/data-preparation-tool.md#key-rules)). The case key `case:v1` is
   shared by all schemas, so records of one case of different schemas find the same encounter.
 - Rows without case number or without both timestamps are skipped and counted in the tool's report.
 - If the source has no seconds, `:00` is used.
@@ -169,4 +169,4 @@ file for the tool:
 
 Unmapped values become `unknown` / empty and are listed in the tool's preview.
 
-File format: [data-preparation-tool.md](../../../docs/04-features/encounter/data-preparation-tool.md#local-map-private-per-hospital).
+File format: [data-preparation-tool.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/encounter/data-preparation-tool.md#local-map-private-per-hospital).

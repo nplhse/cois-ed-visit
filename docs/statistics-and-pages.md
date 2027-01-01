@@ -6,9 +6,9 @@ care level. No cross-hospital aggregates.
 
 ## PZC ↔ MTS comparisons (linkage bias)
 
-Decided in [ADR 033](../../../docs/02-architecture/decisions/033-learning-plausibility-table.md#bias-in-pzc--mts-analyses)
-and the [ADR 030 amendment](../../../docs/02-architecture/decisions/030-encounter-allocation-matching.md#amendment-matcher-120)
-(#1156). Since matcher `1.2.0`, pass 2 adds a bonus when the allocation's PZC and the visit's MTS diagram are
+Decided in [ADR 033](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/033-learning-plausibility-table.md#bias-in-pzc--mts-analyses)
+and the [ADR 030 amendment](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/030-encounter-allocation-matching.md#amendment-matcher-120)
+([#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156)). Since matcher `1.2.0`, pass 2 adds a bonus when the allocation's PZC and the visit's MTS diagram are
 plausible together. A link the bonus made agrees in PZC and diagram because it was chosen for that agreement, so
 linked data shows more agreement between IVENA and the ED triage than the true pairs have. Pass-1 links (EMS
 arrivals) never use the diagram.
@@ -24,12 +24,12 @@ the pair.
 indication, urgency) with the visit's MTS triage; it leaves the MTS values of links the bonus decided out. The
 [hospital overview](#hospital-overview) counts MTS categories and diagrams over all visits, linked or not; the
 [case card](#case-card-hospital-course) and the [match review](match-review.md#match-review) show single pairs. Nothing is excluded
-from them, and their numbers do not change with #1156. The overview's IVENA link tab shows how many automatic links
+from them, and their numbers do not change with [#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156). The overview's IVENA link tab shows how many automatic links
 the bonus decided ("of which decided by the plausibility bonus"), so the size of the affected group is visible.
 
 **Rule for any analysis that compares PZC, indication or urgency with the MTS diagram, indicator or category on
 linked data** (the indicator and category follow from the diagram, so the selection reaches them too; decided in
-the review of #1156, 2026-11-14):
+the review of [#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156), 2026-11-14):
 
 | Aspect | Rule |
 |---|---|
@@ -41,16 +41,16 @@ the review of #1156, 2026-11-14):
 | Period | Unchanged: the analysis' own period rule; the flag belongs to the pair, not to a period. |
 | Comparison groups | Only within one hospital, as every encounter figure in the pilot; the bonus-decided group is a comparison group only in the separate view. |
 
-The learning job (#1155) leaves the same links out of its training data, so the table does not learn from links it
+The learning job ([#1155](https://github.com/nplhse/collaborative-ivena-statistics/issues/1155)) leaves the same links out of its training data, so the table does not learn from links it
 decided (ADR 033). Whether the bonus causes wrong links is judged in the
 [match validation](match-review.md#match-validation) ("by plausibility snapshot").
 
 ## Dimensions in the Analysis Explorer
 
-Implemented in #2845 (ADR 059). `EdVisitFactSources` describes the view `ed_visit_facts` with one row per ED visit. The
+Implemented in [#2845](https://github.com/nplhse/collaborative-ivena-statistics/issues/2845) (ADR 059). `EdVisitFactSources` describes the view `ed_visit_facts` with one row per ED visit. The
 application joins it to the allocations through the encounter's assignment and offers the dimensions as rows, columns
 and filters, only for a scope of the user's own hospitals and with `ENCOUNTER_VIEW_AGGREGATES` for this plugin at each of
-them ([encounter fact sources](../../../docs/02-architecture/extension-points.md#encounter-fact-sources)).
+them ([encounter fact sources](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/extension-points.md#encounter-fact-sources)).
 
 | Dimension | Values | Missing |
 |---|---|---|
@@ -76,9 +76,9 @@ them ([encounter fact sources](../../../docs/02-architecture/extension-points.md
 
 ## Cards on the statistics overview
 
-Implemented in #2844 (ADR 059). `EdVisitWidgets` describes the cards. The application shows them below "Patients and
+Implemented in [#2844](https://github.com/nplhse/collaborative-ivena-statistics/issues/2844) (ADR 059). `EdVisitWidgets` describes the cards. The application shows them below "Patients and
 care" when the scope holds only hospitals of the user and the user has `ENCOUNTER_VIEW_AGGREGATES` for this plugin at each
-of them ([statistics widgets](../../../docs/02-architecture/extension-points.md#statistics-widgets)). Every count is exact.
+of them ([statistics widgets](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/extension-points.md#statistics-widgets)). Every count is exact.
 
 | Card | Values | Display |
 |---|---|---|
@@ -112,8 +112,8 @@ of them ([statistics widgets](../../../docs/02-architecture/extension-points.md#
 
 ## Hospital overview
 
-Implemented in #1055. Statistics page `/statistics/encounter-analytics` ("Encounter data (beta)" in the
-statistics sub-navigation, title "Analysis" / "Auswertung"; `EncounterAnalyticsController` of the ED visit plugin since #1300, through the extension point "Statistics pages"),
+Implemented in [#1055](https://github.com/nplhse/collaborative-ivena-statistics/issues/1055). Statistics page `/statistics/encounter-analytics` ("Encounter data (beta)" in the
+statistics sub-navigation, title "Analysis" / "Auswertung"; `EncounterAnalyticsController` of the ED visit plugin since [#1300](https://github.com/nplhse/collaborative-ivena-statistics/issues/1300), through the extension point "Statistics pages"),
 also linked from My Hospitals ("Encounter data" on each card whose hospital is in `AggregateHospitalScope`). It
 uses the statistics building blocks: the scope and period picker (`Statistics:AnalysisContext`) in
 `AnalysisContextScopeMode::AssignedHospital`, the statistics filter (`StatisticsFilterValueResolver`) and
@@ -129,16 +129,16 @@ tables). The page carries no explanatory texts; the definitions are documented h
 hospitals and compares with none. Reads: `EncounterOverviewQuery` (`Infrastructure/Query/`, ADR 009)
 behind `EncounterOverviewReaderInterface`; shares and ordering: `EncounterOverviewFactory`.
 Statistics depends on these Encounter application contracts (documented partnership,
-[bounded-contexts.md](../../../docs/02-architecture/bounded-contexts.md)); Encounter does not depend on Statistics.
+[bounded-contexts.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/bounded-contexts.md)); Encounter does not depend on Statistics.
 
 **Common rules for every figure:**
 
 | Aspect | Rule |
 |---|---|
 | Population | All stored visits of the hospital (self-presenters, EMS arrivals with and without allocation, unknown route), all key generations, all imports. |
-| Period | The statistics period of the picker (`period`, `year`, `quarter`, `month`): last 12 months (default, from the first day of the month eleven months before today, open end), all time, a calendar year, quarter or month ([statistics-filter-and-scope.md](../../../docs/04-features/statistics/statistics-filter-and-scope.md#periods)). Its window `[from, toExclusive)` becomes whole days (`EncounterPeriod::fromBounds()`). A visit belongs to the period by its time anchor `anchor_at` (first assessment contact, else ED admission; local wall clock as exchanged), the same day the import coverage uses: `anchor_at >= from 00:00 AND anchor_at < toExclusive`. |
+| Period | The statistics period of the picker (`period`, `year`, `quarter`, `month`): last 12 months (default, from the first day of the month eleven months before today, open end), all time, a calendar year, quarter or month ([statistics-filter-and-scope.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/statistics/statistics-filter-and-scope.md#periods)). Its window `[from, toExclusive)` becomes whole days (`EncounterPeriod::fromBounds()`). A visit belongs to the period by its time anchor `anchor_at` (first assessment contact, else ED admission; local wall clock as exchanged), the same day the import coverage uses: `anchor_at >= from 00:00 AND anchor_at < toExclusive`. |
 | Filters | None besides hospital and period. |
-| Small counts | Every count is shown exactly, with its share and in the charts; 0 is shown as a dash. The page describes only hospitals the viewer has access to (`VIEW_AGGREGATES`), so no small-cell rule applies ([own figures](../../../docs/04-features/statistics/statistics-filter-and-scope.md#own-figures-and-other-hospitals-2876), #2876). |
+| Small counts | Every count is shown exactly, with its share and in the charts; 0 is shown as a dash. The page describes only hospitals the viewer has access to (`VIEW_AGGREGATES`), so no small-cell rule applies ([own figures](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/statistics/statistics-filter-and-scope.md#own-figures-and-other-hospitals-2876), [#2876](https://github.com/nplhse/collaborative-ivena-statistics/issues/2876)). |
 | Comparison groups | None. |
 
 **Figures:**
@@ -147,12 +147,12 @@ Statistics depends on these Encounter application contracts (documented partners
 |---|---|---|---|
 | Coverage | Visits, distinct owning imports, distinct anchor days, first and last anchor in the period; below, the same for all data | – (not suppressed: they describe the uploaded data, not patients) | – |
 | Coverage per month | All stored visits per calendar month of the time anchor, from the first visit to the current month (`EncounterCoverageCalendar`), independent of the period | – | A month without visits between the first and the last visit is a possible gap, listed in the gap table. The imports store no export period, so a shorter outage is not visible, and a month with a single visit counts as covered. Months after the last visit: no data yet. |
-| Arrival route × IVENA link | Visits per route (`ems`, `self`, `unknown` from `arrival_route`) and link: linked automatically (`auto_accepted`), linked after confirmation (`confirmed`), linked in total (both), not linked | Visits of the row (route), last row all visits | Route `unknown` = `arrival_mode` `other` or empty. Not linked = no effective link: no pair, only an open proposal, or a rejected pair. Automatic links count as linked; their origin is a column of its own. Column "of which decided by the plausibility bonus" (#1156): visits whose automatic link has `plausibility_decisive`, as a share of the row's automatic links (confirmed links never count); It only shows the share; the other columns are unchanged. |
+| Arrival route × IVENA link | Visits per route (`ems`, `self`, `unknown` from `arrival_route`) and link: linked automatically (`auto_accepted`), linked after confirmation (`confirmed`), linked in total (both), not linked | Visits of the row (route), last row all visits | Route `unknown` = `arrival_mode` `other` or empty. Not linked = no effective link: no pair, only an open proposal, or a rejected pair. Automatic links count as linked; their origin is a column of its own. Column "of which decided by the plausibility bonus" ([#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156)): visits whose automatic link has `plausibility_decisive`, as a share of the row's automatic links (confirmed links never count); It only shows the share; the other columns are unchanged. |
 | MTS categories | Visits per initial `mts_category`, in MTS order red … blue | All visits of the period | "Not documented" row for visits without category. Retriage not counted. |
 | Top presentations (MTS diagrams) | The 10 most frequent initial `mts_diagram` codes (ties by code), then "other diagrams" (sum of the rest) | All visits of the period | "Not documented" row. Names from the MTS catalog (`MtsNames`); unknown codes shown as code. |
 | Process times | Median, Q1 and Q3 of the valid durations (PostgreSQL `percentile_cont`, linear interpolation), counted visits | – | Per interval: "time missing" (one of the two timestamps empty), "negative" (end before start), "over 24 h" (more than `ProcessInterval::MAX_PLAUSIBLE_MINUTES` = 1440). They are excluded from median and IQR and shown as counts. No valid duration: "no valid durations"; one valid duration: its value as median, no IQR; from two on: median and IQR. The number of valid durations (n) is always shown. |
 | KPIs (overview tab, four cards) | visits; admitted to this hospital (disposition `admitted`) of all visits; mean arrival → first physician and mean arrival → ED discharge, in whole minutes, from the valid durations of the process time rule | as stated | a count of 0 shows a dash instead of a share; without a valid duration the process time cards say so |
-| Visits over time | visits per bucket and arrival route with the statistics time axis (`TimeSeriesGrainResolver`, `TimeSeriesAxisFiller`, [statistics-filter-and-scope.md](../../../docs/04-features/statistics/statistics-filter-and-scope.md#periods)): days for a month period, months otherwise; empty buckets as 0; the current month is not drawn until complete; open periods start at the first month with visits | – | – |
+| Visits over time | visits per bucket and arrival route with the statistics time axis (`TimeSeriesGrainResolver`, `TimeSeriesAxisFiller`, [statistics-filter-and-scope.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/statistics/statistics-filter-and-scope.md#periods)): days for a month period, months otherwise; empty buckets as 0; the current month is not drawn until complete; open periods start at the first month with visits | – | – |
 | Process time box plots | per interval and initial MTS category: P10, Q1, median, Q3, P90 of the valid durations (whiskers P10/P90, never minimum or maximum, which describe single visits) | – | every category with at least one valid duration is drawn; one duration is a flat box |
 | Disposition | Visits per `disposition_code` in code order | All visits of the period | "Not documented" row. |
 | Care level | Visits per `disposition_care_level` among visits with disposition `admitted` or `transferred_external` | These admissions and transfers | "Not documented" row for such visits without care level; `unknown` (ward not mappable) is a level of its own. |
@@ -183,17 +183,17 @@ carry the exact figures.
 
 ## Case card "Hospital course"
 
-Implemented in #1055. Card on the allocation case file (`/explore/allocation/{publicId}`), contributed
-through the [allocation case file extension point](../../../docs/02-architecture/extension-points.md#allocation-case-file-sections)
+Implemented in [#1055](https://github.com/nplhse/collaborative-ivena-statistics/issues/1055). Card on the allocation case file (`/explore/allocation/{publicId}`), contributed
+through the [allocation case file extension point](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/extension-points.md#allocation-case-file-sections)
 (`HospitalCourseCaseSectionProvider`); Allocation does not depend on Encounter. Shown only with
 `EncounterAttribute::VIEW_CASES` on the allocation's hospital (grant `VIEW_CASES` or `REVIEW` with the
 beta role, or `ROLE_ADMIN`); everyone else sees the case file without it.
 
-- Finds the allocation's encounter through its effective assignment (`encounter.allocation_id`, #1300)
+- Finds the allocation's encounter through its effective assignment (`encounter.allocation_id`, [#1300](https://github.com/nplhse/collaborative-ivena-statistics/issues/1300))
   and shows the ED part when the encounter has an ED visit with an effective link (`HospitalCourseQuery`).
   Records of other schemas at the encounter are shown also without ED visit. Without encounter the card
-  says that no visit is linked; proposals belong to the match review (#1054).
-The card is an excerpt that gives an impression of the ED stay (#1401); all values are on the
+  says that no visit is linked; proposals belong to the match review ([#1054](https://github.com/nplhse/collaborative-ivena-statistics/issues/1054)).
+The card is an excerpt that gives an impression of the ED stay ([#1401](https://github.com/nplhse/collaborative-ivena-statistics/issues/1401)); all values are on the
 [visit detail page](#visit-detail-page).
 
 - **Link:** origin "linked automatically" (nobody checked it) or "linked after confirmation", the
@@ -205,13 +205,13 @@ The card is an excerpt that gives an impression of the ED stay (#1401); all valu
   is marked as excluded from the statistics.
 - **Times:** expected IVENA arrival, ED admission, first assessment, first physician, treatment end and
   ED discharge in time order. The expected IVENA arrival comes from the allocation, not from the ED, and is
-  set apart as "from IVENA" (#1277). Vitals appear here only with `vitals_reference = admission_measurement`
+  set apart as "from IVENA" ([#1277](https://github.com/nplhse/collaborative-ivena-statistics/issues/1277)). Vitals appear here only with `vitals_reference = admission_measurement`
   and a measurement time.
 - **Vitals:** only documented values, at most three per row. With `documented_initial` labelled "documented
   first value"; the note that the time of measurement is not assured is the label's tooltip.
-- **Records of other schemas** (ADR 037, #1274): below the blocks, the sections that encounter schemas
+- **Records of other schemas** (ADR 037, [#1274](https://github.com/nplhse/collaborative-ivena-statistics/issues/1274)): below the blocks, the sections that encounter schemas
   contribute for the linked encounter (`RecordSectionProviderInterface`, tag `encounter.record_section`,
-  [extension point](../../../docs/02-architecture/extension-points.md#encounter-record-sections)). The card has
+  [extension point](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/extension-points.md#encounter-record-sections)). The card has
   checked `VIEW_CASES` before; each schema adds one query at most.
 
 The blocks shared with the visit detail page (triage, vitals, disposition, agreement badge) are Twig macros in
@@ -224,7 +224,7 @@ a ranking, not a probability (ADR 030), and a confirmed link can have a low scor
 
 ## Visit detail page
 
-Implemented in #1178. `/explore/ed-visits/visit/{visitUid}` (`ShowVisitController`) shows one ED visit
+Implemented in [#1178](https://github.com/nplhse/collaborative-ivena-statistics/issues/1178). `/explore/ed-visits/visit/{visitUid}` (`ShowVisitController`) shows one ED visit
 whether or not it is linked with an allocation, so visits without IVENA allocation (self-referrals,
 transfers) can be opened too. Access: `VIEW_CASES` on the visit's hospital (403 otherwise; unknown visit 404).
 Reached from the [visit list](#visit-list), the case card ("Open visit") and the visit column of the review
@@ -243,9 +243,9 @@ list of unlinked visits; the breadcrumb and "Back to list" open the visit list o
   one `proposed` pair; only with `REVIEW`, listing each proposal with a link to its review page) or
   **not linked** (everything else, including visits with only rejected pairs and, without `REVIEW`, visits
   with open proposals). Nothing is decided on this page.
-- Sections (#1401): overview (ED admission, age, gender, arrival route and mode, referral, case status, work
+- Sections ([#1401](https://github.com/nplhse/collaborative-ivena-statistics/issues/1401)): overview (ED admission, age, gender, arrival route and mode, referral, case status, work
   accident, isolation), triage, process times with the timeline, vitals, disposition, further clinical data
-  of other schemas ([record sections](../../../docs/02-architecture/extension-points.md)) and the IVENA allocation.
+  of other schemas ([record sections](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/extension-points.md)) and the IVENA allocation.
   Badges in the page header jump to the sections; each card names its source (ED data or IVENA).
 - A section without any value is hidden and its header badge is greyed out; the overview and the allocation
   always stay. Single missing values inside a shown section render as a dash. Without ED admission no
@@ -253,15 +253,15 @@ list of unlinked visits; the breadcrumb and "Back to list" open the visit list o
 
 ## Explore allocation list
 
-Filter "Linked encounter" (DE "Verknüpfter Behandlungsfall") in the drawer section "Encounter data" (DE "Behandlungsdaten") and column "Encounter" (#1203), see [explore-allocation-list.md](../../../docs/04-features/allocation/explore-allocation-list.md#filters-and-columns-of-other-contexts). The column shows a badge linking to the visit page. The ED visit adds the picker columns "Triage category" (DE "Triage-Kategorie"), "MTS diagram" and "MTS indicator", loaded after the page ([encounter list columns](../../../docs/02-architecture/extension-points.md#encounter-list-columns)). All only for hospitals with `VIEW_CASES`, checked per row and per encounter.
+Filter "Linked encounter" (DE "Verknüpfter Behandlungsfall") in the drawer section "Encounter data" (DE "Behandlungsdaten") and column "Encounter" ([#1203](https://github.com/nplhse/collaborative-ivena-statistics/issues/1203)), see [explore-allocation-list.md](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/allocation/explore-allocation-list.md#filters-and-columns-of-other-contexts). The column shows a badge linking to the visit page. The ED visit adds the picker columns "Triage category" (DE "Triage-Kategorie"), "MTS diagram" and "MTS indicator", loaded after the page ([encounter list columns](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/extension-points.md#encounter-list-columns)). All only for hospitals with `VIEW_CASES`, checked per row and per encounter.
 
 ## Visit list
 
-Implemented in #1178. All ED visits of one hospital in a period, with or without IVENA allocation, in Explore
+Implemented in [#1178](https://github.com/nplhse/collaborative-ivena-statistics/issues/1178). All ED visits of one hospital in a period, with or without IVENA allocation, in Explore
 under "Cases" ("ED visits", beta badge; `EncounterNavigationProvider` shows it to the beta role, the pages check
 the grants). The Explore start page shows a tile in its "Cases" group for the beta role as well, contributed through
-the [Explore overview extension point](../../../docs/02-architecture/extension-points.md#explore-overview-tiles)
-(`EncounterExploreEntryProvider`, #1274); the tiles of further encounter schemas follow it, forwarded by the core
+the [Explore overview extension point](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/extension-points.md#explore-overview-tiles)
+(`EncounterExploreEntryProvider`, [#1274](https://github.com/nplhse/collaborative-ivena-statistics/issues/1274)); the tiles of further encounter schemas follow it, forwarded by the core
 (`SchemaExploreEntryForwarder`, so they stay without the plugin).
 
 - `/explore/ed-visits` (`ListVisitHospitalsController`) lists the hospitals whose visits the user may see
@@ -281,7 +281,7 @@ the [Explore overview extension point](../../../docs/02-architecture/extension-p
   (only with `REVIEW`) or *not linked*, as on the [visit detail page](#visit-detail-page).
 - **Filters:** arrival route, IVENA link (*proposal pending* only with `REVIEW`; otherwise ignored), MTS
   category, MTS diagram (codes occurring in the hospital's visits) and disposition.
-- **Import** (`importId`, #1413): the visits of one import of the hospital, whatever their date; the period does
+- **Import** (`importId`, [#1413](https://github.com/nplhse/collaborative-ivena-statistics/issues/1413)): the visits of one import of the hospital, whatever their date; the period does
   not apply while the filter is set. Reached from the import detail page; an import of another hospital is not
   found (404).
 - Also reached from My Hospitals ("ED visits" on the cards of the hospitals with `VIEW_CASES`).

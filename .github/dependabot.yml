@@ -1,4 +1,4 @@
-# Dependabot for the plugin repository (#2758). The plugin is tested inside a checkout of the application, so
+# Dependabot for the plugin repository. The plugin is tested inside a checkout of the application, so
 # Composer updates mostly matter for the version ranges in composer.json.
 version: 2
 updates:
