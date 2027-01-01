@@ -3,8 +3,8 @@
 **Audience:** Administrators and operators who move the curated MTS catalog and the plausibility problem areas
 between instances ([#1198](https://github.com/nplhse/collaborative-ivena-statistics/issues/1198)).
 
-The MTS catalog ([decision 002](decisions/002-mts-catalog-as-maintained-data.md)) and the
-problem areas of the plausibility table ([decision 003](decisions/003-learning-plausibility-table.md))
+The MTS catalog ([ADR 002](decisions/002-mts-catalog-as-maintained-data.md)) and the
+problem areas of the plausibility table ([ADR 003](decisions/003-learning-plausibility-table.md))
 are curated in the app, and the clinical review usually happens on a development or staging instance. A **curation
 package** carries that reviewed state to another instance as one JSON file:
 
@@ -146,7 +146,7 @@ Then run the import again.
 
 - All additions run in one database transaction.
 - Entries and aliases are created with the code from the package. The code is never derived again from a name
-  that may have been corrected since (codes are stable, decision 002).
+  that may have been corrected since (codes are stable, ADR 002).
 - Every addition is flushed under its own audit intent, with the package checksum, source environment and export
   time as intent metadata, and the `--user` as actor:
 
@@ -191,8 +191,8 @@ one in the curation and run the import again.
 ## Related
 
 - [MTS glossary](mts-glossary.md) and [plausibility table](plausibility.md)
-- [decision 002](decisions/002-mts-catalog-as-maintained-data.md),
-  [decision 003](decisions/003-learning-plausibility-table.md),
+- [ADR 002](decisions/002-mts-catalog-as-maintained-data.md),
+  [ADR 003](decisions/003-learning-plausibility-table.md),
   [ADR 020](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/020-portable-reference-catalog.md)
 - [Backup and restore](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/05-operations/backup-restore.md): a package is not a backup
 - [Console commands](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/06-reference/console-commands.md#encounter-curation)

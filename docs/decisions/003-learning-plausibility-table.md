@@ -1,4 +1,4 @@
-# Decision 003: Learning plausibility table for PZC and MTS diagram
+# ADR 003: Learning plausibility table for PZC and MTS diagram
 
 **Status:** accepted
 
@@ -8,9 +8,9 @@ Taken over from the application, where it was
 
 ## Context
 
-Matcher 1.1.0 ([decision 001](001-encounter-allocation-matching.md)) links about 85 % of the EMS allocations of
+Matcher 1.1.0 ([ADR 001](001-encounter-allocation-matching.md)) links about 85 % of the EMS allocations of
 the pilot hospital automatically. Most true pairs it leaves as proposals have one contradicting feature
-(sex, route, age or time) or a close competitor. Decision 001 kept the MTS diagram out of the score so that
+(sex, route, age or time) or a close competitor. ADR 001 kept the MTS diagram out of the score so that
 later comparisons of IVENA attributes with clinical triage stay unbiased.
 
 A measurement on the pilot hospital (October 2026, aggregates only) compared the IVENA indication
@@ -51,7 +51,7 @@ Effect on automatic links (496 allocations; matcher 1.1.0 re-implemented as a sc
   gains.
 - **Learn only this table.** Learning all weights from the matcher's own links reinforces its blind spots:
   1.1.0 never links a sex mismatch, so a learner punishes it harder. The core feature points stay fixed and
-  versioned (decision 001); only the plausibility table learns.
+  versioned (ADR 001); only the plausibility table learns.
 - **Granularity.** The exact PZC alone has too few observations per cell (87.9 %); with a fallback for sparse
   cells it is as good as the best coarse variant (89.5 % vs. 89.3 % for the first two digits). The two-digit
   prefix is not a good fallback, because several prefixes mix unrelated problems: 32 (anaphylaxis, syncope,
@@ -74,10 +74,10 @@ persons with a separate reviewer right; the curated seed is reviewed in the app.
 ### Cells and points
 
 The table has three levels. The MTS side is always the canonical diagram code of the visit's initial triage
-([decision 002](002-mts-catalog-as-maintained-data.md); the stored source code resolves to its canonical code
+([ADR 002](002-mts-catalog-as-maintained-data.md); the stored source code resolves to its canonical code
 when the table is read or learned). After a merge or undo in the catalog, the learned values of the diagrams
 involved are recomputed by the next learning job into a new draft; a merge is refused while the merged
-diagram is referenced by curated rules (decision 002).
+diagram is referenced by curated rules (ADR 002).
 
 | Level | Key | Use |
 |---|---|---|
@@ -96,7 +96,7 @@ diagram is referenced by curated rules (decision 002).
 - **Indicator level:** the key has an optional, nullable indicator column. The learning job may fill
   indicator cells and its report shows their effect in the replay; the matcher does not read them. Using
   them later goes through a snapshot activated by a person like every other change to the table, with this
-  decision amended for the lookup rule.
+  ADR amended for the lookup rule.
 - Only the diagram (and later possibly the indicator) is compared. MTS category and admitting department stay
   out of the score, and IVENA urgency is never compared with the MTS category.
 
@@ -130,7 +130,7 @@ diagram is referenced by curated rules (decision 002).
   active snapshot. Activation and retirement are audited.
 - Active and retired snapshots are never changed or deleted while pairs reference them, so every stored
   pair stays reproducible. Drafts can be deleted.
-- A new active snapshot follows the rules of a new matcher version (decision 001): links and manual decisions
+- A new active snapshot follows the rules of a new matcher version (ADR 001): links and manual decisions
   stay; open proposals are recomputed with it on the next run over their allocations.
 
 ### Learning
@@ -139,7 +139,7 @@ A learning job builds a draft snapshot from all hospitals' data:
 
 - **Eligible pairs** (positives): pairs a person confirmed in the review or judged correct (or chose
   instead) in the validation, and automatic links whose decision did not depend on the bonus (all pass-1
-  links; pass-2 links whose bonus was not decisive, see decision 001). Links decided by the bonus are excluded, so
+  links; pass-2 links whose bonus was not decisive, see ADR 001). Links decided by the bonus are excluded, so
   the table never learns from its own output (no feedback loop).
 - **Other candidates** (negatives): the candidate visits of the same allocations in the pass-2 window that
   are not the partner.
@@ -169,7 +169,7 @@ person made the decision. The report shows how many eligible pairs came from suc
   [Privacy](#privacy).
 - `ROLE_ADMIN` inherits it (administrators may activate, as decided). Like the beta role, it is assigned on
   the user in the back office.
-- Maintenance of the MTS catalog itself stays with administrators (decision 002); the role may cover it later.
+- Maintenance of the MTS catalog itself stays with administrators (ADR 002); the role may cover it later.
 
 ### Privacy
 
@@ -190,7 +190,7 @@ The table is learned from the data of all hospitals, but reviewers never see cas
 ### Bias in PZC ↔ MTS analyses
 
 Using the diagram for linkage makes linked pairs agree more often in PZC and diagram than true pairs do. The
-pair's contributions record the bonus and the snapshot (decision 001), and whether the bonus was decisive. Analyses
+pair's contributions record the bonus and the snapshot (ADR 001), and whether the bonus was decisive. Analyses
 that compare the IVENA indication with the MTS diagram exclude links decided by the bonus or report
 them apart, and state the share. Pass-1 links and manual decisions are unaffected.
 
@@ -219,7 +219,7 @@ them apart, and state the share. Pass-1 links and manual decisions are unaffecte
 
 ## Alternatives
 
-- **Keep MTS out of the matcher (decision 001 as is)**: rejected; about one in seven allocations stays a proposal
+- **Keep MTS out of the matcher (ADR 001 as is)**: rejected; about one in seven allocations stays a proposal
   although the diagram makes the pair clear.
 - **Penalty for contradiction**: rejected; it hits true pairs in mapping gaps and lowers the rate (84–88 %).
 - **Fixed curated mapping without learning**: rejected by the maintainer; gaps in the mapping would only close by
@@ -242,5 +242,5 @@ them apart, and state the share. Pass-1 links and manual decisions are unaffecte
 
 - [Plausibility table](../plausibility.md): how it works today
 - [PZC ↔ MTS comparisons](../statistics-and-pages.md#pzc--mts-comparisons-linkage-bias)
-- [Decision 001](001-encounter-allocation-matching.md): matching
-- [Decision 002](002-mts-catalog-as-maintained-data.md): MTS catalog
+- [ADR 001](001-encounter-allocation-matching.md): matching
+- [ADR 002](002-mts-catalog-as-maintained-data.md): MTS catalog

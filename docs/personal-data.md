@@ -20,6 +20,6 @@ the rows hold no further personal value of the person.
 | Table | Columns |
 |-------|---------|
 | `encounter_match` | `decided_by_id`: the match review decision |
-| `encounter_match_carry_over_item`, `encounter_match_carry_over_validation_item` | `decided_by_id`: decisions carried over on reprocess ([decision 004](decisions/004-carry-over-of-match-decisions-on-reprocess.md)) |
+| `encounter_match_carry_over_item`, `encounter_match_carry_over_validation_item` | `decided_by_id`: decisions carried over on reprocess ([ADR 004](decisions/004-carry-over-of-match-decisions-on-reprocess.md)) |
 | `encounter_validation_item` | `decided_by_id`: the verdict on a validation sample item |
 | `encounter_validation_sample` | `created_by_id`: who drew the validation sample |

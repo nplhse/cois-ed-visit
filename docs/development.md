@@ -99,7 +99,7 @@ Two output paths:
 
 The ED visit plugin (`EdVisitFixturePurge`) keeps:
 
-- the MTS catalog (`encounter_mts_*`, [decision 002](decisions/002-mts-catalog-as-maintained-data.md));
-- the curated plausibility problem areas with their PZC codes and rules (`encounter_plausibility_area`, `_area_code`, `_area_diagram`, [decision 003](decisions/003-learning-plausibility-table.md), [#1219](https://github.com/nplhse/collaborative-ivena-statistics/issues/1219)).
+- the MTS catalog (`encounter_mts_*`, [ADR 002](decisions/002-mts-catalog-as-maintained-data.md));
+- the curated plausibility problem areas with their PZC codes and rules (`encounter_plausibility_area`, `_area_code`, `_area_diagram`, [ADR 003](decisions/003-learning-plausibility-table.md), [#1219](https://github.com/nplhse/collaborative-ivena-statistics/issues/1219)).
 
 Plausibility snapshots and their cells are derived from the areas and from the purged data, so they are purged: the active, retired and learned snapshots are gone. After the purge, the plugin rebuilds one seed draft from the kept areas (`PlausibilityCuration::rebuildSeedDraft()`), in the same transaction as the purge and the fixtures. The draft is not activated: until an administrator or reviewer activates it on the plausibility page, the matcher's plausibility bonus is 0.

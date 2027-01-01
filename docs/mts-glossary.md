@@ -8,7 +8,7 @@ codes and back ([#1507](https://github.com/nplhse/collaborative-ivena-statistics
 the links to the data catalog need the participant role.
 
 - **Catalog in the database.** Implemented in [#1082](https://github.com/nplhse/collaborative-ivena-statistics/issues/1082) as decided in
-  [decision 002](decisions/002-mts-catalog-as-maintained-data.md). Tables of the Encounter
+  [ADR 002](decisions/002-mts-catalog-as-maintained-data.md). Tables of the Encounter
   context: `encounter_mts_diagram` and `encounter_mts_indicator` (stable code, German name, optional English
   name, source `orbis_export` / `mts_edition` / `manual` / `first_seen`, status `curated` / `provisional` /
   `merged`, first seen), `encounter_mts_alias` (kind, alias code, label, target code) and

@@ -1,4 +1,4 @@
-# Decision 001: Matching ED visits with IVENA allocations
+# ADR 001: Matching ED visits with IVENA allocations
 
 **Status:** accepted
 
@@ -6,7 +6,7 @@ Taken over from the application, where it was
 [ADR 030](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/030-encounter-allocation-matching.md). Only references changed, not the decision. Terms are explained in the
 [overview](README.md#terms).
 
-Amended by [decision 004](004-carry-over-of-match-decisions-on-reprocess.md): reprocessing, requeueing and the
+Amended by [ADR 004](004-carry-over-of-match-decisions-on-reprocess.md): reprocessing, requeueing and the
 deduplication carry manual decisions and validation verdicts over to the new allocations; deletion is unchanged.
 
 ## Context
@@ -85,7 +85,7 @@ Automatic links do not need manual confirmation.
 - Deleting, reprocessing or requeueing an allocation import removes the links and manual decisions of
   its allocations (as the application does for the visits of an encounter import). A reprocessed import gets new
   allocations; the next run links them again automatically, manual decisions must be made again.
-  *Amended by decision 004:* reprocessing and requeueing restore manual decisions and validation verdicts to the
+  *Amended by ADR 004:* reprocessing and requeueing restore manual decisions and validation verdicts to the
   new allocation with the same carry-over key before the next run; only deletion still loses them.
 
 ### Review
@@ -142,7 +142,7 @@ Analyses and validation results that compare link rates or shares correct keep t
 
 ## Amendment: matcher 1.2.0
 
-Accepted with [decision 003](003-learning-plausibility-table.md).
+Accepted with [ADR 003](003-learning-plausibility-table.md).
 
 ### Why the diagram enters after all
 
@@ -151,7 +151,7 @@ pairs, which biases any comparison of that variable. It was weighed against the 
 the pilot hospital (October 2026) the IVENA indication (PZC) and the MTS diagram are plausible together in
 72 % of the true pairs but in 21 % of the other candidates; a bonus for that lets otherwise strong pairs with
 one contradicting feature become automatic links (85 % → about 91 %, no link to another visit than the
-reference). Measurements and alternatives: decision 003.
+reference). Measurements and alternatives: ADR 003.
 
 The bias is limited instead of avoided:
 
@@ -162,13 +162,13 @@ The bias is limited instead of avoided:
 - **Bonus only.** A plausible cell adds 0 … +3 points; an implausible one subtracts nothing. A penalty hit
   true pairs in gaps of the mapping and lowered the rate.
 - **Recorded.** Every pair scored by 1.2.0 records the bonus and the snapshot; analyses comparing PZC with
-  the MTS diagram exclude or separate links the bonus decided (decision 003).
+  the MTS diagram exclude or separate links the bonus decided (ADR 003).
 
 ### Rules
 
 - Pass 2 adds the plausibility bonus of the pair's cell (exact PZC × MTS diagram, or the
   PZC's problem area × diagram when the exact cell has too few observations) from the **active
-  snapshot** (decision 003) to the points, capped at +3. Without PZC, diagram, cell or active snapshot the bonus
+  snapshot** (ADR 003) to the points, capped at +3. Without PZC, diagram, cell or active snapshot the bonus
   is 0. The bonus enters the competition like any other point; candidates, windows, thresholds and the
   conflict rule are unchanged.
 - **Contributions** get the key `plausibility` (the bonus, 0 included in pass 2). The pair also stores the
@@ -200,7 +200,7 @@ manual decisions stay, open proposals are recomputed by the next run over their 
 - Automatic links are recognisable, so analyses can show their share
 - Existing links are stable across reruns
 - Linkage does not use the variables that later analyses compare (since `1.2.0`: except the MTS diagram in
-  pass 2, recorded per pair, decision 003)
+  pass 2, recorded per pair, ADR 003)
 
 **Negative:**
 
@@ -209,7 +209,7 @@ manual decisions stay, open proposals are recomputed by the next run over their 
 - Wrong IVENA times or ages reduce linkage; such allocations remain unlinked
 - Greedy reservation in pass 1 can miss a better global assignment; only a person can swap
 - ~~Reprocessing or requeueing an allocation import loses the manual decisions on its allocations; they
-  have to be made again~~ Superseded by decision 004: they are carried over where the carry-over key is unchanged;
+  have to be made again~~ Superseded by ADR 004: they are carried over where the carry-over key is unchanged;
   decisions of allocations whose key changed are dropped and counted
 
 ## Alternatives
@@ -226,5 +226,5 @@ manual decisions stay, open proposals are recomputed by the next run over their 
 
 - [Matching](../matching.md): how the matcher works today
 - [Match review and validation](../match-review.md)
-- [Decision 003](003-learning-plausibility-table.md): plausibility table
-- [Decision 004](004-carry-over-of-match-decisions-on-reprocess.md): carry-over on reprocess
+- [ADR 003](003-learning-plausibility-table.md): plausibility table
+- [ADR 004](004-carry-over-of-match-decisions-on-reprocess.md): carry-over on reprocess

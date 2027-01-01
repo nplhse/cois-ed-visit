@@ -1,4 +1,4 @@
-# Decision 002: MTS catalog as maintained data
+# ADR 002: MTS catalog as maintained data
 
 **Status:** accepted
 
@@ -18,7 +18,7 @@ one analysed ORBIS export (40 diagrams, about 70 indicators); the full MTS has m
 - The `encounter` table stores diagram and indicator as codes. The server accepts any code (the list is
   open); a code not in the catalog is shown as a code.
 - Every change to the catalog is a code release and a new tool version.
-- The plausibility table of [decision 003](003-learning-plausibility-table.md) keys its cells by MTS diagram and
+- The plausibility table of [ADR 003](003-learning-plausibility-table.md) keys its cells by MTS diagram and
   needs a catalog that grows with the data instead of with releases.
 
 The maintainer decided on 2026-11-13: the catalog becomes data in the database. Diagrams and
@@ -81,18 +81,18 @@ The catalog has four tables:
   than the merge, resolve to the entry again.
 - **Blocked merges (first version):** a merge is refused while the provisional entry is itself the target
   of aliases, has diagram–indicator assignments, or is referenced by rules of the plausibility table
-  (decision 003), until the handling of these dependencies is decided. This also refuses a merge of two diagrams
+  (ADR 003), until the handling of these dependencies is decided. This also refuses a merge of two diagrams
   that both have curated rules.
 - Merge and undo are audited.
 
 ### Interface to the plausibility table
 
-- The plausibility table ([decision 003](003-learning-plausibility-table.md)) groups by the canonical diagram code
+- The plausibility table ([ADR 003](003-learning-plausibility-table.md)) groups by the canonical diagram code
   at the time it reads the catalog.
 - Learned values are computed and stored in snapshots. After a merge or an undo, the values of the
   diagrams involved are out of date: the next learning job recomputes them into a new draft snapshot. The
   active snapshot is immutable and stays until a person activates the draft. Stored pairs keep the bonus
-  they were scored with (decision 001).
+  they were scored with (ADR 001).
 
 ### Provisional entries
 
@@ -106,7 +106,7 @@ The catalog has four tables:
   imports of the same code create exactly one entry (insert that ignores a conflict).
 - Its German name is the code until a person sets the name: the exchange file carries codes, not labels.
 - A provisional entry is a normal catalog entry for all readers: it has a code and appears in the glossary
-  and in the plausibility table (as a diagram without curated rules, decision 003).
+  and in the plausibility table (as a diagram without curated rules, ADR 003).
 - When it was first seen is kept for curation; which hospital sent it is not stored in the catalog.
 - A one-time backfill creates entries from the codes already stored, so older unknown codes appear in curation
   too.
@@ -115,7 +115,7 @@ The catalog has four tables:
 
 - Administrators (`ROLE_ADMIN`) maintain the catalog in the back office: names, English names, source,
   status, aliases, merges and diagram–indicator assignments. Every change is audited.
-- The plausibility reviewer right of decision 003 does not include catalog maintenance in this scope; it can be
+- The plausibility reviewer right of ADR 003 does not include catalog maintenance in this scope; it can be
   extended later without a new role.
 - Names only: no discriminator texts and no flowcharts (copyright).
 
@@ -131,7 +131,7 @@ bundled copy as offline fallback.
 - **Completeness** against the full MTS (German edition) and the licence check of the names. The
   missing entries are added later through curation.
 - **Export and import to production.** The catalog and the plausibility table are reviewed in the
-  development environment first (decision 003); an add-only
+  development environment first (ADR 003); an add-only
   [curation package](../curation-package.md) carries them to production.
 
 ## Consequences
@@ -178,4 +178,4 @@ bundled copy as offline fallback.
 - [MTS glossary](../mts-glossary.md)
 - [Curation package](../curation-package.md)
 - [Exchange format](../exchange-format.md)
-- [Decision 003](003-learning-plausibility-table.md): plausibility table
+- [ADR 003](003-learning-plausibility-table.md): plausibility table

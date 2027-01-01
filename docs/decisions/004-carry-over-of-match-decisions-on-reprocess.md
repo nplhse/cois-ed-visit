@@ -1,4 +1,4 @@
-# Decision 004: Carry over match decisions when an import is reprocessed
+# ADR 004: Carry over match decisions when an import is reprocessed
 
 **Status:** accepted
 
@@ -6,7 +6,7 @@ Taken over from the application, where it was
 [ADR 050](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/050-carry-over-of-match-decisions-on-reprocess.md). Only references changed, not the decision. Terms are explained in the
 [overview](README.md#terms).
 
-Amends the consequences of [decision 001](001-encounter-allocation-matching.md) and the import rules of the
+Amends the consequences of [ADR 001](001-encounter-allocation-matching.md) and the import rules of the
 application for reprocessing, requeueing and the deduplication of allocations. Deletion is unchanged.
 
 ## Context
@@ -32,7 +32,7 @@ hours. Constraints:
 - The ED visit fingerprint contains the time anchor by design, and the server never sees the case number, only a
   pseudonym that the hospital creates with its own key.
 - The allocation import of the application must not depend on the plugin.
-- The matcher never changes a manual decision (decision 001).
+- The matcher never changes a manual decision (ADR 001).
 
 ## Decision
 
@@ -88,7 +88,7 @@ the restore runs on the `ImportCompleted` of the triggering import.
 | `rejected` pairs | yes |
 | Match validation items of the allocation, with their verdicts | yes, pointing to the new allocation |
 | `auto_accepted` links | no; the matcher recreates them |
-| Open proposals | no; the matcher recomputes them (decision 001) |
+| Open proposals | no; the matcher recomputes them (ADR 001) |
 
 - Restored decisions keep their original `decided_by` and `decided_at`, score, contributions, pass and
   matcher version. The restore does not rescore them.
@@ -174,4 +174,4 @@ person links them, as today. Visits with a "previously confirmed" proposal count
 ## References
 
 - [Carry-over on reprocess](../matching.md#carry-over-on-reprocess): how it works today
-- [Decision 001](001-encounter-allocation-matching.md): matching
+- [ADR 001](001-encounter-allocation-matching.md): matching
