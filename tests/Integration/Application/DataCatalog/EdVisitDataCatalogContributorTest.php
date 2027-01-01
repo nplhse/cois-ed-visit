@@ -14,7 +14,7 @@ use Cois\Plugin\EdVisit\Application\DataCatalog\EdVisitDataCatalogContributor;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
- * The ED visit object of the Explore data catalog (#1415): columns from the plugin's Doctrine mapping, ranges
+ * The ED visit object of the Explore data catalog: columns from the plugin's Doctrine mapping, ranges
  * from the exchange-format field contract (exchange-format.md lists the same limits).
  */
 final class EdVisitDataCatalogContributorTest extends KernelTestCase

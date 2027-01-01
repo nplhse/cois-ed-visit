@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Domain\Enum;
 
 /**
- * How the ED visit ended, `disposition` of the `ed_visit` exchange format (#1047).
+ * How the ED visit ended, `disposition` of the `ed_visit` exchange format.
  *
- * Admission within the own hospital and external transfer are separate dispositions (ADR 026); only
+ * Admission within the own hospital and external transfer are separate dispositions (ADR 026 of the application); only
  * these two carry a care level.
  */
 enum Disposition: string

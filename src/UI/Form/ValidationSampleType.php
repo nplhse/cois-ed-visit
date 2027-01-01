@@ -14,7 +14,7 @@ use Symfony\Component\Validator\Constraints\NotNull;
 use Symfony\Component\Validator\Constraints\Range;
 
 /**
- * New match validation sample (#1057): period (whole days, at most ReviewPeriod::MAX_DAYS) and the number
+ * New match validation sample: period (whole days, at most ReviewPeriod::MAX_DAYS) and the number
  * of items per stratum and score band.
  *
  * @extends AbstractType<array{from: ?\DateTimeImmutable, to: ?\DateTimeImmutable, sample_size: ?int}>

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Validation;
 
 /**
- * What recording a validation verdict changed besides the verdict (#1057).
+ * What recording a validation verdict changed besides the verdict.
  *
  * - `recorded`: the verdict only
  * - `rejected`: the sampled pair was rejected ("wrong, no partner")

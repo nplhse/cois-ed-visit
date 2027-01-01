@@ -25,11 +25,11 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\UX\Pagination\PaginatorInterface;
 
 /**
- * Entry of the match review (#1054) and of the validation (#1128 Tools card): the data pool as a table, one row
- * per hospital the user may review (#1402). The review shows each hospital's allocations and ED visits in the
+ * Entry of the match review and of the validation (card in the tools section): the data pool as a table, one row
+ * per hospital the user may review. The review shows each hospital's allocations and ED visits in the
  * month of its latest visit; `?mode=validation` shows its validation samples instead and links each hospital to
  * them. The table also shows a single hospital. Administrators see every hospital with encounter data (they hold
- * REVIEW implicitly, ADR 028).
+ * REVIEW implicitly, ADR 028 of the application).
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]
 final class ListReviewHospitalsController extends AbstractController

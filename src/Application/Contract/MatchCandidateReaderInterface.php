@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Application\Matching\MatchingAllocation;
 use Cois\Plugin\EdVisit\Application\Matching\MatchingEncounter;
 
 /**
- * Reads what the matcher compares, for the review's candidate lists (ADR 030, #1054).
+ * Reads what the matcher compares, for the review's candidate lists (ADR 001).
  */
 interface MatchCandidateReaderInterface
 {
@@ -26,14 +26,14 @@ interface MatchCandidateReaderInterface
     public function encounters(int $hospitalId, \DateTimeImmutable $from, \DateTimeImmutable $to, ?int $ignoreImportId): array;
 
     /**
-     * Allocations of the hospital with IVENA arrival in [from, to) (match validation, #1057).
+     * Allocations of the hospital with IVENA arrival in [from, to) (match validation).
      *
      * @return list<MatchingAllocation>
      */
     public function allocations(int $hospitalId, \DateTimeImmutable $from, \DateTimeImmutable $to, ?int $ignoreImportId): array;
 
     /**
-     * One visit of the hospital, or null (match validation, #1057).
+     * One visit of the hospital, or null (match validation).
      */
     public function encounter(int $hospitalId, int $encounterId): ?MatchingEncounter;
 }

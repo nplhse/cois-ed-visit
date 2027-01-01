@@ -10,9 +10,9 @@ use Cois\Plugin\EdVisit\Domain\Enum\ArrivalMode;
 use Cois\Plugin\EdVisit\Domain\Enum\ArrivalRoute;
 
 /**
- * The fields of an ED visit the matcher compares (ADR 030). MTS category, MTS indicator and the admitting
+ * The fields of an ED visit the matcher compares (ADR 001). MTS category, MTS indicator and the admitting
  * department are deliberately absent: later analyses compare them with IVENA. The MTS diagram is read only for the
- * plausibility bonus of pass 2 (matcher 1.2.0, ADR 033), which records per pair whether it decided the link.
+ * plausibility bonus of pass 2 (matcher 1.2.0, ADR 003), which records per pair whether it decided the link.
  */
 final readonly class MatchingEncounter
 {
@@ -34,7 +34,7 @@ final readonly class MatchingEncounter
 
     /**
      * The age to compare with an IVENA allocation: IVENA records at most 99, the ED visit keeps older ages as the
-     * source documents them (#1981), so a visit of a 103-year-old compares as 99.
+     * source documents them, so a visit of a 103-year-old compares as 99.
      */
     public function ivenaComparableAge(): int
     {
@@ -42,8 +42,8 @@ final readonly class MatchingEncounter
     }
 
     /**
-     * Matching anchor of ADR 030: the documented ED admission first, the first assessment contact as
-     * marked substitute. (The fingerprint anchor of ADR 029 uses the opposite order.).
+     * Matching anchor of ADR 001: the documented ED admission first, the first assessment contact as
+     * marked substitute. (The fingerprint anchor of ADR 029 of the application uses the opposite order.).
      *
      * @return array{0: \DateTimeImmutable, 1: AnchorSource}|null
      */

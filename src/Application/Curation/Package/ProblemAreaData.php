@@ -8,7 +8,7 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * A curated problem area of the plausibility table with its PZC codes and diagram rules (ADR 033). No cells, counts
+ * A curated problem area of the plausibility table with its PZC codes and diagram rules (ADR 003). No cells, counts
  * or snapshots: the target derives its seed draft from the areas.
  */
 final readonly class ProblemAreaData

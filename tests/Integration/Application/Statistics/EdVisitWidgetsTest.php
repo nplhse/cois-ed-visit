@@ -30,7 +30,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The results of the overview widgets (#2844) on the hand-made data of OverviewDataFixtures. 10–12 October 2026
+ * The results of the overview widgets on the hand-made data of OverviewDataFixtures. 10–12 October 2026
  * holds 9 visits of the hospital (V1–V7, B2 at the first minute, B3 at the last) and 6 red EMS visits of the other one.
  */
 #[ResetDatabase]

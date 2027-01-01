@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Domain\Enum;
 
 /**
- * Verdict of a reviewer on a validation item (#1057).
+ * Verdict of a reviewer on a validation item.
  *
  * Pairs: `correct` (allocation and visit belong together), `wrong` (they do not; the pair is rejected as
  * well), `unclear`. Unlinked allocations and visits: `missed` (a partner exists in the data but was not

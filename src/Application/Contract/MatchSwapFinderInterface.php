@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Application\Matching\MatchingAllocation;
 use Cois\Plugin\EdVisit\Application\Review\SwapProposal;
 
 /**
- * Targeted swap proposals of the match review (ADR 030, #1054).
+ * Targeted swap proposals of the match review (ADR 001).
  */
 interface MatchSwapFinderInterface
 {

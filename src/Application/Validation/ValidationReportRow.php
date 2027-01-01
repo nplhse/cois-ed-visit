@@ -9,7 +9,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\ValidationStratum;
 /**
  * @psalm-api Read by the validation templates.
  *
- * One line of the validation report (#1057): a stratum, for pairs one score band of it.
+ * One line of the validation report: a stratum, for pairs one score band of it.
  *
  * Pairs: `positive` = correct, `negative` = wrong; the share is the observed share correct among the
  * decisive verdicts; `negativeOther` of the wrong ones had another visit linked instead, the rest
@@ -57,7 +57,7 @@ final readonly class ValidationReportRow
     }
 
     /**
-     * The sampled cases by outcome, for the chart of the sample page (#1402). Every case counts once: pairs as
+     * The sampled cases by outcome, for the chart of the sample page. Every case counts once: pairs as
      * correct, wrong with another visit, wrong without partner, unclear or open; unlinked cases as missed, without
      * counterpart, unclear or open.
      *

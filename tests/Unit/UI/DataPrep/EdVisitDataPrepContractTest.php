@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Keeps the ed_visit contribution to the browser tool (#1051) in line with the server: the field contract of the
+ * Keeps the ed_visit contribution to the browser tool in line with the server: the field contract of the
  * schema file and the fingerprint vectors the JavaScript tests of the plugin use. Codes of the bundled profiles:
  * EdVisitDataPrepProfileTest.
  */
@@ -63,11 +63,11 @@ final class EdVisitDataPrepContractTest extends TestCase
     {
         $schema = self::json($file);
 
-        self::assertArrayNotHasKey('keys', $schema, 'Key rules come from the dimension (#1301).');
+        self::assertArrayNotHasKey('keys', $schema, 'Key rules come from the dimension.');
     }
 
     /**
-     * The vectors the JavaScript tests check against follow the key rules of the dimension (#1301).
+     * The vectors the JavaScript tests check against follow the key rules of the dimension.
      */
     public function testKeyCheckOfTheVectorsFollowsTheirKey(): void
     {

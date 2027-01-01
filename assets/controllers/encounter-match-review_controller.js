@@ -1,7 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 
 /*
- * Match review of one allocation (encounter data, #1054): choosing a candidate visit shows its feature
+ * Match review of one allocation (encounter data): choosing a candidate visit shows its feature
  * comparison and enables only the decisions that apply to it (no confirm for a visit linked to another
  * allocation or already confirmed, no reject for a pair that is not stored or already rejected). With the
  * allocation linked to another visit, "confirm" reads "link this visit instead". The server checks every

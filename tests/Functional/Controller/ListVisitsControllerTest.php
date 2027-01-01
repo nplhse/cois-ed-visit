@@ -26,7 +26,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Visit list of one hospital (#1178), October 2026. Visits on 12 October:
+ * Visit list of one hospital, October 2026. Visits on 12 October:
  * - 10:07 linked automatically,
  * - 13:31 only a first assessment, self-referral, no candidate,
  * - 14:20 two open proposals.
@@ -83,7 +83,7 @@ final class ListVisitsControllerTest extends WebTestCase
         $this->client->loginUser($this->caseViewer());
         $frame = $this->list()->filter('turbo-frame#encounter-visit-list');
 
-        // Without target="_top" Turbo loads the target page into the frame and shows "Content missing" (#1380).
+        // Without target="_top" Turbo loads the target page into the frame and shows "Content missing".
         $visits = $frame->filter('[data-testid="encounter-visit-list-link"]');
         $allocations = $frame->filter('[data-testid="encounter-visit-list-allocation-link"]');
         self::assertCount(3, $visits);
@@ -134,7 +134,7 @@ final class ListVisitsControllerTest extends WebTestCase
 
         self::assertCount(4, $this->states($this->list()), 'Both imports in October.');
 
-        // November holds no visit; the import filter lists the import's October visit anyway (#1413).
+        // November holds no visit; the import filter lists the import's October visit anyway.
         $this->client->enableProfiler();
         $crawler = $this->client->request(Request::METHOD_GET, $list.'?from=2026-11-01&to=2026-11-30&importId='.$other->getId(), server: ['HTTP_Accept-Language' => 'de-DE,de;q=0.9']);
         self::assertResponseIsSuccessful();
@@ -172,7 +172,7 @@ final class ListVisitsControllerTest extends WebTestCase
         $this->encounterGrant($this->hospital, $otherPluginViewer, [EncounterGrantAction::ViewCases], 'inpatient_stay');
         $this->client->loginUser($otherPluginViewer);
         $this->request();
-        self::assertResponseStatusCodeSame(403, 'VIEW_CASES for another plugin (#2900).');
+        self::assertResponseStatusCodeSame(403, 'VIEW_CASES for another plugin.');
 
         $withoutBeta = $this->user(['ROLE_USER', 'ROLE_PARTICIPANT']);
         $this->encounterGrant($this->hospital, $withoutBeta, [EncounterGrantAction::ViewCases]);
@@ -233,7 +233,7 @@ final class ListVisitsControllerTest extends WebTestCase
         $detail = (string) $this->list()->filter('[data-testid="encounter-visit-list-link"]')->first()->attr('href');
         $crawler = $this->client->request(Request::METHOD_GET, $detail, server: ['HTTP_Accept-Language' => 'en']);
         self::assertResponseIsSuccessful();
-        self::assertSame('/explore/ed-visits/'.$this->hospital->getPublicIdString().'?from=2026-10-01&to=2026-10-31', $crawler->filter('.breadcrumb a')->eq(2)->attr('href'), 'The breadcrumb back to the list keeps its period (#954).');
+        self::assertSame('/explore/ed-visits/'.$this->hospital->getPublicIdString().'?from=2026-10-01&to=2026-10-31', $crawler->filter('.breadcrumb a')->eq(2)->attr('href'), 'The breadcrumb back to the list keeps its period.');
     }
 
     public function testGermanListHasNoMissingTranslations(): void
@@ -290,7 +290,7 @@ final class ListVisitsControllerTest extends WebTestCase
     {
         $user = $this->user();
         $this->encounterGrant($this->hospital, $user, $actions);
-        // The link to the allocation case file needs access to the hospital as well (#1566).
+        // The link to the allocation case file needs access to the hospital as well.
         $this->hospitalGrant($this->hospital, $user);
 
         return $user;

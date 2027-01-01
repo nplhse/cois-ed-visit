@@ -9,8 +9,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * A curated rule of the plausibility table (ADR 033): an MTS diagram plausible with the codes of a problem area, with
- * its points (0 … +3). A diagram with rules cannot be merged in the MTS catalog (ADR 032).
+ * A curated rule of the plausibility table (ADR 003): an MTS diagram plausible with the codes of a problem area, with
+ * its points (0 … +3). A diagram with rules cannot be merged in the MTS catalog (ADR 002).
  */
 #[Audit\Audited]
 #[ORM\Entity]

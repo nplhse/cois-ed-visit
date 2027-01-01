@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * The links from encounters to their ED visit pages, for core pages that list encounters such as the assignment
- * conflicts. The core reads the links in AssignmentConflictQueryTest with the test bundle's provider (#2714).
+ * conflicts. The core reads the links in AssignmentConflictQueryTest with the test bundle's provider.
  */
 final class EdVisitEncounterLinkProviderTest extends TestCase
 {

@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Points of each feature of matcher v1 (ADR 030), one row per rule of the table in FeatureScorer.
+ * Points of each feature of matcher v1 (ADR 001), one row per rule of the table in FeatureScorer.
  */
 final class FeatureScorerTest extends TestCase
 {
@@ -99,7 +99,7 @@ final class FeatureScorerTest extends TestCase
     }
 
     /**
-     * IVENA records at most 99, the ED visit keeps older ages (#1981): they compare as 99.
+     * IVENA records at most 99, the ED visit keeps older ages: they compare as 99.
      *
      * @return iterable<string, array{int, int, int}>
      */

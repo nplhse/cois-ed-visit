@@ -15,7 +15,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * Activates a draft, retires the active snapshot or deletes a draft (ADR 033), audited by PlausibilitySnapshots.
+ * Activates a draft, retires the active snapshot or deletes a draft (ADR 003), audited by PlausibilitySnapshots.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]
 #[IsGranted('ROLE_ENCOUNTER_CATALOG_REVIEWER')]

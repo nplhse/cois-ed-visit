@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Overview;
 
 /**
- * Process times of the encounter overview and the case card (#1055), recomputed from the exchanged
+ * Process times of the encounter overview and the case card, recomputed from the exchanged
  * timestamps (minute precision); durations are never taken from the export.
  *
  * Every interval starts at the ED admission (`ed_admission_at`, "Aufnahme ZNA"), the documented

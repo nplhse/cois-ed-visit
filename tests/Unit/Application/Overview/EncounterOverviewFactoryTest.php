@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 
 /**
- * Share and ordering rules of the overview (#1055) on stubbed counts.
+ * Share and ordering rules of the overview on stubbed counts.
  */
 final class EncounterOverviewFactoryTest extends TestCase
 {

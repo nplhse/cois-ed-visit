@@ -10,7 +10,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 
 /**
- * Reads `ed_visit` and the MTS catalog tables for MtsCatalogFirstSeenWriter and MtsCatalogFirstSeenBackfill (ADR 032).
+ * Reads `ed_visit` and the MTS catalog tables for MtsCatalogFirstSeenWriter and MtsCatalogFirstSeenBackfill (ADR 002).
  */
 final readonly class MtsCatalogFirstSeenQuery implements MtsCatalogFirstSeenReaderInterface
 {

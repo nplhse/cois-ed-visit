@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Review;
 
 /**
- * A review decision that cannot be applied as asked (#1054). Nothing has been written.
+ * A review decision that cannot be applied as asked. Nothing has been written.
  */
 final class MatchDecisionException extends \RuntimeException
 {

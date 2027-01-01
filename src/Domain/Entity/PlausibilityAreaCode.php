@@ -9,7 +9,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * A PZC code of a curated problem area (ADR 033). The unique constraint on the code keeps each PZC in at most one area.
+ * A PZC code of a curated problem area (ADR 003). The unique constraint on the code keeps each PZC in at most one area.
  */
 #[Audit\Audited]
 #[ORM\Entity]

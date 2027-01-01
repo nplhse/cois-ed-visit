@@ -12,7 +12,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
 /**
- * Decision on one allocation of the match review (#1054): the chosen candidate visit and the action.
+ * Decision on one allocation of the match review: the chosen candidate visit and the action.
  * "Confirm" links the chosen visit (a change if the allocation is linked to another one); "reject" rejects
  * its stored pair. Leaving the allocation open is the "skip" link, not a submit.
  *

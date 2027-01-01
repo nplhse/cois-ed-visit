@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The cards of the ED visit on the statistics overview (#2844). October 2026 holds all 11 visits of OverviewDataFixtures.
+ * The cards of the ED visit on the statistics overview. October 2026 holds all 11 visits of OverviewDataFixtures.
  */
 #[ResetDatabase]
 final class OverviewWidgetsTest extends WebTestCase

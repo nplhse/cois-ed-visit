@@ -9,7 +9,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogKind;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * One-time backfill of ADR 032 (#1157): codes already stored in `encounter` (initial triage and retriage) that
+ * One-time backfill of ADR 002: codes already stored in `encounter` (initial triage and retriage) that
  * resolve to nothing become provisional catalog entries, as the import does for new visits. The first-seen time is
  * the creation time of the oldest stored encounter with the code. Idempotent: a second run creates nothing.
  */

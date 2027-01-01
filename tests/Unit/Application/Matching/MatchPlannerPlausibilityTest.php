@@ -19,7 +19,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\PlausibilityCellSource;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Plausibility bonus of matcher 1.2.0 (ADR 030 amendment, ADR 033) on hand-checkable inputs. Snapshot 7, minimum 10
+ * Plausibility bonus of matcher 1.2.0 (ADR 001 amendment, ADR 003) on hand-checkable inputs. Snapshot 7, minimum 10
  * observations:
  *
  * | Key                    | Cell                            |

@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\UI\Glossary;
 /**
  * One diagram or indicator row of the MTS glossary. `germanName` is set when `name` is an English
  * name; `inCatalog` is false for indicator codes seen in data but not listed in the MTS catalog; `assigned` is true
- * for an indicator assigned to the diagram of a diagram page (catalog definition, ADR 032).
+ * for an indicator assigned to the diagram of a diagram page (catalog definition, ADR 002).
  */
 final readonly class MtsGlossaryRow
 {

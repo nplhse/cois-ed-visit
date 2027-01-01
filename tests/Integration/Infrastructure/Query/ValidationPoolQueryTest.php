@@ -12,7 +12,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Validation samples per hospital for the data pool table (#1402), on hand-written rows:
+ * Validation samples per hospital for the data pool table, on hand-written rows:
  *
  * - Alpha: sample 1 (drawn 2026-11-02) with three cases, two of them judged; sample 2 (drawn 2026-11-09)
  *   without cases.

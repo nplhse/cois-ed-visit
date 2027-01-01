@@ -26,7 +26,7 @@ use Symfony\Component\Filesystem\Filesystem;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * `app:encounter:evaluate-matcher` (#1057, #1154): a read-only replay with changed points, thresholds or plausibility
+ * `app:encounter:evaluate-matcher`: a read-only replay with changed points, thresholds or plausibility
  * snapshot, compared with validation verdicts or a synthetic truth.
  *
  * 12 October 2026: 10:00 → visit 10:05 (9 points, 0.9697, automatic); 12:00 → visit 12:20 at age 71

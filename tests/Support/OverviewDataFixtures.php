@@ -25,7 +25,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 use Cois\Plugin\EdVisit\Domain\Enum\MtsCategory;
 
 /**
- * Hand-checkable data of the encounter overview (#1055). Period under test: 10–12 October 2026.
+ * Hand-checkable data of the encounter overview. Period under test: 10–12 October 2026.
  *
  * | Visit | Anchor (day) | Admission → assess / physician / discharge (min) | Route, link     | MTS               | Disposition, care |
  * |-------|--------------|---------------------------------------------------|-----------------|-------------------|-------------------|

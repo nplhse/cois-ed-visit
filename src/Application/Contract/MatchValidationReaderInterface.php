@@ -10,7 +10,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\ValidationStratum;
 use Cois\Plugin\EdVisit\Domain\Enum\ValidationVerdict;
 
 /**
- * Reads of the match validation (#1057).
+ * Reads of the match validation.
  */
 interface MatchValidationReaderInterface
 {
@@ -41,7 +41,7 @@ interface MatchValidationReaderInterface
 
     /**
      * Every pair item of the hospital's samples with the matcher version of the pair as sampled (else of its sample),
-     * its plausibility snapshot and whether the bonus was decisive (null: not recorded, drawn before #1156), for the
+     * its plausibility snapshot and whether the bonus was decisive (null: not recorded, in older samples), for the
      * report by snapshot.
      *
      * @return list<array{stratum: ValidationStratum, matcher_version: string, snapshot_id: ?int, decisive: ?bool, verdict: ?ValidationVerdict, replaced: bool}>

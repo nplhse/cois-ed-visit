@@ -80,7 +80,7 @@ final class ValidationReportTest extends TestCase
     }
 
     /**
-     * Chart of the sample page (#1402): every sampled case once, by outcome. Pairs: 1 correct, 1 wrong with another
+     * Chart of the sample page: every sampled case once, by outcome. Pairs: 1 correct, 1 wrong with another
      * visit, 1 wrong without partner, 1 open; unlinked allocations: 1 missed, 1 without counterpart, 1 unclear.
      */
     public function testBreakdownCountsEveryCaseOnceByOutcome(): void

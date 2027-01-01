@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Plausibility;
 use Cois\Plugin\EdVisit\Domain\Enum\PlausibilityCellSource;
 
 /**
- * Result of a lookup in the plausibility table (ADR 033): the bonus (0 … +3), the cell level and source it came from
+ * Result of a lookup in the plausibility table (ADR 003): the bonus (0 … +3), the cell level and source it came from
  * and the snapshot that was read (null without an active snapshot).
  */
 final readonly class PlausibilityHit

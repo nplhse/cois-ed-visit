@@ -23,7 +23,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * Applies a targeted swap proposal of the allocation (#1054); only a person does. Continues with the next
+ * Applies a targeted swap proposal of the allocation; only a person does. Continues with the next
  * allocation of the segment like every other decision.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]

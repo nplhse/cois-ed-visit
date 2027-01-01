@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Overview;
 /**
  * One row of the arrival route × IVENA link table: visits linked automatically, linked after a
  * confirmation, linked in total (both), not linked, and all visits of the row. Shares are of the
- * row's visits, except `bonusDecided`: the automatic links the plausibility bonus decided (#1156), as a share of
+ * row's visits, except `bonusDecided`: the automatic links the plausibility bonus decided, as a share of
  * the row's automatic links.
  */
 final readonly class RouteLinkRow

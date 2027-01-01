@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogStatus;
 
 /**
  * The MTS catalog and the plausibility problem areas of this instance as plain values, keyed by code: the source of
- * an export and the target an import is compared with (#1198).
+ * an export and the target an import is compared with.
  */
 final readonly class CurationState
 {

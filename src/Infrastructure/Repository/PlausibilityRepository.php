@@ -13,7 +13,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\PlausibilitySnapshotStatus;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * Lookups over the curated problem areas and the snapshots of the plausibility table (ADR 033).
+ * Lookups over the curated problem areas and the snapshots of the plausibility table (ADR 003).
  */
 final readonly class PlausibilityRepository implements PlausibilityRepositoryInterface
 {

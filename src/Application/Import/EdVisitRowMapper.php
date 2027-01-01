@@ -30,7 +30,7 @@ use Symfony\Contracts\Service\ResetInterface;
 
 /**
  * Validates one row of an `ed_visit` file against the field contract (EdVisitDimension) and maps it to
- * typed values (#1048).
+ * typed values.
  *
  * - Empty cells are null; required fields must be set.
  * - Types: lowercase hex HMAC, integers, one-decimal temperature, `YYYY-MM-DDTHH:MM` (Europe/Berlin),
@@ -176,7 +176,7 @@ final class EdVisitRowMapper implements ResetInterface
         }
 
         if (self::ADMITTING_DEPARTMENT !== $field->name) {
-            // MTS diagram and indicator: interim slugs of the German label until the catalog is fixed (#1056).
+            // MTS diagram and indicator: interim slugs of the German label until the catalog is fixed.
             return 1 === preg_match(self::MTS_CODE_PATTERN, $value) ? $value : EncounterRowError::InvalidFormat;
         }
 

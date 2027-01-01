@@ -23,11 +23,11 @@ use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatableInterface;
 
 /**
- * Encounter schema plugin `ed_visit`: ED visits with MTS (ADR 037, #1300). It contributes everything through
- * the bundle: services (`config/services.php`), Doctrine mapping (`src/Domain/Entity`), migrations (`migrations/`),
- * assets and Stimulus controllers (`assets/`), routes (`config/routes.php`), templates (`@EdVisit`) and its configuration
- * `ed_visit:` (matching, validation, plausibility). From the application it uses the plugin API in
- * `docs/02-architecture/plugin-api.md`.
+ * Encounter schema plugin `ed_visit`: ED visits with MTS (ADR 037 of the application). It contributes everything
+ * through the bundle: services (`config/services.php`), Doctrine mapping (`src/Domain/Entity`), migrations
+ * (`migrations/`), assets and Stimulus controllers (`assets/`), routes (`config/routes.php`), templates (`@EdVisit`)
+ * and its configuration `ed_visit:` (matching, validation, plausibility). From the application it uses the plugin API
+ * in `docs/02-architecture/plugin-api.md`.
  */
 final class EdVisitBundle extends AbstractBundle implements EncounterPluginBundleInterface, PluginRolesInterface
 {
@@ -67,7 +67,7 @@ final class EdVisitBundle extends AbstractBundle implements EncounterPluginBundl
     public static function roles(): array
     {
         return [
-            // Review of the matcher's plausibility table (ADR 033): edit the curated problem areas, read snapshot
+            // Review of the matcher's plausibility table (ADR 003): edit the curated problem areas, read snapshot
             // reviews, activate and retire snapshots. Works only with ROLE_ENCOUNTER_BETA; grants no case access.
             new PluginRole('ROLE_ENCOUNTER_CATALOG_REVIEWER', new TranslatableMessage('ed_visit.role.catalog_reviewer', domain: 'EdVisit'), inheritedByAdmin: true),
         ];
@@ -89,7 +89,7 @@ final class EdVisitBundle extends AbstractBundle implements EncounterPluginBundl
         $arrayDefinition->rootNode()
             ->children()
                 ->arrayNode('matching')
-                    ->info('Thresholds and candidate windows of the matcher that links ED visits with IVENA allocations (ADR 030, #1053).')
+                    ->info('Thresholds and candidate windows of the matcher that links ED visits with IVENA allocations (ADR 001).')
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->floatNode('auto_accept_threshold')
@@ -105,7 +105,7 @@ final class EdVisitBundle extends AbstractBundle implements EncounterPluginBundl
                         ->append($this->matchingPass('pass1', 'Pass 1: EMS arrivals only.', 20, 45, 2))
                         ->append($this->matchingPass('pass2', 'Pass 2: remaining allocations, all arrival routes.', 30, 90, 5))
                         ->integerNode('carry_over_retention_days')
-                            ->info('Days the match decisions kept before a reprocess of an allocation import wait for a successful run; older ones are dropped (ADR 050, #2108).')
+                            ->info('Days the match decisions kept before a reprocess of an allocation import wait for a successful run; older ones are dropped (ADR 004).')
                             ->defaultValue(90)
                             ->min(1)
                         ->end()
@@ -116,7 +116,7 @@ final class EdVisitBundle extends AbstractBundle implements EncounterPluginBundl
                     ->end()
                 ->end()
                 ->arrayNode('validation')
-                    ->info('Match validation (#1057): score bands of the report and the default sample size.')
+                    ->info('Match validation: score bands of the report and the default sample size.')
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->arrayNode('score_bands')
@@ -141,7 +141,7 @@ final class EdVisitBundle extends AbstractBundle implements EncounterPluginBundl
                     ->end()
                 ->end()
                 ->arrayNode('plausibility')
-                    ->info('Plausibility table of PZC and MTS diagram (ADR 033, #1153).')
+                    ->info('Plausibility table of PZC and MTS diagram (ADR 003).')
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->integerNode('min_observations')
@@ -150,7 +150,7 @@ final class EdVisitBundle extends AbstractBundle implements EncounterPluginBundl
                             ->min(1)
                         ->end()
                         ->arrayNode('learning')
-                            ->info('Learning job of the plausibility table (ADR 033, #1155).')
+                            ->info('Learning job of the plausibility table (ADR 003).')
                             ->addDefaultsIfNotSet()
                             ->children()
                                 ->floatNode('smoothing')

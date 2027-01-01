@@ -24,10 +24,10 @@ use Symfony\Component\Filesystem\Filesystem;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Reprocessing an ED import (#1300, ADR 029): visits reconcile by fingerprint inside one write transaction.
+ * Reprocessing an ED import (ADR 029 of the application): visits reconcile by fingerprint inside one write transaction.
  * Visit "a" at 08:15 is linked to allocation X (08:30); "b" and "c" are unlinked. A reprocess next to another
  * import with overlapping visits is tested in the core EncounterImportRunTest; the rejection limit and reprocessed stay
- * imports in the core EncounterReprocessTest (#2714).
+ * imports in the core EncounterReprocessTest.
  */
 #[ResetDatabase]
 final class EdVisitReprocessTest extends KernelTestCase
@@ -122,7 +122,8 @@ final class EdVisitReprocessTest extends KernelTestCase
     public function testAVisitWhoseFingerprintChangedTakesOverItsEncounter(): void
     {
         // a's ED admission is documented differently now (08:16): a new fingerprint, the same case A. It is the only
-        // visit of case A that left the file and the only new one, so it takes over a's encounter, uid and URL (ADR 050).
+        // visit of case A that left the file and the only new one, so it takes over a's encounter, uid and URL (ADR
+        // 004).
         $uids = $this->uids();
         $this->replaceSourceFile($this->edImportId, $this->changedFile('a changed'));
 

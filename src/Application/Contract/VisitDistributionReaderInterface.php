@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Contract;
 
 /**
- * Visits per value of one field and hospital, for the widgets of the statistics overview (#2844). Every method counts
+ * Visits per value of one field and hospital, for the widgets of the statistics overview. Every method counts
  * the visits of the given hospitals whose time anchor lies in the period, linked to an allocation or not. A visit
  * without a value counts under NOT_DOCUMENTED. Hospitals without a visit are left out.
  */

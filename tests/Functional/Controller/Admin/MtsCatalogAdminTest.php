@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Back-office maintenance of the MTS catalog (ADR 032): admins only, codes derived on creation, collisions shown on
+ * Back-office maintenance of the MTS catalog (ADR 002): admins only, codes derived on creation, collisions shown on
  * the form, merge and undo, aliases, assignments.
  */
 #[ResetDatabase]
@@ -56,7 +56,7 @@ final class MtsCatalogAdminTest extends WebTestCase
         self::assertCount(40, $crawler->filter('table tbody tr'));
         self::assertStringContainsString('Thoraxschmerz', $crawler->filter('table')->text());
         self::assertStringContainsString('Kuratiert', $crawler->filter('table')->text());
-        // The menu links diagrams and indicators only; aliases and assignments are actions of these pages (#2719).
+        // The menu links diagrams and indicators only; aliases and assignments are actions of these pages.
         foreach (['mts-diagrams' => 1, 'mts-indicators' => 1, 'mts-aliases' => 0, 'mts-assignments' => 0] as $path => $count) {
             self::assertCount($count, $crawler->filter(\sprintf('nav a[href$="/admin/encounter/%s"]', $path)), $path);
         }

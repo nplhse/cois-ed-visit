@@ -13,7 +13,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
  * A fixture load keeps the curated problem areas of the plausibility table and rebuilds the seed draft from them
- * (ADR 033, #1219). The load runs through the configured purger factory and ORMExecutor like `make fixtures`.
+ * (ADR 003). The load runs through the configured purger factory and ORMExecutor like `make fixtures`.
  *
  * Before the load, the area `thoraxtrauma` (PZC 231, 232, 233; one rule × `schweres_trauma`, +3 in the seed) is
  * curated: PZC 233 removed and the rule set to +1. Its part of the rebuilt draft is therefore 2 memberships, 1

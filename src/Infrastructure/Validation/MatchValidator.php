@@ -33,7 +33,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 
 /**
- * Draws match validation samples and records verdicts (#1057).
+ * Draws match validation samples and records verdicts.
  *
  * Drawing reads the population of each stratum (pairs per score band) in the reproducible order of
  * {@see ValidationSampleQuery} and keeps the first `sampleSize` of each cell. It changes no link:

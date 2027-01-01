@@ -18,7 +18,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The curated seed of the migration Version20261113235145 (ADR 033): a-priori problem areas, one draft snapshot with
+ * The curated seed of the migration Version20261113235145 (ADR 003): a-priori problem areas, one draft snapshot with
  * origin `seed`, no active snapshot, no counts. 24 areas with 114 PZC codes and 61 rules (each +3) give 61 fallback
  * cells and one exact cell per PZC × rule of its area: 373.
  */

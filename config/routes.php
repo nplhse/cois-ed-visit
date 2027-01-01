@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
-// Imported by PluginRouteLoader (ADR 057); route names and paths are those of the former core pages.
+// Imported by PluginRouteLoader (ADR 057 of the application); route names and paths are those of the former core pages.
 return static function (RoutingConfigurator $routes): void {
     $routes->import('../src/UI/Http/Controller/', 'attribute');
 };

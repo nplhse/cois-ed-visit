@@ -35,7 +35,7 @@ use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Aliases of the MTS catalog in the back office (ADR 032): another spelling (label) whose derived code resolves to an
+ * Aliases of the MTS catalog in the back office (ADR 002): another spelling (label) whose derived code resolves to an
  * active entry of the same kind. Kind and label are set on creation; afterwards only the target changes. The alias of
  * a merge is changed or removed only by undoing the merge on the merged entry.
  *
@@ -90,7 +90,7 @@ final class MtsAliasCrudController extends AbstractCrudController
             ->update(Crud::PAGE_DETAIL, Action::DELETE, static fn (Action $action): Action => $action->displayIf($editable));
     }
 
-    /** The diagram and indicator pages open this list filtered by kind and target code (#2719). */
+    /** The diagram and indicator pages open this list filtered by kind and target code. */
     #[\Override]
     public function configureFilters(Filters $filters): Filters
     {

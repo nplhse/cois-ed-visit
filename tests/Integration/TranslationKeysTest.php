@@ -10,7 +10,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Every key the plugin names literally exists in English and German, in its own domain `EdVisit` and in the domains
- * of the application whose texts it uses (general labels, labels of core data; #2464, ADR 057). When the
+ * of the application whose texts it uses (general labels, labels of core data; ADR 057 of the application). When the
  * application renames or removes such a text, this test fails instead of the page showing the key. Keys the
  * plugin composes at runtime, and keys of partials that get the domain `d` from the including template, are not
  * covered.

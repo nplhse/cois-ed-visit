@@ -18,7 +18,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MatchStatus;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Versioned points of the matcher (#1057, #1154): v1 keeps the points of ADR 030, v1.1 changes `time.near` and
+ * Versioned points of the matcher: v1 keeps the points of ADR 001, v1.1 changes `time.near` and
  * `gender.different`, v1.2 adds the rendezvous rule and the plausibility bonus and is the production matcher; a replay
  * may change single points and the "no match" weight under its own label.
  */

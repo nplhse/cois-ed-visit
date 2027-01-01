@@ -13,7 +13,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\PlausibilityCellSource;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Estimation of learned plausibility cells (ADR 033, #1155) with small inputs whose points follow by hand.
+ * Estimation of learned plausibility cells (ADR 003) with small inputs whose points follow by hand.
  *
  * Seed: PZC 711 and 712 belong to the area "urologie", whose rule gives `urologisches_problem` (U) +3. B is
  * `bauchschmerzen`, X any other diagram. Rule per cell (α smoothing, k shrinkage, K distinct diagrams in the row):

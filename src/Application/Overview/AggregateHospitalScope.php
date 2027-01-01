@@ -14,7 +14,7 @@ use Cois\Plugin\EdVisit\EdVisitBundle;
 use Symfony\Bundle\SecurityBundle\Security;
 
 /**
- * Hospitals whose encounter data the current user may see as descriptive aggregates (#1055):
+ * Hospitals whose encounter data the current user may see as descriptive aggregates:
  * administrators every hospital with stored visits, everyone else the hospitals of their encounter
  * grants with VIEW_AGGREGATES. Read by the encounter analytics page in Statistics, one hospital at a time.
  */

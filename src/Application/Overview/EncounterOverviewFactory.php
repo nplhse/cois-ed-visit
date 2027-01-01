@@ -13,7 +13,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCategory;
 use Psr\Clock\ClockInterface;
 
 /**
- * Builds the descriptive overview of one hospital (#1055) from the counts of the reader. Access is checked by the
+ * Builds the descriptive overview of one hospital from the counts of the reader. Access is checked by the
  * caller (VIEW_AGGREGATES).
  */
 final readonly class EncounterOverviewFactory

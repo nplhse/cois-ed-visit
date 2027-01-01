@@ -22,7 +22,7 @@ use Symfony\Component\Filesystem\Filesystem;
 
 #[AsCommand(
     name: 'app:generate:encounter-files',
-    description: 'Write synthetic ed_visit files of a hospital and month for the encounter upload: key file, two overlapping exports and the truth (#1052).',
+    description: 'Write synthetic ed_visit files of a hospital and month for the encounter upload: key file, two overlapping exports and the truth.',
 )]
 #[When(env: 'demo')]
 #[When(env: 'dev')]

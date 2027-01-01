@@ -14,9 +14,9 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 /**
  * Adds "Encounter data" to the My Hospitals cards of the hospitals whose encounter analysis the user may
- * open (#1128): the hospitals of their encounter grants with VIEW_AGGREGATES, for administrators every
+ * open: the hospitals of their encounter grants with VIEW_AGGREGATES, for administrators every
  * hospital with stored visits. Replaces the grant list of the removed encounter overview page. The scope
- * is read once per page. "ED visits" (#1178) links to the visit list of the hospitals with VIEW_CASES.
+ * is read once per page. "ED visits" links to the visit list of the hospitals with VIEW_CASES.
  */
 final readonly class EncounterMyHospitalActionProvider implements MyHospitalActionProviderInterface
 {
@@ -57,7 +57,7 @@ final readonly class EncounterMyHospitalActionProvider implements MyHospitalActi
             ];
         }
 
-        // "ED visits" for the hospitals with VIEW_CASES (#1178); two queries per page.
+        // "ED visits" for the hospitals with VIEW_CASES; two queries per page.
         $user = $this->security->getUser();
         foreach ($user instanceof User ? $this->visitListHospitals->forUser($user) : [] as $hospital) {
             if (!\in_array($hospital['id'], $hospitalIds, true)) {

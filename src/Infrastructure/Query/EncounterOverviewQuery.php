@@ -17,7 +17,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 
 /**
- * Descriptive aggregates of the encounter overview (#1055), see EncounterOverviewReaderInterface.
+ * Descriptive aggregates of the encounter overview, see EncounterOverviewReaderInterface.
  * Always filtered on one hospital; the period applies to `anchor_at` (index `idx_encounter_hospital_anchor`).
  */
 final readonly class EncounterOverviewQuery implements EncounterOverviewReaderInterface

@@ -8,7 +8,7 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * The two lists of the MTS catalog (ADR 032): presentation diagrams and indicators. Codes are unique per kind.
+ * The two lists of the MTS catalog (ADR 002): presentation diagrams and indicators. Codes are unique per kind.
  */
 enum MtsCatalogKind: string implements TranslatableInterface
 {

@@ -18,12 +18,12 @@ use Cois\Plugin\EdVisit\Domain\Entity\EdVisit;
 use Cois\Plugin\EdVisit\Domain\Enum\IsolationCode;
 
 /**
- * The ED visit in the Explore data catalog (#1415), shown only to users who may see cases of any hospital.
+ * The ED visit in the Explore data catalog, shown only to users who may see cases of any hospital.
  * Ranges come from the field contract of the exchange format (EdVisitDimension), so the catalog and the import
  * check the same limits. Left out on purpose: the visit uid and fingerprint, the key generation, the import and
- * the hospital (on the encounter). The isolation codes are a JSON code set, so their enum is named here (#1443).
+ * the hospital (on the encounter). The isolation codes are a JSON code set, so their enum is named here.
  * The visit has no id of its own: its primary key is the encounter (`ed_visit.encounter`). Triage and retriage codes
- * link to their section of the MTS glossary (#1507).
+ * link to their section of the MTS glossary.
  */
 final readonly class EdVisitDataCatalogContributor implements DataCatalogContributorInterface
 {

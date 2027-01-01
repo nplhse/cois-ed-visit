@@ -14,7 +14,7 @@ use Cois\Plugin\EdVisit\Infrastructure\Repository\EncounterRepository;
 
 /**
  * ED visits written through the plugin's repository, for the plugin tests. Moved from the core
- * EncounterDataFixtures (#2714). Needs EncounterDataFixtures and a booted kernel.
+ * EncounterDataFixtures. Needs EncounterDataFixtures and a booted kernel.
  */
 trait EdVisitDataFixtures
 {

@@ -22,18 +22,22 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 
 /**
- * Schema handler of `ed_visit` (ADR 026, ADR 029): every row is one ED visit and creates its encounter.
+ * Schema handler of `ed_visit` (ADR 026 and 029 of the application): every row is one ED visit and creates its
+ * encounter.
  *
  * Inserts new visits row by row (known visits count as duplicates), records suspected duplicates, and
  * turns MTS diagram and indicator codes of the new visits that resolve to nothing into provisional
- * catalog entries (ADR 032, #1157); the visits keep the codes as sent.
+ * catalog entries (ADR 002); the visits keep the codes as sent.
  *
- * Until MTS moves into its bundle (#1300) this handler is part of the core and may use Encounter
- * internals; plugins only see the contract (ADR 037).
+ * Until MTS moves into its bundle this handler is part of the core and may use Encounter
+ * internals; plugins only see the contract (ADR 037 of the application).
  */
 final readonly class EdVisitSchemaHandler implements ReprocessingSchemaHandlerInterface
 {
-    /** Time anchors closer than this make a new visit with the same case key a suspected duplicate (ADR 029). */
+    /**
+     * Time anchors closer than this make a new visit with the same case key a suspected duplicate (ADR 029 of the
+     * application).
+     */
     public const int SUSPECTED_DUPLICATE_WINDOW_MINUTES = 15;
 
     public function __construct(
@@ -71,12 +75,12 @@ final readonly class EdVisitSchemaHandler implements ReprocessingSchemaHandlerIn
     }
 
     /**
-     * Reconciles the import's visits by fingerprint (#1300, ADR 029): a visit still in the file keeps its
+     * Reconciles the import's visits by fingerprint (ADR 029 of the application): a visit still in the file keeps its
      * encounter, uid and ED matching history and gets the file's values; visits no longer in the file are
      * removed; new rows are inserted. Suspected duplicates of the import are found again for every visit. The
      * days of all visits of the file are reported, so the matcher reruns for them.
      *
-     * A visit whose fingerprint changed (ADR 050, E5): when exactly one visit of a case key left the file and exactly
+     * A visit whose fingerprint changed (ADR 004): when exactly one visit of a case key left the file and exactly
      * one new row with that case key is no known visit, the new row takes over the old encounter (VisitReplacement).
      */
     #[\Override]
@@ -208,7 +212,8 @@ final readonly class EdVisitSchemaHandler implements ReprocessingSchemaHandlerIn
     }
 
     /**
-     * Removes the import's ED visits (import deletion; ADR 029) with what belongs to them, see deleteVisits().
+     * Removes the import's ED visits (import deletion; ADR 029 of the application) with what belongs to them, see
+     * deleteVisits().
      */
     #[\Override]
     public function removeForImport(int $importId): int
@@ -224,8 +229,8 @@ final readonly class EdVisitSchemaHandler implements ReprocessingSchemaHandlerIn
     /**
      * Removes ED visits with their ED matching history, the suspected duplicates and validation items that
      * name them (their encounter stays, so the foreign keys no longer cascade). The encounters keep their
-     * effective IVENA assignment and the records of other imports (#1300); when the import is deleted,
-     * EncounterImportDataRemover then removes the encounters left without records (#1644).
+     * effective IVENA assignment and the records of other imports; when the import is deleted,
+     * EncounterImportDataRemover then removes the encounters left without records.
      *
      * @param list<int> $encounterIds
      */

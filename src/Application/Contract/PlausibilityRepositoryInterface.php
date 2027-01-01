@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Domain\Entity\PlausibilityProblemArea;
 use Cois\Plugin\EdVisit\Domain\Entity\PlausibilitySnapshot;
 
 /**
- * Lookups over the curated problem areas and the snapshots of the plausibility table (ADR 033).
+ * Lookups over the curated problem areas and the snapshots of the plausibility table (ADR 003).
  */
 interface PlausibilityRepositoryInterface
 {

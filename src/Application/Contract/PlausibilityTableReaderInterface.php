@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Contract;
 use Cois\Plugin\EdVisit\Application\Plausibility\PlausibilityTable;
 
 /**
- * Reads snapshot cells of the plausibility table (ADR 033). Counts per cell are read only to decide whether an exact
+ * Reads snapshot cells of the plausibility table (ADR 003). Counts per cell are read only to decide whether an exact
  * cell has enough observations; they never leave PlausibilityTable.
  */
 interface PlausibilityTableReaderInterface

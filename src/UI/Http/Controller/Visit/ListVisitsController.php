@@ -34,9 +34,10 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\UX\Pagination\PaginatorInterface;
 
 /**
- * All ED visits of one hospital in a period (#1178), with or without IVENA allocation. Needs VIEW_CASES on the
- * hospital (ADR 028); open proposals are review information and are shown only with REVIEW. `importId` lists the
- * visits of one import of the hospital instead of a period (#1413); an import of another hospital is not found.
+ * All ED visits of one hospital in a period, with or without IVENA allocation. Needs VIEW_CASES on the
+ * hospital (ADR 028 of the application); open proposals are review information and are shown only with REVIEW.
+ * `importId` lists the visits of one import of the hospital instead of a period; an import of another hospital is not
+ * found.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]
 final class ListVisitsController extends AbstractController

@@ -19,7 +19,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\UX\Pagination\PaginatorInterface;
 
 /**
- * ED visits of the period without link (#1054), optionally by arrival route, reached from the counts on the
+ * ED visits of the period without link, optionally by arrival route, reached from the counts on the
  * overview page. Nothing is decided here: a visit with an open proposal links to its allocation's review page.
  * Most of them are self-presenters, for whom no allocation is expected.
  */

@@ -9,18 +9,18 @@ use Cois\Plugin\EdVisit\Domain\Entity\EncounterMatch;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * Reads ED visits with their links for the hospital course: the case card on an allocation (#1055) and
- * the visit detail page (#1178). Callers check access on the visit's hospital; nothing here filters by user.
+ * Reads ED visits with their links for the hospital course: the case card on an allocation and
+ * the visit detail page. Callers check access on the visit's hospital; nothing here filters by user.
  */
 interface HospitalCourseReaderInterface
 {
     /** One visit by its `visit_uid`, with its encounter, hospital and admitting department. */
     public function visitByUid(Uuid $visitUid): ?EdVisit;
 
-    /** The ED visit of an encounter, if it has one (#1300). */
+    /** The ED visit of an encounter, if it has one. */
     public function visitOfEncounter(int $encounterId): ?EdVisit;
 
-    /** Effective link of one visit in the ED matching history, with its allocation; at most one exists (ADR 030). */
+    /** Effective link of one visit in the ED matching history, with its allocation; at most one exists (ADR 001). */
     public function effectiveLinkOfVisit(EdVisit $visit): ?EncounterMatch;
 
     /**

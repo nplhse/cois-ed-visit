@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Domain\Entity\PlausibilityCell;
 use Cois\Plugin\EdVisit\Domain\Enum\PlausibilityCellSource;
 
 /**
- * Estimates the cells of a learned plausibility snapshot from eligible pairs (ADR 033, #1155). Pure.
+ * Estimates the cells of a learned plausibility snapshot from eligible pairs (ADR 003). Pure.
  *
  * Rows and cells: an exact row is one PZC, a fallback row one problem area (the PZC's area in the seed); a cell is a
  * row × canonical diagram. Positives are the partner diagrams of the eligible pairs in the row, negatives the diagrams
@@ -115,7 +115,7 @@ final readonly class PlausibilityEstimator
     }
 
     /**
-     * Cross-fitting (ADR 033): per fold the table learned without the observations of that fold's days
+     * Cross-fitting (ADR 003): per fold the table learned without the observations of that fold's days
      * ({@see PlausibilityLearningSettings::foldOf()}), for replaying that fold's allocations.
      *
      * @param list<PlausibilityObservation> $observations

@@ -7,11 +7,11 @@ namespace Cois\Plugin\EdVisit\Application\Plausibility;
 use Cois\Plugin\EdVisit\Domain\Enum\PlausibilityCellSource;
 
 /**
- * A cell estimated by the learning job (ADR 033): an exact cell (PZC × diagram) or a fallback cell (problem area ×
+ * A cell estimated by the learning job (ADR 003): an exact cell (PZC × diagram) or a fallback cell (problem area ×
  * diagram) with its counts over all hospitals and its points. Below the minimum observations a cell keeps its seed
  * points (source `curated`); only then `$estimate` is null.
  *
- * The counts and the estimate stay internal (ADR 033, Privacy): they are written to the cell and read by the lookup
+ * The counts and the estimate stay internal (ADR 003, Privacy): they are written to the cell and read by the lookup
  * rule and the tests, never shown on a page.
  */
 final readonly class PlausibilityLearnedCell

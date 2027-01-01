@@ -13,8 +13,8 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * Entry of the visit list (#1178): the hospitals whose visits the user may see. With exactly one, it goes
- * straight to its list (ADR 028: one hospital at a time, no cross-hospital list).
+ * Entry of the visit list: the hospitals whose visits the user may see. With exactly one, it goes
+ * straight to its list (ADR 028 of the application: one hospital at a time, no cross-hospital list).
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]
 final class ListVisitHospitalsController extends AbstractController

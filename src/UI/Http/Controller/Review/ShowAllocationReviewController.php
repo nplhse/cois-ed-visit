@@ -28,7 +28,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * Review page of one allocation (#1054), laid out like the indication review: context on the left, the
+ * Review page of one allocation, laid out like the indication review: context on the left, the
  * decision on the right (candidate visits with the contribution of each feature), actions at the bottom.
  * Confirm (or change) and reject continue with the next allocation of the segment; "leave open" is the
  * skip link (NavigateMatchReviewController).

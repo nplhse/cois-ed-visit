@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The ED visit page of the Explore data catalog (#1415): a plugin object, visible only with encounter access.
+ * The ED visit page of the Explore data catalog: a plugin object, visible only with encounter access.
  */
 #[ResetDatabase]
 final class EdVisitDataCatalogPageTest extends WebTestCase

@@ -13,8 +13,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The local map page of the data preparation tool, which the plugin owns since #2737, the guide's links to it and to
- * the match review (#2464), and the template download with the ed_visit local map (#1130): department names, care
+ * The local map page of the data preparation tool, which the plugin owns, the guide's links to it and to
+ * the match review, and the template download with the ed_visit local map: department names, care
  * levels and dispositions.
  */
 #[ResetDatabase]
@@ -42,7 +42,7 @@ final class EdVisitDataPrepLocalMapPageTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSame('/tools/data-prep/local-map', $crawler->filter('[data-test="data-prep-local-map-link"]')->attr('href'));
         self::assertSame(['/tools/data-prep/local-map'], $crawler->filter('[data-test="data-prep-step-map"] a')->each(static fn ($link): ?string => $link->attr('href')));
-        self::assertSelectorNotExists('[data-test="data-prep-map-not-needed"]', 'the ED local map makes step 2 needed (#2743)');
+        self::assertSelectorNotExists('[data-test="data-prep-map-not-needed"]', 'the ED local map makes step 2 needed');
     }
 
     public function testTheGuideLinksTheMatchReview(): void

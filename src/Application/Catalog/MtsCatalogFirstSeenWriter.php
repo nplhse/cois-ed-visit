@@ -16,7 +16,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 
 /**
- * Creates provisional MTS catalog entries for codes seen for the first time (ADR 032, #1157).
+ * Creates provisional MTS catalog entries for codes seen for the first time (ADR 002).
  *
  * A code that resolves (an entry of the kind with any status, or an alias code of the kind) creates nothing. Every
  * other code becomes an entry with status `provisional`, source `first_seen`, the code as German name (the exchange

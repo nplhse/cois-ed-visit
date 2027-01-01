@@ -24,13 +24,14 @@ use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
 
 /**
- * Runs the production matcher ({@see MatchPlanner::VERSION}) for one hospital and the allocations of the given days (ADR 030, #1053).
+ * Runs the production matcher ({@see MatchPlanner::VERSION}) for one hospital and the allocations of the given days
+ * (ADR 001).
  *
  * One transaction under the hospital's matching lock: read the scope's allocations, their candidate
  * visits and the existing links and decisions; drop the scope's open proposals; plan; write the new
  * automatic links and proposals; drop proposals that now touch a linked side. Existing links and manual
  * decisions are never changed, so a rerun only fills gaps. Pass 2 reads the plausibility bonus from the snapshot
- * active when the run starts (ADR 033); without one the bonus is 0.
+ * active when the run starts (ADR 003); without one the bonus is 0.
  */
 final readonly class EncounterMatcher implements EncounterMatcherInterface
 {
@@ -67,7 +68,7 @@ final readonly class EncounterMatcher implements EncounterMatcherInterface
             );
             $this->matches->insertPlanned($scope->hospitalId, $planned, $this->clock->now());
             $this->matches->deleteProposalsTouchingLinks($scope->hospitalId);
-            // The automatic links become the encounters' effective assignment in the same transaction (#1300).
+            // The automatic links become the encounters' effective assignment in the same transaction.
             $this->assignments->apply($this->matches->effectiveAllocationByEncounter(array_values(array_map(
                 static fn (PlannedMatch $match): int => $match->encounterId,
                 array_filter($planned, static fn (PlannedMatch $match): bool => MatchStatus::AutoAccepted === $match->status),

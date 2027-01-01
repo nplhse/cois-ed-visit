@@ -11,7 +11,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 
 /**
- * Durations for the widgets of the statistics overview (#2844), see VisitDurationReaderInterface.
+ * Durations for the widgets of the statistics overview, see VisitDurationReaderInterface.
  */
 final readonly class VisitDurationQuery implements VisitDurationReaderInterface
 {

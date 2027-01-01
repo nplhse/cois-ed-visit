@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Application\Catalog\MtsCatalogEntry;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
- * Display names of MTS diagrams and indicators (#1056, ADR 032). The German name of the catalog is the source.
+ * Display names of MTS diagrams and indicators (ADR 002). The German name of the catalog is the source.
  * In English, an entry shows its English name when the catalog has one (for the seeded diagrams: the well-known
  * English chart name); otherwise the German name.
  */

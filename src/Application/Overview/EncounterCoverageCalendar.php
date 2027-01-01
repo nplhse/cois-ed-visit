@@ -8,7 +8,7 @@ use App\Shared\Application\DataCoverage\CoverageGap;
 use App\Shared\Application\DataCoverage\CoverageState;
 
 /**
- * The stored visits of one hospital per month (#3247). The imports store no export period, so only a whole month without
+ * The stored visits of one hospital per month. The imports store no export period, so only a whole month without
  * visits between the first and the last visit is a possible gap. Shorter outages stay invisible.
  */
 final readonly class EncounterCoverageCalendar

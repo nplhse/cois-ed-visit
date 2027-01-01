@@ -32,9 +32,10 @@ use Symfony\Component\Filesystem\Filesystem;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The sample visits (ADR 061) on the synthetic allocations of the test preset, with one hospital of each size and two
- * months: every hospital gets one encounter import per month, built from its allocations and matched with them; `foo`
- * gets the pilot role and an encounter grant for its hospital; the files command writes the same visits.
+ * The sample visits (ADR 061 of the application) on the synthetic allocations of the test preset, with one hospital of
+ * each size and two months: every hospital gets one encounter import per month, built from its allocations and matched
+ * with them; `foo` gets the pilot role and an encounter grant for its hospital; the files command writes the same
+ * visits.
  */
 #[ResetDatabase]
 #[ShareSetUpBeforeClassChanges]

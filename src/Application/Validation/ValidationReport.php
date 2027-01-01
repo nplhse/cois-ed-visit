@@ -10,7 +10,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\ValidationVerdict;
 /**
  * @psalm-api Read by the validation templates.
  *
- * Report of match validation verdicts (#1057): per stratum and score band the observed share correct
+ * Report of match validation verdicts: per stratum and score band the observed share correct
  * (pairs) or missed (unlinked cases) with its Wilson interval, and per pair stratum an estimate over all
  * bands weighted by their population. Pure.
  *
@@ -21,7 +21,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\ValidationVerdict;
  * with population has at least one decisive verdict; otherwise a band would silently drop out.
  *
  * The shares are observations on the sample. They calibrate the score; until then the score stays
- * "agreement" (ADR 030).
+ * "agreement" (ADR 001).
  */
 final readonly class ValidationReport
 {

@@ -17,12 +17,12 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Path;
 
 /**
- * Exports the curated MTS catalog and the plausibility problem areas into one JSON package (#1198), to carry a
+ * Exports the curated MTS catalog and the plausibility problem areas into one JSON package, to carry a
  * reviewed state to another instance with app:encounter:curation:import.
  */
 #[AsCommand(
     name: 'app:encounter:curation:export',
-    description: 'Export the curated MTS catalog and the plausibility problem areas into one JSON package (#1198).',
+    description: 'Export the curated MTS catalog and the plausibility problem areas into one JSON package.',
 )]
 final readonly class ExportCurationPackageCommand
 {

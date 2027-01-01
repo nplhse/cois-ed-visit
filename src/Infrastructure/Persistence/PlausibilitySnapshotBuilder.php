@@ -9,8 +9,8 @@ use Cois\Plugin\EdVisit\Domain\Entity\PlausibilitySnapshot;
 use Doctrine\DBAL\Connection;
 
 /**
- * Rebuilds a draft snapshot from the curated problem areas in bulk (ADR 033), with the rule of the seed migration
- * Version20261113235145, and writes the cells the learning job estimated (#1155). Run inside the caller's transaction.
+ * Rebuilds a draft snapshot from the curated problem areas in bulk (ADR 003), with the rule of the seed migration
+ * Version20261113235145, and writes the cells the learning job estimated. Run inside the caller's transaction.
  */
 final readonly class PlausibilitySnapshotBuilder implements PlausibilitySnapshotBuilderInterface
 {

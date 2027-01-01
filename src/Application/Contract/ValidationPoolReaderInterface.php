@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Contract;
 
 /**
- * Validation samples per hospital for the data pool table on the entry page of the match validation (#1402).
+ * Validation samples per hospital for the data pool table on the entry page of the match validation.
  */
 interface ValidationPoolReaderInterface
 {

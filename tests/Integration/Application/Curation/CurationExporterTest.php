@@ -26,7 +26,7 @@ use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Export of the curated state (#1198) from the seeded catalog and problem areas.
+ * Export of the curated state from the seeded catalog and problem areas.
  */
 #[ResetDatabase]
 final class CurationExporterTest extends KernelTestCase

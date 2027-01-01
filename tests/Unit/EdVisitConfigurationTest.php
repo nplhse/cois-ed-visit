@@ -14,7 +14,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ConfigurationExtensionInterface;
 
 /**
- * Configuration `ed_visit:` of the plugin (#2464): the defaults are the values the application configured before the
+ * Configuration `ed_visit:` of the plugin: the defaults are the values the application configured before the
  * configuration moved into the bundle, so the matcher, the validation and the plausibility table work as before.
  */
 final class EdVisitConfigurationTest extends TestCase

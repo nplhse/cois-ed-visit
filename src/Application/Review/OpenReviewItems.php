@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Application\Contract\MatchReviewReaderInterface;
 use Cois\Plugin\EdVisit\Application\Contract\MatchSwapFinderInterface;
 
 /**
- * Rows of the "open" segment (#1054): one per allocation that needs a person, i.e. an open proposal (also
+ * Rows of the "open" segment: one per allocation that needs a person, i.e. an open proposal (also
  * in conflict) or a swap proposal, filtered by kind and sorted as the context asks. The period holds a few
  * hundred allocations at most, so filtering and sorting happen here.
  */

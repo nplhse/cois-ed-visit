@@ -9,12 +9,12 @@ use Cois\Plugin\EdVisit\Domain\Enum\ArrivalMode;
 use Cois\Plugin\EdVisit\Domain\Enum\ArrivalRoute;
 
 /**
- * Points per feature for one pair of allocation and visit (ADR 030).
+ * Points per feature for one pair of allocation and visit (ADR 001).
  *
  * Points are base-2 logarithms of how much more often a value occurs for a true pair than for an
  * unrelated visit: +1 doubles the weight of a candidate, −1 halves it. They come from {@see MatchWeights}
  * (default: the production points, matcher v1.2; v1 was set by judgement, v1.1 adjusts two points after the
- * match validation, v1.2 adds the rendezvous rule); the match validation (#1057) replays other points. Changing
+ * match validation, v1.2 adds the rendezvous rule); the match validation replays other points. Changing
  * the production points changes the matcher version. The plausibility bonus of v1.2 depends on the pass and is
  * added by {@see MatchPlanner}, not here.
  *

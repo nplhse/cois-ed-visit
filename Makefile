@@ -1,4 +1,4 @@
-# Checks of the plugin, run in a checkout of the application (ADR 057).
+# Checks of the plugin, run in a checkout of the application (its ADR 057).
 # APP is the folder of the application; with the plugin in plugins/ed-visit of the application it is ../..
 APP ?= ../..
 PHP ?= php

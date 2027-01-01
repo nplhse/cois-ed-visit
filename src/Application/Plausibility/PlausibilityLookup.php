@@ -11,11 +11,11 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Service\ResetInterface;
 
 /**
- * The plausibility bonus of an allocation's PZC and a visit's MTS diagram from the active snapshot (ADR 033). Without
+ * The plausibility bonus of an allocation's PZC and a visit's MTS diagram from the active snapshot (ADR 003). Without
  * an active snapshot the bonus is 0. The diagram code as stored in the encounter is resolved to its canonical code
- * first (ADR 032); a code the catalog does not know is used as it is.
+ * first (ADR 002); a code the catalog does not know is used as it is.
  *
- * Matcher 1.2.0 reads the active snapshot through {@see self::active()} in pass 2 (#1154); replays may read any
+ * Matcher 1.2.0 reads the active snapshot through {@see self::active()} in pass 2; replays may read any
  * snapshot through {@see self::ofSnapshot()}.
  */
 final class PlausibilityLookup implements ResetInterface

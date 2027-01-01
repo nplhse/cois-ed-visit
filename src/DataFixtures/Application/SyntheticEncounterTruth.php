@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\DataFixtures\Application;
 
 /**
- * The truth of generated visits by their keyed values, for comparing a matcher run on uploaded files
- * (#1052). A visit with a late assessment has two fingerprints: as first exported (anchored on the ED
+ * The truth of generated visits by their keyed values, for comparing a matcher run on uploaded files.
+ * A visit with a late assessment has two fingerprints: as first exported (anchored on the ED
  * admission) and once documented.
  */
 final class SyntheticEncounterTruth

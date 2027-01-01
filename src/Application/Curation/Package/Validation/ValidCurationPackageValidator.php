@@ -18,10 +18,10 @@ use Symfony\Component\Validator\Exception\UnexpectedValueException;
  * Checks the rules of a whole package:
  *
  * - counts per section and the checksum;
- * - codes unique per kind across entries and aliases (ADR 032), area codes unique;
+ * - codes unique per kind across entries and aliases (ADR 002), area codes unique;
  * - alias targets, assignments and area rules name entries of the package (aliases point to an entry, never to
  *   another alias, so resolution takes one step);
- * - a PZC belongs to at most one area (ADR 033).
+ * - a PZC belongs to at most one area (ADR 003).
  */
 final class ValidCurationPackageValidator extends ConstraintValidator
 {

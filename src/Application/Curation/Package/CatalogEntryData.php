@@ -9,7 +9,7 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * A curated MTS diagram or indicator (ADR 032). The code is the stable key; provisional and merged entries are never
+ * A curated MTS diagram or indicator (ADR 002). The code is the stable key; provisional and merged entries are never
  * part of a package.
  */
 final readonly class CatalogEntryData

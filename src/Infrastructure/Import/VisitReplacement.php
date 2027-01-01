@@ -13,8 +13,8 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 
 /**
- * An `ed_visit` reprocess in which a visit's fingerprint changed (for example an ED admission documented later), ADR
- * 050 / E5 (#2108). Runs inside the reconciliation of EdVisitSchemaHandler, in its transaction.
+ * An `ed_visit` reprocess in which a visit's fingerprint changed (for example an ED admission documented later; ADR
+ * 004). Runs inside the reconciliation of EdVisitSchemaHandler, in its transaction.
  *
  * - **Replaced** (exactly one visit of a `case_key` left the file and exactly one new visit with it arrived): the new
  *   visit takes over the old encounter. Its confirmed links become proposals marked "previously confirmed" (kept by

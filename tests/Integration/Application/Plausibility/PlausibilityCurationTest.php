@@ -27,7 +27,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Editing the curated problem areas (ADR 033) on top of the seed: one area per PZC, rules on active diagrams with
+ * Editing the curated problem areas (ADR 003) on top of the seed: one area per PZC, rules on active diagrams with
  * 0 … +3 points, every change audited and written into the seed draft, never into the active snapshot.
  */
 #[ResetDatabase]

@@ -32,7 +32,7 @@ pull requests, language). This file only adds what is specific to the plugin.
 
 - `main` is the only long-lived branch. Branch from it and open pull requests into `main`; merge commits only.
 - Releases are version tags. Create a tag only when the maintainer asks for it.
-- An issue number without a repository name in the code belongs to the application. In commit messages, issues and pull
+- Do not write issue numbers in code comments: say the reason, or name the ADR. In commit messages, issues and pull
   requests write `nplhse/collaborative-ivena-statistics#123` for an issue of the application.
 - A change that needs the application as well starts there: first the pull request of the application, then the one of the
   plugin.

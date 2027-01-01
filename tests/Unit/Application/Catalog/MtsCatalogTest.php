@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The MTS catalog (ADR 032): codes are the ones the tool writes, and readers resolve a code in one step (active
+ * The MTS catalog (ADR 002): codes are the ones the tool writes, and readers resolve a code in one step (active
  * entry → itself, alias → its active target, anything else → nothing). The database content is covered by
  * MtsCatalogSeedTest.
  */
@@ -104,7 +104,7 @@ final class MtsCatalogTest extends TestCase
     }
 
     /**
-     * The catalog the public endpoint serves to the tool (#1157): curated entries with names and the aliases that
+     * The catalog the public endpoint serves to the tool: curated entries with names and the aliases that
      * resolve to them; provisional entries and their aliases are left out.
      */
     public function testToolCatalogListsCuratedEntriesAndTheirAliases(): void
@@ -151,7 +151,7 @@ final class MtsCatalogTest extends TestCase
 
     /**
      * The canonical output of the tool for the synthetic sample uses codes of the bundled catalog, except the
-     * invented diagram of row 6, which the tool passes through for the server to add as a provisional entry (#1157).
+     * invented diagram of row 6, which the tool passes through for the server to add as a provisional entry.
      */
     public function testToolOutputForTheSampleUsesCatalogCodes(): void
     {
@@ -177,7 +177,7 @@ final class MtsCatalogTest extends TestCase
     }
 
     /**
-     * English names are catalog data since ADR 032, not translations.
+     * English names are catalog data since ADR 002, not translations.
      */
     public function testEnglishNamesAreNoLongerTranslations(): void
     {

@@ -15,11 +15,11 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * One drawn case of a match validation sample (#1057) and the reviewer's verdict.
+ * One drawn case of a match validation sample and the reviewer's verdict.
  *
  * A pair item (automatic link, proposal) keeps the pair as sampled: status, score, points, pass and
- * matcher version, the plausibility snapshot that scored it and whether the bonus was decisive (matcher 1.2.0,
- * #1156), and the score band it was drawn from. An unlinked allocation has only the allocation,
+ * matcher version, the plausibility snapshot that scored it and whether the bonus was decisive (matcher
+ * 1.2.0), and the score band it was drawn from. An unlinked allocation has only the allocation,
  * an unlinked visit only the visit. The verdict is recorded with `decided_by`/`decided_at` and audited.
  *
  * A pair judged "wrong" because another visit is the allocation's partner keeps that visit as
@@ -28,7 +28,7 @@ use Doctrine\ORM\Mapping as ORM;
  *
  * Deletion: goes with its sample, and with its allocation or visit (ON DELETE CASCADE), like the pair rows;
  * a deleted replacement visit clears `replacement_encounter` (SET NULL). A rerun of the allocation's import keeps
- * the item first and draws it again for the new allocation with the same carry-over key (carryOver(), ADR 050).
+ * the item first and draws it again for the new allocation with the same carry-over key (carryOver(), ADR 004).
  */
 #[ORM\Entity]
 #[Audit\Audited]
@@ -84,14 +84,14 @@ class MatchValidationItem
 
     /**
      * Plausibility snapshot of the pair's pass-2 bonus when sampled (matcher 1.2.0); null otherwise. Like the pair
-     * rows, the reference keeps the snapshot from being deleted (ADR 033).
+     * rows, the reference keeps the snapshot from being deleted (ADR 003).
      */
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: true)]
     private ?PlausibilitySnapshot $plausibilitySnapshot;
 
     /**
-     * The plausibility bonus decided the pair's status when sampled (ADR 030 amendment, #1156); null for unlinked
+     * The plausibility bonus decided the pair's status when sampled (ADR 001 amendment); null for unlinked
      * cases and for pairs drawn before it was recorded.
      */
     #[ORM\Column(type: Types::BOOLEAN, nullable: true)]
@@ -174,7 +174,7 @@ class MatchValidationItem
 
     /**
      * Writes the state of an item kept before a rerun of its allocation's import onto the item drawn again for the
-     * new allocation (ADR 050): the plausibility flag as recorded (null for items drawn before #1156) and the verdict
+     * new allocation (ADR 004): the plausibility flag as recorded (null for items of older samples) and the verdict
      * with its replacement, person and time. The person may be gone (`decided_by` was set to null).
      */
     public function carryOver(?bool $plausibilityDecisive, ?ValidationVerdict $verdict, ?Encounter $replacement, ?User $decidedBy, ?\DateTimeImmutable $decidedAt): void
@@ -255,7 +255,7 @@ class MatchValidationItem
         return $this->plausibilitySnapshot;
     }
 
-    /** Null: an unlinked case, or a pair drawn before the flag was recorded (#1156). */
+    /** Null: an unlinked case, or a pair drawn before the flag was recorded. */
     public function isPlausibilityDecisive(): ?bool
     {
         return $this->plausibilityDecisive;

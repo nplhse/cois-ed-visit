@@ -1,4 +1,4 @@
-// Tests of the ed_visit contribution to the data preparation tool (#1051, #2731): the tool core with the ED visit
+// Tests of the ed_visit contribution to the data preparation tool: the tool core with the ED visit
 // module, the ORBIS-MTS profile and the MTS catalog. Run with `npm run test:js`.
 // The sample file is synthetic (invented values, ORBIS-like layout); never use real exports here.
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import '../../../../../src/Encounter/UI/DataPrep/js/data-prep-core.js';
 import '../../../data-prep/js/ed-visit.js';
 
 const prep = globalThis.EncounterDataPrep;
-// The ed_visit contribution's files (step 4h of #1300).
+// The ed_visit contribution's files.
 const base = new URL('../../../data-prep/', import.meta.url);
 const fixtures = new URL('./fixtures/', import.meta.url);
 const json = (url) => JSON.parse(readFileSync(url, 'utf8'));
@@ -33,7 +33,7 @@ const toolCatalog = (data, aliases = { diagrams: {}, indicators: {} }) =>
     });
 const catalogs = { 'mts-de': toolCatalog(bundledCatalog) };
 const vectors = json(new URL('fingerprint-vectors.json', fixtures));
-// The schema as the renderer passes it: the file plus the key rules of the dimension (#1301), which the vectors
+// The schema as the renderer passes it: the file plus the key rules of the dimension, which the vectors
 // carry (DataPrepContractTest pins them to EdVisitDimension::keyRules(1)).
 const schema = { ...json(new URL('schema/ed_visit.v1.json', base)), keys: vectors.keys };
 const sampleBytes = readFileSync(new URL('orbis-mts-sample.csv', fixtures));
@@ -204,7 +204,7 @@ describe('transformation of the synthetic sample', () => {
         assert.equal(row.visit_fingerprint, vectors.vectors[2].visitFingerprint);
         assert.equal(row.first_assessment_contact_at, '');
         assert.equal(row.ed_admission_at, '2026-10-06T23:59', 'seconds are cut, not rounded');
-        assert.equal(row.age, '104', 'kept as the source documents it (#1981)');
+        assert.equal(row.age, '104', 'kept as the source documents it');
         assert.equal(row.arrival_mode, 'self');
         assert.equal(row.disposition, 'home');
         assert.equal(row.care_level, '', 'care level only for admissions and transfers');
@@ -239,7 +239,7 @@ describe('transformation of the synthetic sample', () => {
     it('maps external transfers, code sets, flags and prefixes', async () => {
         const result = await run();
         const transfer = byField(result, 3);
-        assert.equal(transfer.age, '0', 'an infant keeps age 0 (#1981)');
+        assert.equal(transfer.age, '0', 'an infant keeps age 0');
         assert.equal(transfer.arrival_mode, 'patient_transport');
         assert.equal(transfer.disposition, 'transferred_external');
         assert.equal(
@@ -271,7 +271,7 @@ describe('transformation of the synthetic sample', () => {
         assert.equal(
             operation.mts_diagram,
             'erfundenes_diagramm',
-            'unknown diagrams keep a code, the server creates a provisional entry (#1157)',
+            'unknown diagrams keep a code, the server creates a provisional entry',
         );
     });
 
@@ -295,7 +295,7 @@ describe('transformation of the synthetic sample', () => {
                 ['reportAgeClamped', 0],
                 ['reportCareLevelUnknown', report.careLevelUnknown],
             ],
-            'the report lines the app shows with the texts of the contribution (#2743)',
+            'the report lines the app shows with the texts of the contribution',
         );
         assert.deepEqual(module.reportEmptied(report), [
             ['reportVitalsEmptied', report.vitalsEmptied],
@@ -331,7 +331,7 @@ describe('transformation of the synthetic sample', () => {
     });
 });
 
-describe('MTS catalog (#1157)', () => {
+describe('MTS catalog', () => {
     // Row 6 of the sample (index 5) has the diagram `Erfundenes Diagramm`, row 3 (index 2) the indicator
     // `Kürzlich aufgetretenes Problem`; neither is in the bundled copy.
     const serverCatalog = (aliases) =>
@@ -508,7 +508,7 @@ describe('local map', () => {
         }
     });
 
-    it('warns about department names the bundled name list does not contain (#1638)', () => {
+    it('warns about department names the bundled name list does not contain', () => {
         const catalogs = {
             'department-names': prep.parseCatalog({
                 format: 'encounter-name-list',
@@ -699,7 +699,7 @@ describe('local map editor', () => {
         assert.throws(() => prep.setLocalMapEntry(base, 'other', 'X', 'Y'), /Unknown local map/);
     });
 
-    it('offers the care levels for stations and its own editor for dispositions (#2743)', () => {
+    it('offers the care levels for stations and its own editor for dispositions', () => {
         const sections = Object.fromEntries(
             prep
                 .schemaModule('ed_visit')
@@ -800,7 +800,7 @@ describe('content check', () => {
     });
 });
 
-describe('export boundary (#1301)', () => {
+describe('export boundary', () => {
     it('writes only the export fields of the schema version, never case number, birth date or unknown columns', async () => {
         const identifying = ['Fall-ID', 'Fallnummer', 'Patientenname', 'Geburtsdatum'];
         let sourceValues = [];

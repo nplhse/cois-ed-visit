@@ -18,12 +18,12 @@ use Cois\Plugin\EdVisit\UI\Http\Controller\Review\ListReviewHospitalsController;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * The `ed_visit` part of the data preparation tool (#1301): schema file, the ORBIS MTS profile, the schema module
+ * The `ed_visit` part of the data preparation tool: schema file, the ORBIS MTS profile, the schema module
  * (vitals, dispositions, care levels, departments, MTS catalog format), the bundled MTS catalog with its public
- * endpoint, the department names the import resolves (bundled at download only, #1638) and the local map of departments,
+ * endpoint, the department names the import resolves (bundled at download only) and the local map of departments,
  * stations and dispositions.
  *
- * The files live in the plugin's `data-prep/` folder (step 4h of #1300); their paths are built from the bundle
+ * The files live in the plugin's `data-prep/` folder; their paths are built from the bundle
  * directory, so they resolve wherever the package is installed.
  */
 final readonly class EdVisitDataPrepContribution implements DataPrepContributionInterface
@@ -68,8 +68,9 @@ final readonly class EdVisitDataPrepContribution implements DataPrepContribution
     {
         return [
             new DataPrepCatalog(MtsCatalog::ID, $this->mtsCatalog->bundledToolCatalog(), 'app_encounter_data_prep_mts_catalog'),
-            // The department catalog is private reference data (ADR 020): bundled when a beta user downloads the tool,
-            // without a public endpoint. The import stays authoritative if the catalog changes later (#1638).
+            // The department catalog is private reference data (ADR 020 of the application): bundled when a beta user
+            // downloads the tool, without a public endpoint. The import stays authoritative if the catalog changes
+            // later.
             new DataPrepCatalog(self::DEPARTMENT_NAMES, [
                 'format' => 'encounter-name-list',
                 'version' => 1,
@@ -90,7 +91,7 @@ final readonly class EdVisitDataPrepContribution implements DataPrepContribution
     }
 
     /**
-     * The match review, linked from the guide next to the upload (#2464).
+     * The match review, linked from the guide next to the upload.
      */
     #[\Override]
     public function review(): DataPrepReview
@@ -99,7 +100,7 @@ final readonly class EdVisitDataPrepContribution implements DataPrepContribution
     }
 
     /**
-     * Texts of ed-visit.js (#2743).
+     * Texts of ed-visit.js.
      */
     #[\Override]
     public function messages(): array

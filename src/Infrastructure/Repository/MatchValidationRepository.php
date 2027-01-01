@@ -15,7 +15,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * Samples and items of the match validation (#1057).
+ * Samples and items of the match validation.
  */
 final readonly class MatchValidationRepository implements MatchValidationReaderInterface
 {

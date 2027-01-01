@@ -22,7 +22,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Maintenance of the MTS catalog (ADR 032) against the seeded catalog: derived codes, duplicates and collisions,
+ * Maintenance of the MTS catalog (ADR 002) against the seeded catalog: derived codes, duplicates and collisions,
  * aliases, assignments, merge and undo, and the audit intents.
  */
 #[ResetDatabase]

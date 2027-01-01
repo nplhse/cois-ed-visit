@@ -13,7 +13,7 @@ use Cois\Plugin\EdVisit\Application\Matching\PlannedMatch;
 use Cois\Plugin\EdVisit\Application\Plausibility\PlausibilityBonus;
 
 /**
- * Finds targeted swaps where an unlinked visit suggests a better overall assignment (ADR 030, #1054).
+ * Finds targeted swaps where an unlinked visit suggests a better overall assignment (ADR 001).
  * Pure: it reads nothing and writes nothing; a person applies a swap in the review.
  *
  * Only automatic links (`auto_accepted`) are considered: a confirmed link was decided by a person and

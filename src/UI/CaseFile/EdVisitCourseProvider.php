@@ -15,7 +15,7 @@ use Cois\Plugin\EdVisit\Domain\Entity\EncounterMatch;
 use Cois\Plugin\EdVisit\UI\Glossary\MtsNames;
 
 /**
- * The ED course in the hospital course card (#1055): triage, process times, disposition, timeline and vitals of
+ * The ED course in the hospital course card: triage, process times, disposition, timeline and vitals of
  * the encounter's ED visit with its effective link. An ED visit without effective link shows nothing; its
  * assignment is decided in the match review.
  */

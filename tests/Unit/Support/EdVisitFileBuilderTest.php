@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The ED visit test file builder writes the `ed_visit` v1 exchange format on top of the core EncounterFileBuilder.
- * Moved from the core EncounterFileBuilderTest (#2714).
+ * Moved from the core EncounterFileBuilderTest.
  */
 final class EdVisitFileBuilderTest extends TestCase
 {

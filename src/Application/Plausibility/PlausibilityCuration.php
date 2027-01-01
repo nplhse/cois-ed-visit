@@ -19,7 +19,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 
 /**
- * Editing of the curated problem areas of the plausibility table by administrators and catalog reviewers (ADR 033).
+ * Editing of the curated problem areas of the plausibility table by administrators and catalog reviewers (ADR 003).
  *
  * - The code of an area is derived once from its German name (MtsCatalog::code()) and never changes.
  * - Each PZC belongs to at most one area; a PZC of another area is refused and has to be removed there first.

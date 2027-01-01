@@ -15,8 +15,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * Writes the match validation items kept before a rerun of an allocation import for its new allocations (ADR 050,
- * #2108), as part of MatchDecisionRestorer's transaction and audit intent.
+ * Writes the match validation items kept before a rerun of an allocation import for its new allocations (ADR 004),
+ * as part of MatchDecisionRestorer's transaction and audit intent.
  *
  * An item is drawn again in its sample and position for the one allocation of the hospital with its carry-over key,
  * with the sampled state, the verdict, its replacement visit, person and time as kept. It is **ambiguous** when the key

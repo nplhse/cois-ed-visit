@@ -1,4 +1,4 @@
-// Contract between the data preparation tool and the encounter import for `ed_visit` (#1052, #2731). Run with
+// Contract between the data preparation tool and the encounter import for `ed_visit`. Run with
 // `npm run test:js`.
 //
 // Runs the tool core on the synthetic ORBIS-like sample and keeps the canonical exchange file it writes
@@ -6,7 +6,7 @@
 // file through the import and expects no file or row rejects. Never edit the fixture by hand: when the
 // tool output changes, this test writes the new file and fails once; review and commit it.
 //
-// The second test pins the bytes of that file apart from the tool version in the manifest (#2467): a change
+// The second test pins the bytes of that file apart from the tool version in the manifest: a change
 // to the page or the guide must not change the exchange file. Change the hash only together with a
 // deliberate change of the output, and say so in the changelog.
 import assert from 'node:assert/strict';
@@ -18,7 +18,7 @@ import '../../../../../src/Encounter/UI/DataPrep/js/data-prep-core.js';
 import '../../../data-prep/js/ed-visit.js';
 
 const prep = globalThis.EncounterDataPrep;
-// The ed_visit contribution's files (step 4h of #1300).
+// The ed_visit contribution's files.
 const base = new URL('../../../data-prep/', import.meta.url);
 const fixtures = new URL('./fixtures/', import.meta.url);
 const json = (url) => JSON.parse(readFileSync(url, 'utf8'));
@@ -42,7 +42,7 @@ const toolCatalog = (data, aliases = { diagrams: {}, indicators: {} }) =>
     });
 const catalogs = { 'mts-de': toolCatalog(bundledCatalog) };
 const vectors = json(new URL('fingerprint-vectors.json', fixtures));
-// The schema as the renderer passes it: the file plus the key rules of the dimension (#1301), which the vectors
+// The schema as the renderer passes it: the file plus the key rules of the dimension, which the vectors
 // carry (DataPrepContractTest pins them to EdVisitDimension::keyRules(1)).
 const schema = { ...json(new URL('schema/ed_visit.v1.json', base)), keys: vectors.keys };
 const output = new URL('orbis-mts-sample.ed_visit.csv', fixtures);
@@ -101,7 +101,7 @@ describe('exchange file for the import contract test', () => {
 
         assert.equal(
             createHash('sha256').update(withoutVersion, 'utf8').digest('hex'),
-            // Output of tool 1.5.0 (#1981) and of the guided tool (#2467), column `gender` instead of `sex` (#2934).
+            // Output of tool 1.5.0 and of the guided tool, column `gender` instead of `sex`.
             'cc91e449a440fd29e8d2d47933019451d615d286ad5ae846aebf46ac1797567e',
         );
     });

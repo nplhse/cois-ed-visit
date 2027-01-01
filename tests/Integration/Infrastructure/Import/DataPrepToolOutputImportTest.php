@@ -16,7 +16,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * End-to-end contract of the data preparation tool and the import (#1052): the file the tool core
+ * End-to-end contract of the data preparation tool and the import: the file the tool core
  * writes for the synthetic ORBIS-like sample imports without file or row rejects.
  *
  * The file is produced by `tests/JavaScript/DataPrep/ed-visit-exchange-fixture.test.js` (`npm run test:js`), which
@@ -88,7 +88,7 @@ final class DataPrepToolOutputImportTest extends KernelTestCase
             $this->connection()->fetchFirstColumn('SELECT d.name FROM ed_visit e JOIN department d ON d.id = e.admitting_department_id WHERE e.import_id = ? ORDER BY d.name', [$importId]),
         );
 
-        // The invented diagram and the indicator the bundled catalog lacks become provisional entries (#1157).
+        // The invented diagram and the indicator the bundled catalog lacks become provisional entries.
         self::assertSame(['erfundenes_diagramm'], $this->connection()->fetchFirstColumn("SELECT code FROM encounter_mts_diagram WHERE status = 'provisional' ORDER BY code"));
         self::assertSame(['kuerzlich_aufgetretenes_problem'], $this->connection()->fetchFirstColumn("SELECT code FROM encounter_mts_indicator WHERE status = 'provisional' ORDER BY code"));
     }

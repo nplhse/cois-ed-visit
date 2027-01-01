@@ -24,13 +24,13 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 /**
  * Schema `ed_visit`: one row = one ED visit (docs/exchange-format.md of the plugin).
  *
- * Field contract; the encounter import (#1048) validates files against it and maps rows onto Encounter.
+ * Field contract; the encounter import validates files against it and maps rows onto Encounter.
  */
 final readonly class EdVisitDimension implements EncounterDimensionInterface
 {
     public const string SCHEMA = 'ed_visit';
 
-    /** Visit fingerprint rule of #1045 (exchange-format.md, "Visit fingerprint ed-visit:v1"). */
+    /** Visit fingerprint rule (exchange-format.md, "Visit fingerprint"). */
     public const string FINGERPRINT_RULE_V1 = 'ed-visit:v1';
 
     #[\Override]

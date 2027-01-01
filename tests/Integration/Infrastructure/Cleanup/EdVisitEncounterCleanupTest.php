@@ -12,8 +12,8 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The core EncounterCleanup removes an encounter whose ED visit is gone together with its ED matching history (#1300).
- * Moved from the core EncounterCleanupTest (#2714).
+ * The core EncounterCleanup removes an encounter whose ED visit is gone together with its ED matching history.
+ * Moved from the core EncounterCleanupTest.
  */
 #[ResetDatabase]
 final class EdVisitEncounterCleanupTest extends KernelTestCase

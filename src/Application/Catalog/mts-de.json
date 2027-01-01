@@ -1,7 +1,7 @@
 {
     "id": "mts-de",
     "label": "Manchester Triage System, German edition (names as seen in ORBIS exports)",
-    "note": "Diagrams and indicators as seen in the analysed ORBIS export (40 diagrams, 71 indicators); both lists are open, the full MTS has more. Codes are derived from the labels by the tool (data-preparation-tool.md). Reusable as the MTS catalog (#1056).",
+    "note": "Diagrams and indicators as seen in the analysed ORBIS export (40 diagrams, 71 indicators); both lists are open, the full MTS has more. Codes are derived from the labels by the tool (data-preparation-tool.md). Reusable as the MTS catalog.",
     "diagrams": [
         "Urologisches Problem",
         "Extremitätenprobleme",

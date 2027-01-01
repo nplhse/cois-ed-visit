@@ -14,7 +14,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The ED course of an encounter for the hospital course card (#1300): none without an ED visit, an empty course
+ * The ED course of an encounter for the hospital course card: none without an ED visit, an empty course
  * for a visit without effective link, the course template for a linked visit (MTS names stay empty without codes).
  */
 #[ResetDatabase]

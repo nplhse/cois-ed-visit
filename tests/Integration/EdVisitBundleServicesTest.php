@@ -12,12 +12,12 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 
 /**
- * The services the bundle loads per environment (#1300, ADR 037), without a kernel.
+ * The services the bundle loads per environment (ADR 037 of the application), without a kernel.
  *
  * Loading services.php loads every service class of the plugin. In the unit suite that made the coverage of
  * those classes depend on whether the classes were loaded in the run: loaded, the lines come from PCOV; not
  * loaded, from the static analysis, which also counts heredoc and arrow function lines. The merged Codecov
- * report then changed by about 19 lines between runs (#2230). The integration suite runs these classes anyway.
+ * report then changed by about 19 lines between runs. The integration suite runs these classes anyway.
  */
 final class EdVisitBundleServicesTest extends TestCase
 {

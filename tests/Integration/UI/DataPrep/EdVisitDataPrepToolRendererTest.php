@@ -12,8 +12,9 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The ed_visit contribution in the offline data preparation tool as the download serves it (ADR 026, #1301): the
- * schema module, the key rules of the dimension, the ORBIS-MTS profile, the MTS catalog and the department names.
+ * The ed_visit contribution in the offline data preparation tool as the download serves it (ADR 026 of the
+ * application): the schema module, the key rules of the dimension, the ORBIS-MTS profile, the MTS catalog and the
+ * department names.
  */
 #[ResetDatabase]
 final class EdVisitDataPrepToolRendererTest extends KernelTestCase
@@ -35,12 +36,12 @@ final class EdVisitDataPrepToolRendererTest extends KernelTestCase
 
     public function testTheSchemaModuleIsInlined(): void
     {
-        self::assertStringContainsString("prep.registerSchema('ed_visit'", $this->html, 'the ed_visit schema module is inlined (#1301)');
+        self::assertStringContainsString("prep.registerSchema('ed_visit'", $this->html, 'the ed_visit schema module is inlined');
     }
 
     public function testTheKeyRulesComeFromTheDimension(): void
     {
-        self::assertSame(new EdVisitDimension()->keyRules(1)->toArray(), $this->config()['schemas']['ed_visit']['keys'], 'the key rules come from the dimension (#1301)');
+        self::assertSame(new EdVisitDimension()->keyRules(1)->toArray(), $this->config()['schemas']['ed_visit']['keys'], 'the key rules come from the dimension');
     }
 
     public function testTheDepartmentNamesTheImportResolvesAreBundled(): void
@@ -48,7 +49,7 @@ final class EdVisitDataPrepToolRendererTest extends KernelTestCase
         self::assertSame(
             ['format' => 'encounter-name-list', 'version' => 1, 'id' => 'department-names', 'names' => ['Allgemeine Innere Medizin', 'Unfallchirurgie']],
             $this->config()['catalogs']['department-names'],
-            'bundled at download, without a public URL (#1638)',
+            'bundled at download, without a public URL',
         );
     }
 
@@ -56,13 +57,13 @@ final class EdVisitDataPrepToolRendererTest extends KernelTestCase
     {
         self::assertStringContainsString('"id":"orbis-mts"', $this->html, 'public profile is bundled');
         self::assertStringContainsString('"name":"visit_fingerprint"', $this->html, 'field contract is bundled');
-        self::assertStringContainsString('"mts-de":{"format":"encounter-mts-catalog","version":1,"id":"mts-de"', $this->html, 'the bundled MTS catalog is the offline fallback (#1157)');
+        self::assertStringContainsString('"mts-de":{"format":"encounter-mts-catalog","version":1,"id":"mts-de"', $this->html, 'the bundled MTS catalog is the offline fallback');
         self::assertStringContainsString('"catalogUrls":{"mts-de":"http://localhost/data-prep/mts-catalog.json"}', $this->html);
     }
 
     public function testTheContentSecurityPolicyAllowsTheMtsCatalog(): void
     {
-        self::assertStringContainsString('connect-src http://localhost/data-prep/latest.json http://localhost/data-prep/mts-catalog.json;', $this->html, 'the tool refreshes the MTS catalog at start (#1157)');
+        self::assertStringContainsString('connect-src http://localhost/data-prep/latest.json http://localhost/data-prep/mts-catalog.json;', $this->html, 'the tool refreshes the MTS catalog at start');
     }
 
     public function testTheContributionLabelsTheLocalMapSectionsAndValues(): void
@@ -71,7 +72,7 @@ final class EdVisitDataPrepToolRendererTest extends KernelTestCase
         self::assertSame('stations', $messages['mapSection_stations']);
         self::assertSame('Intensive care', $messages['mapValue_stations_icu']);
         self::assertSame('Admitted to this hospital', $messages['mapValue_dispositions_admitted']);
-        self::assertArrayHasKey('mapWhy', $messages, 'step 2 explains the ED codes (#2743)');
+        self::assertArrayHasKey('mapWhy', $messages, 'step 2 explains the ED codes');
     }
 
     /**

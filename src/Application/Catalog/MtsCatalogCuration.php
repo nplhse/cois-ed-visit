@@ -16,7 +16,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogStatus;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * Maintenance of the MTS catalog by administrators (ADR 032). Every change is flushed under an audit intent
+ * Maintenance of the MTS catalog by administrators (ADR 002). Every change is flushed under an audit intent
  * `encounter.mts_catalog.*`; the entities are audited.
  *
  * - Codes are derived once from the German name or alias label (MtsCatalog::code()) and are unique per kind across
@@ -25,7 +25,7 @@ use Doctrine\ORM\EntityManagerInterface;
  * - Aliases point to an active entry of the same kind, so resolution takes one step.
  * - Merge: a provisional entry becomes `merged` and an alias from its code to the target is created, in one
  *   transaction. Refused while the entry is an alias target, has diagram–indicator assignments or is named by curated
- *   rules of the plausibility table (ADR 033).
+ *   rules of the plausibility table (ADR 003).
  * - Undo: the alias is removed and the entry is `provisional` again, in one transaction.
  *
  * Encounter rows are never touched: they keep the code as sent and readers resolve it.
@@ -183,7 +183,7 @@ final readonly class MtsCatalogCuration
     }
 
     /**
-     * Merges a provisional entry into an active entry of the same kind (ADR 032).
+     * Merges a provisional entry into an active entry of the same kind (ADR 002).
      *
      * @throws MtsCatalogException
      */
@@ -207,7 +207,7 @@ final readonly class MtsCatalogCuration
     }
 
     /**
-     * Undoes the merge of an entry: its alias is removed and it is provisional again (ADR 032).
+     * Undoes the merge of an entry: its alias is removed and it is provisional again (ADR 002).
      *
      * @throws MtsCatalogException
      */

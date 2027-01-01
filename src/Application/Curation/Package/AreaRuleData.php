@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Domain\Entity\PlausibilityCell;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * A curated rule of a problem area: an MTS diagram plausible with the area's PZC codes, with points (ADR 033).
+ * A curated rule of a problem area: an MTS diagram plausible with the area's PZC codes, with points (ADR 003).
  */
 final readonly class AreaRuleData
 {

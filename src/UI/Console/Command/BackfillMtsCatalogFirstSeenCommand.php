@@ -11,12 +11,12 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
- * One-time backfill of provisional MTS catalog entries from the codes already stored in `encounter` (ADR 032,
- * #1157). Safe to run again: codes that resolve create nothing. Prints codes only, never encounter data.
+ * One-time backfill of provisional MTS catalog entries from the codes already stored in `encounter` (ADR 002).
+ * Safe to run again: codes that resolve create nothing. Prints codes only, never encounter data.
  */
 #[AsCommand(
     name: 'app:encounter:mts-catalog:backfill-first-seen',
-    description: 'Create provisional MTS catalog entries for stored encounter codes that resolve to nothing (ADR 032; preview unless --apply).',
+    description: 'Create provisional MTS catalog entries for stored encounter codes that resolve to nothing (ADR 002; preview unless --apply).',
 )]
 final readonly class BackfillMtsCatalogFirstSeenCommand
 {

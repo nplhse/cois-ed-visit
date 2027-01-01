@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Row validation of `ed_visit` v1 (#1048): one row = one visit, values as in exchange-format.md.
+ * Row validation of `ed_visit` v1: one row = one visit, values as in exchange-format.md.
  */
 final class EdVisitRowMapperTest extends TestCase
 {

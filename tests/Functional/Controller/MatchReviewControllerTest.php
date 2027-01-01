@@ -29,7 +29,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Match review (ADR 030, #1054): access per hospital, each decision with its audit entry, stickiness
+ * Match review (ADR 001): access per hospital, each decision with its audit entry, stickiness
  * after a rerun, conflict resolution and swaps.
  *
  * All data on 12 October 2026 (MatchingDataFixtures): allocations female, 70 years, without physician
@@ -72,7 +72,7 @@ final class MatchReviewControllerTest extends WebTestCase
     {
         $this->client->loginUser($this->reviewer);
         $crawler = $this->client->request(Request::METHOD_GET, '/tools/encounter-review', ['mode' => 'validation']);
-        self::assertResponseIsSuccessful('One reviewable hospital also gets the table, no redirect (#1402).');
+        self::assertResponseIsSuccessful('One reviewable hospital also gets the table, no redirect.');
         self::assertSame([$this->hospitalUrl().'/validation'], $this->poolLinks($crawler));
 
         $second = $this->hospital($this->user(), 'Kreiskrankenhaus Süd');
@@ -182,7 +182,7 @@ final class MatchReviewControllerTest extends WebTestCase
     }
 
     /**
-     * Progress above the worklist (#1402). 10:00 → visit 10:05: automatic link (decided). 12:00 → visit 12:20 at
+     * Progress above the worklist. 10:00 → visit 10:05: automatic link (decided). 12:00 → visit 12:20 at
      * age 71: a proposal (open). 14:00: no visit, no proposal (open). 1 of 3 decided; after the proposal is
      * rejected, 12:00 has no link and no open proposal but a rejected pair: 2 of 3.
      */
@@ -229,7 +229,7 @@ final class MatchReviewControllerTest extends WebTestCase
         $candidates = $crawler->filter('[data-test="encounter-review-candidate"]');
         self::assertCount(2, $candidates);
         self::assertSame((string) $best, $candidates->eq(0)->attr('data-encounter'));
-        // Each candidate shows its agreement and points with the shared score (#1402).
+        // Each candidate shows its agreement and points with the shared score.
         self::assertStringStartsWith('0.91 · ', trim($candidates->eq(0)->filter('[data-test="encounter-review-score"]')->text()));
         // Both visits are in pass 1 (the second one at +30 minutes, age ±2), so the stored score is the same.
         self::assertStringContainsString('stored 0.91, pass 1', $candidates->eq(0)->filter('[data-test="encounter-review-agreement"]')->text());
@@ -265,7 +265,7 @@ final class MatchReviewControllerTest extends WebTestCase
     }
 
     /**
-     * #1177: the page header links the allocation to its case file in Explore ("View allocation", before
+     * The page header links the allocation to its case file in Explore ("View allocation", before
      * "Leave open"), with and without candidates. The case file needs ROLE_PARTICIPANT, the review does not:
      * without it no link.
      */
@@ -286,8 +286,8 @@ final class MatchReviewControllerTest extends WebTestCase
         self::assertSame($caseFile, $link->attr('href'));
         self::assertSame('_blank', $link->attr('target'));
         self::assertStringContainsString('View allocation', $link->text());
-        // #2359: the case file is a related view and sits in the "More" menu; "Leave open" sits left in the
-        // decision bar (#1402).
+        // The case file is a related view and sits in the "More" menu; "Leave open" sits left in the
+        // decision bar.
         self::assertCount(1, $crawler->filter('[data-testid="page-header-more-secondary"] [data-test="encounter-review-case-file"]'));
         self::assertCount(1, $crawler->filter('[data-test="encounter-review-actions"] [data-test="encounter-review-leave-open"]'));
         self::assertCount(0, $crawler->filter('.page-header__tools [data-test="encounter-review-leave-open"]'));
@@ -453,7 +453,7 @@ final class MatchReviewControllerTest extends WebTestCase
 
         $crawler = $this->client->request(Request::METHOD_GET, $this->allocationUrl($a));
         self::assertSelectorTextContains('[data-test="encounter-review-swap"]', 'One more link');
-        // The proposal is a shared info Alert without icon (#1402).
+        // The proposal is a shared info Alert without icon.
         self::assertSame('alert alert-info', $crawler->filter('[data-test="encounter-review-swap-alert"]')->attr('class'));
         self::assertCount(0, $crawler->filter('[data-test="encounter-review-swap-alert"] .alert-icon'));
         $form = $crawler->filter('[data-test="encounter-review-apply-swap"]')->form();

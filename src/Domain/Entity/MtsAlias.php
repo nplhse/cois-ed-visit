@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Clock\Clock;
 
 /**
- * Another spelling of an MTS diagram or indicator (ADR 032): the alias code, derived from its label with the catalog
+ * Another spelling of an MTS diagram or indicator (ADR 002): the alias code, derived from its label with the catalog
  * rule, resolves to the code of an active entry of the same kind, in one step. The target is a plain code, checked by
  * MtsCatalogCuration, because it can point to either list.
  *

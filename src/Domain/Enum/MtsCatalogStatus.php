@@ -8,7 +8,7 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Review state of an MTS catalog entry (ADR 032).
+ * Review state of an MTS catalog entry (ADR 002).
  *
  * `curated` (reviewed by a person) and `provisional` (created automatically, not reviewed yet) are active: the entry
  * resolves to itself. `merged` marks an entry that became an alias of another entry; it resolves through its alias.

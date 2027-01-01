@@ -16,9 +16,9 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 
 /**
- * Reads what the matcher compares (ADR 030): allocations and visits of one hospital and the existing
+ * Reads what the matcher compares (ADR 001): allocations and visits of one hospital and the existing
  * links and decisions that touch them. The normalized indication (PZC) and the MTS diagram are read for the
- * plausibility bonus of pass 2 only (matcher 1.2.0, ADR 033).
+ * plausibility bonus of pass 2 only (matcher 1.2.0, ADR 003).
  */
 final readonly class MatchInputQuery implements MatchCandidateReaderInterface
 {
@@ -62,7 +62,7 @@ SQL,
     }
 
     /**
-     * One allocation of the hospital, or null (match review, #1054).
+     * One allocation of the hospital, or null (match review).
      */
     #[\Override]
     public function allocation(int $hospitalId, int $allocationId): ?MatchingAllocation
@@ -87,7 +87,7 @@ SQL,
     }
 
     /**
-     * One visit of the hospital, or null (match validation, #1057).
+     * One visit of the hospital, or null (match validation).
      */
     #[\Override]
     public function encounter(int $hospitalId, int $encounterId): ?MatchingEncounter
@@ -165,9 +165,9 @@ SQL,
 
     /**
      * Effective assignments (both sides reserved) and rejected pairs touching the given allocations or visits.
-     * The effective assignment is `encounter.allocation_id` (#1300): it also reserves an allocation whose
+     * The effective assignment is `encounter.allocation_id`: it also reserves an allocation whose
      * encounter has no ED matching history any more (its ED visit was deleted). A proposal marked "previously
-     * confirmed" (ADR 050) reserves both sides too.
+     * confirmed" (ADR 004) reserves both sides too.
      *
      * @param list<int> $allocationIds
      * @param list<int> $encounterIds
@@ -183,7 +183,7 @@ SQL,
 
         /** @var list<array{allocation_id: int|string, encounter_id: int|string, status: string}> $rows */
         $rows = $this->connection->fetchAllAssociative(
-            // Proposals marked "previously confirmed" (ADR 050) reserve both sides like a link until a person decides.
+            // Proposals marked "previously confirmed" (ADR 004) reserve both sides like a link until a person decides.
             'SELECT allocation_id, encounter_id, status FROM encounter_match WHERE (status IN (:statuses) OR previously_confirmed) AND (allocation_id IN (:allocations) OR encounter_id IN (:encounters))',
             [
                 'statuses' => [MatchStatus::AutoAccepted->value, MatchStatus::Confirmed->value, MatchStatus::Rejected->value],

@@ -11,7 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The encounter list of the back office counts the ED visits of each encounter through the plugin's provider (#2698).
+ * The encounter list of the back office counts the ED visits of each encounter through the plugin's provider.
  */
 #[ResetDatabase]
 final class EdVisitRecordCountsTest extends KernelTestCase
@@ -31,7 +31,7 @@ final class EdVisitRecordCountsTest extends KernelTestCase
         self::assertInstanceOf(EncounterRecordCountRegistry::class, $registry);
         $counts = $registry->forEncounters([$first, $second, $second + 1000]);
 
-        // Keyed by encounter id; the query has no order and callers read by key (#2866).
+        // Keyed by encounter id; the query has no order and callers read by key.
         self::assertEqualsCanonicalizing([$first, $second], array_keys($counts));
         self::assertSame('ed_visit', $counts[$first][0]->schema);
         self::assertSame(1, $counts[$first][0]->count);

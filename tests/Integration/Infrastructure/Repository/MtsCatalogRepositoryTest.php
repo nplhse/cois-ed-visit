@@ -11,7 +11,7 @@ use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
- * The insert of provisional first-seen entries (ADR 032, #1157). The other lookups are covered through
+ * The insert of provisional first-seen entries (ADR 002). The other lookups are covered through
  * `MtsCatalogCuration` in the glossary tests.
  */
 #[CoversClass(MtsCatalogRepository::class)]

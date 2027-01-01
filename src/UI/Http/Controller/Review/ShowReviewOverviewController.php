@@ -18,7 +18,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * Overview of the match review (#1054): links by origin, proposals, conflicts, unlinked allocations and
+ * Overview of the match review: links by origin, proposals, conflicts, unlinked allocations and
  * unlinked visits by arrival route, each with its denominator.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]

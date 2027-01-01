@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Catalog;
 
 /**
- * A change to the MTS catalog that MtsCatalogCuration refuses (ADR 032). The message is the translation key
+ * A change to the MTS catalog that MtsCatalogCuration refuses (ADR 002). The message is the translation key
  * `encounter.mts_catalog.error.<reason>` with parameters() in the `EdVisit` domain.
  */
 final class MtsCatalogException extends \DomainException
@@ -30,7 +30,7 @@ final class MtsCatalogException extends \DomainException
 
     public const string MERGE_HAS_ASSIGNMENTS = 'merge_has_assignments';
 
-    /** Curated rules of the plausibility table name the diagram (ADR 032, ADR 033). */
+    /** Curated rules of the plausibility table name the diagram (ADR 002, ADR 003). */
     public const string MERGE_HAS_PLAUSIBILITY_RULES = 'merge_has_plausibility_rules';
 
     public const string NOT_MERGED = 'not_merged';

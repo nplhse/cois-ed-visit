@@ -10,7 +10,7 @@ use Cois\Plugin\EdVisit\Application\Curation\Package\CurationViolation;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
- * Validation of an encounter curation package before anything is written (#1198): format and version first, then
+ * Validation of an encounter curation package before anything is written: format and version first, then
  * structure, field rules and package rules. No database.
  */
 final class CurationPackageReaderTest extends KernelTestCase

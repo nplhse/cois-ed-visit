@@ -11,7 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Clock\Clock;
 
 /**
- * A curated problem area of the plausibility table (ADR 033): PZC codes that belong together clinically and the MTS
+ * A curated problem area of the plausibility table (ADR 003): PZC codes that belong together clinically and the MTS
  * diagrams plausible with them, with points. Each PZC belongs to at most one area; "other" codes belong to none.
  *
  * The areas are the editable seed. The matcher never reads them: PlausibilityCuration builds a draft snapshot from

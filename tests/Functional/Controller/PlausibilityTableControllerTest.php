@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Review pages of the plausibility table (ADR 033), a tool under /tools (ADR 031): only for
+ * Review pages of the plausibility table (ADR 003), a tool under /tools (ADR 031 of the application): only for
  * ROLE_ENCOUNTER_CATALOG_REVIEWER together with ROLE_ENCOUNTER_BETA (administrators inherit both); points, sources and
  * changes, never counts; editing rebuilds the draft; activation is audited.
  */

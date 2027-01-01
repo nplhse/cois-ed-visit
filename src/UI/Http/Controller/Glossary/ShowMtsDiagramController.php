@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * One MTS presentation diagram (#1056) with the indicators seen with it in the encounters the current
+ * One MTS presentation diagram with the indicators seen with it in the encounters the current
  * user may see, filterable by name or code.
  */
 #[IsGranted('ROLE_USER')]

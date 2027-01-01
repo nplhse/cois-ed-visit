@@ -35,7 +35,7 @@ use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The learning job against the database (ADR 033, #1155), with a minimum of 1 observation so that a tiny fixture
+ * The learning job against the database (ADR 003), with a minimum of 1 observation so that a tiny fixture
  * reaches it (smoothing 1, shrinkage 10).
  *
  * The seed snapshot is active: PZC 711 belongs to "urologie", whose rule gives `urologisches_problem` (U) +3. On

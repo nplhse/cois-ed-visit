@@ -8,7 +8,7 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Source of the points of a plausibility cell (ADR 033): `curated` from a problem area, `learned` by the learning job.
+ * Source of the points of a plausibility cell (ADR 003): `curated` from a problem area, `learned` by the learning job.
  */
 enum PlausibilityCellSource: string implements TranslatableInterface
 {

@@ -11,7 +11,7 @@ use App\User\Domain\Entity\User;
 use Cois\Plugin\EdVisit\Application\Dimension\EdVisitDimension;
 
 /**
- * EncounterImportRunner for ED visit files (#2714): uploads default to the schema `ed_visit`, and the visit lookups read
+ * EncounterImportRunner for ED visit files: uploads default to the schema `ed_visit`, and the visit lookups read
  * `ed_visit` with the labels of EdVisitFileBuilder.
  */
 trait EdVisitImportRunner

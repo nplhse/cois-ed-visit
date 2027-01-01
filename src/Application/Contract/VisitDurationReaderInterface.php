@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Contract;
 
 /**
- * Durations of the ED visits of several hospitals for the widgets of the statistics overview (#2844). Every method uses
+ * Durations of the ED visits of several hospitals for the widgets of the statistics overview. Every method uses
  * the visits of the given hospitals whose time anchor lies in the period, linked to an allocation or not. A duration
  * counts when both timestamps exist and it lies between 0 and ProcessInterval::MAX_PLAUSIBLE_MINUTES (both inclusive).
  */

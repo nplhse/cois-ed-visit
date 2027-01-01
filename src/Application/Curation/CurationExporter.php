@@ -21,7 +21,7 @@ use Psr\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * Builds the curation package of this instance (#1198): curated diagrams and indicators, aliases to curated entries
+ * Builds the curation package of this instance: curated diagrams and indicators, aliases to curated entries
  * (a former merge travels as its alias), assignments between curated entries, and all problem areas with their PZC
  * codes and the rules on curated diagrams.
  *

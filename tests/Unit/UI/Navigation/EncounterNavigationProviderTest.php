@@ -11,7 +11,7 @@ use Cois\Plugin\EdVisit\UI\Navigation\EncounterNavigationProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The MTS diagrams and indicators are entries of the encounter data in the back office (#2698, #2719), for
+ * The MTS diagrams and indicators are entries of the encounter data in the back office, for
  * administrators. That every menu route exists is checked for all menus by the navigation inspector.
  */
 final class EncounterNavigationProviderTest extends TestCase

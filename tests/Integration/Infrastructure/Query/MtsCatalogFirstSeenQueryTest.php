@@ -11,7 +11,7 @@ use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
- * Which codes resolve before a first-seen entry is created (ADR 032, #1157). The stored codes of `ed_visit` are
+ * Which codes resolve before a first-seen entry is created (ADR 002). The stored codes of `ed_visit` are
  * covered through the backfill in `MtsCatalogFirstSeenImportTest`.
  *
  * Fixture on top of the seeded catalog: the diagram `kp_diagramm`, the diagram alias `kp_diagramm_alias` and the

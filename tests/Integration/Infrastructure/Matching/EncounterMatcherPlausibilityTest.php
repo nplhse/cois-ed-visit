@@ -23,7 +23,7 @@ use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Matcher 1.2.0 with the plausibility table against the database (ADR 030 amendment, ADR 033, #1154).
+ * Matcher 1.2.0 with the plausibility table against the database (ADR 001 amendment, ADR 003).
  *
  * The seed snapshot of the migration puts PZC 711 into the problem area "urologie" with the diagram
  * `urologisches_problem` at +3 (area cell; the exact cells have no observations). An allocation at 10:00 (PZC 711,

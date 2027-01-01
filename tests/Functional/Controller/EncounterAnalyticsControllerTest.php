@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Encounter analytics in Statistics (#1055): the statistics scope and period picker with exactly one
+ * Encounter analytics in Statistics: the statistics scope and period picker with exactly one
  * hospital (VIEW_AGGREGATES; administrators every hospital with visits). Data: OverviewDataFixtures.
  *
  * October 2026 (`period=month&year=2026&month=10`) holds all 11 visits of hospital A: V1–V7, B1–B4.
@@ -84,7 +84,7 @@ final class EncounterAnalyticsControllerTest extends WebTestCase
         $total = '[data-testid="encounter-route-link-row"][data-route="total"]';
         self::assertSame('3', $this->text($crawler, $total.' [data-testid="encounter-count"][data-key="automatic"]'), 'V1, V4, B3.');
         self::assertSame('7', $this->text($crawler, $total.' [data-testid="encounter-count"][data-key="not_linked"]'));
-        // No automatic link was decided by the plausibility bonus (#1156): the column shows 0 as a dash.
+        // No automatic link was decided by the plausibility bonus: the column shows 0 as a dash.
         self::assertCount(1, $crawler->filter($total.' [data-testid="encounter-count"][data-key="bonus_decided"]'));
         self::assertSame('11', $this->text($crawler, $total.' [data-testid="encounter-count"][data-key="total"]'));
 
@@ -189,7 +189,7 @@ final class EncounterAnalyticsControllerTest extends WebTestCase
         $crawler = $this->client->request(Request::METHOD_GET, '/hospitals', server: ['HTTP_Accept-Language' => 'en']);
         self::assertResponseIsSuccessful();
         $action = $crawler->filter(\sprintf('[data-testid="my-hospitals-card"][data-hospital-id="%d"] [data-action-key="encounter_data"]', $this->hospitalA->getId()));
-        self::assertCount(1, $action, 'The card of the hospital with an encounter grant offers the analysis (#1128).');
+        self::assertCount(1, $action, 'The card of the hospital with an encounter grant offers the analysis.');
         self::assertSame('/statistics/encounter-analytics?scope=hospital&hospital='.$this->hospitalA->getId(), $action->attr('href'));
         self::assertStringContainsString('Encounter data', $action->text());
 
@@ -197,7 +197,7 @@ final class EncounterAnalyticsControllerTest extends WebTestCase
         self::assertSame(
             '/statistics/encounter-analytics?scope=hospital&hospital='.$this->hospitalA->getId(),
             $crawler->filter('[data-testid="sidebar-entry-encounter-analytics"] a')->attr('href'),
-            'Sidebar links keep the scope with its hospital (ADR 035).',
+            'Sidebar links keep the scope with its hospital (ADR 035 of the application).',
         );
     }
 
@@ -241,7 +241,7 @@ final class EncounterAnalyticsControllerTest extends WebTestCase
         $id = (string) $this->hospitalA->getId();
         $crawler = $this->page($this->hospitalA, self::OCTOBER);
         self::assertSame('/tools/encounter-review/'.$id.'/overview?from=2026-10-01&to=2026-10-31', $crawler->filter('[data-testid="encounter-overview-review-link"]')->attr('href'));
-        // #2359: the match review is the primary action; the validation sits in the "More" menu.
+        // The match review is the primary action; the validation sits in the "More" menu.
         self::assertCount(1, $crawler->filter('.page-header__primary [data-testid="encounter-overview-review-link"].btn-primary'));
         self::assertCount(1, $crawler->filter('[data-testid="page-header-more-secondary"] [data-testid="encounter-overview-validation-link"]'));
         self::assertSame('/tools/encounter-review/'.$id.'/validation?from=2026-10-01&to=2026-10-31', $crawler->filter('[data-testid="encounter-overview-validation-link"]')->attr('href'));

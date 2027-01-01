@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Plausibility;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * Parameters of the learning job of the plausibility table (`ed_visit.plausibility`, ADR 033, #1155).
+ * Parameters of the learning job of the plausibility table (`ed_visit.plausibility`, ADR 003).
  *
  * - `smoothing` (α): Laplace pseudo count added to every cell count of a row, so a share is (count + α) / (row total + α·K)
  *   with K distinct diagrams observed in the row.

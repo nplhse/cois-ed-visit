@@ -23,7 +23,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Provisional MTS catalog entries for codes seen for the first time (ADR 032, #1157).
+ * Provisional MTS catalog entries for codes seen for the first time (ADR 002).
  *
  * The seed has 40 curated diagrams (among them `thoraxschmerz`) and 70 curated indicators (among them `heiss`), no
  * aliases. Only codes of visits the import stores create entries; codes that resolve create nothing; the visits keep
@@ -120,7 +120,7 @@ final class MtsCatalogFirstSeenImportTest extends KernelTestCase
             ->visit('a', '2026-10-01T08:15')
             ->visit('c', '2026-10-01T10:15'));
 
-        // 2 known + 1 rejected row stays below the rejection limit, so the import is stored (#1551).
+        // 2 known + 1 rejected row stays below the rejection limit, so the import is stored.
         $importId = $this->upload(EdVisitFileBuilder::create()
             ->visit('a', '2026-10-01T08:15', overrides: ['mts_diagram' => 'nur_bekannter_besuch'])
             ->visit('c', '2026-10-01T10:15')
@@ -137,7 +137,7 @@ final class MtsCatalogFirstSeenImportTest extends KernelTestCase
         $importId = $this->upload(EdVisitFileBuilder::create()
             ->visit('a', '2026-10-01T08:15', overrides: ['mts_diagram' => 'altes_diagramm', 'retriage_indicator' => 'alter_indikator'])
             ->visit('b', '2026-10-01T09:15', overrides: ['mts_diagram' => 'thoraxschmerz']));
-        // Encounters imported before #1157 have no entries: remove the ones the import created.
+        // Encounters imported by older versions have no entries: remove the ones the import created.
         $this->connection()->executeStatement("DELETE FROM encounter_mts_diagram WHERE source = 'first_seen'");
         $this->connection()->executeStatement("DELETE FROM encounter_mts_indicator WHERE source = 'first_seen'");
         $this->connection()->executeStatement("UPDATE ed_visit SET created_at = '2026-10-03 07:00:00' WHERE import_id = ?", [$importId]);

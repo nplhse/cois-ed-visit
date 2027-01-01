@@ -8,10 +8,10 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Where an MTS catalog entry came from (ADR 032).
+ * Where an MTS catalog entry came from (ADR 002).
  *
  * `orbis_export` is the seed from the analysed ORBIS export, `mts_edition` the printed MTS edition, `manual` an entry
- * added by an administrator and `first_seen` an entry created automatically by the import (#1157).
+ * added by an administrator and `first_seen` an entry created automatically by the import.
  */
 enum MtsCatalogSource: string implements TranslatableInterface
 {

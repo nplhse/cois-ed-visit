@@ -14,7 +14,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * Runs the learning job (ADR 033, #1155): a new draft snapshot learned from all hospitals' eligible pairs, audited by
+ * Runs the learning job (ADR 003): a new draft snapshot learned from all hospitals' eligible pairs, audited by
  * PlausibilityLearner. The active snapshot stays; the draft opens with its report.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]

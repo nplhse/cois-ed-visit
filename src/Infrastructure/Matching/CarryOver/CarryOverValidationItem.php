@@ -9,7 +9,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\ValidationStratum;
 use Cois\Plugin\EdVisit\Domain\Enum\ValidationVerdict;
 
 /**
- * One kept match validation item as read from `encounter_match_carry_over_validation_item` (ADR 050).
+ * One kept match validation item as read from `encounter_match_carry_over_validation_item` (ADR 004).
  */
 final readonly class CarryOverValidationItem
 {

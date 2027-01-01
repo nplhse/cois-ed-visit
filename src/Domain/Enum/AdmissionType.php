@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Domain\Enum;
 
 /**
- * `admission_type` of the `ed_visit` exchange format (#1047).
+ * `admission_type` of the `ed_visit` exchange format.
  */
 enum AdmissionType: string
 {

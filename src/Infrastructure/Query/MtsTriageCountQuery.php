@@ -10,7 +10,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 
 /**
- * Counts of the initial MTS triage per code for the MTS glossary (#1056), see MtsTriageCountReaderInterface.
+ * Counts of the initial MTS triage per code for the MTS glossary, see MtsTriageCountReaderInterface.
  */
 final readonly class MtsTriageCountQuery implements MtsTriageCountReaderInterface
 {

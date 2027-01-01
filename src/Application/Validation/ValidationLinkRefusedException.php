@@ -6,7 +6,7 @@ namespace Cois\Plugin\EdVisit\Application\Validation;
 
 /**
  * A verdict that should link a pair, refused because a link of `allocationId` stands in the way and the
- * review offers no swap for it (#1057). Nothing has been written; the decision belongs to that
+ * review offers no swap for it. Nothing has been written; the decision belongs to that
  * allocation's review.
  */
 final class ValidationLinkRefusedException extends \RuntimeException

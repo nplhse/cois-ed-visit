@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Clock\Clock;
 
 /**
- * Definition that an MTS indicator belongs to an MTS diagram (ADR 032). Not a count: which indicators were seen with
+ * Definition that an MTS indicator belongs to an MTS diagram (ADR 002). Not a count: which indicators were seen with
  * a diagram in the encounters is read from the encounter rows.
  */
 #[Audit\Audited]

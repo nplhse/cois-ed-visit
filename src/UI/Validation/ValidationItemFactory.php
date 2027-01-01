@@ -14,7 +14,7 @@ use Cois\Plugin\EdVisit\Domain\Enum\ValidationStratum;
 use Cois\Plugin\EdVisit\UI\Review\AllocationReviewFactory;
 
 /**
- * View data of one validation item (#1057): one question, one decision.
+ * View data of one validation item: one question, one decision.
  *
  * - `pair` (automatic link, proposal): the allocation compared with the sampled visit, and the other
  *   candidate visits of the review window as alternatives (by points), each with how it would be linked

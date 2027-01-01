@@ -12,11 +12,11 @@ use Cois\Plugin\EdVisit\UI\Http\Controller\Review\ListReviewHospitalsController;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 /**
- * Lists the encounter match review and the match validation in the Tools section (ADR 031); the assignment
- * conflicts and the data preparation tool come from the core. Both belong to the encounter pilot and need
- * ROLE_ENCOUNTER_BETA, like their controllers; the per-hospital REVIEW grant is checked on the pages (the hospital
- * list shows only the hospitals the user may review), so the navigation needs no database query. The plausibility table of the
- * matcher (ADR 033) is listed only for ROLE_ENCOUNTER_CATALOG_REVIEWER as well.
+ * Lists the encounter match review and the match validation in the Tools section (ADR 031 of the application); the
+ * assignment conflicts and the data preparation tool come from the core. Both belong to the encounter pilot and need
+ * ROLE_ENCOUNTER_BETA, like their controllers; the per-hospital REVIEW grant is checked on the pages (the hospital list
+ * shows only the hospitals the user may review), so the navigation needs no database query. The plausibility table of
+ * the matcher (ADR 003) is listed only for ROLE_ENCOUNTER_CATALOG_REVIEWER as well.
  */
 final readonly class EncounterToolProvider implements ToolProviderInterface
 {
@@ -62,7 +62,8 @@ final readonly class EncounterToolProvider implements ToolProviderInterface
             ),
         ];
 
-        // The plausibility table (ADR 033) needs the catalog reviewer role on top of the beta role; ROLE_ADMIN inherits both.
+        // The plausibility table (ADR 003) needs the catalog reviewer role on top of the beta role; ROLE_ADMIN inherits
+        // both.
         if ($this->authorizationChecker->isGranted('ROLE_ENCOUNTER_CATALOG_REVIEWER')) {
             $tools[] = new Tool(
                 key: self::PLAUSIBILITY,

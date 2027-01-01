@@ -37,7 +37,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The view `ed_visit_facts` (ADR 059, #2845). Every visit is admitted and assessed at 10:00 unless a test says otherwise.
+ * The view `ed_visit_facts` (ADR 059 of the application). Every visit is admitted and assessed at 10:00 unless a test
+ * says otherwise.
  */
 #[ResetDatabase]
 final class EdVisitFactSourcesTest extends KernelTestCase

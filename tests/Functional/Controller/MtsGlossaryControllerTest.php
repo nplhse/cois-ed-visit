@@ -33,9 +33,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * MTS glossary in the help (#1056): definitions for every registered user (#1541), counts of the initial triage
- * only for users with encounter access (VIEW_CASES or VIEW_AGGREGATES, ADR 028) and only for their
- * hospitals, shown exactly (#2876).
+ * MTS glossary in the help: definitions for every registered user, counts of the initial triage
+ * only for users with encounter access (VIEW_CASES or VIEW_AGGREGATES, ADR 028 of the application) and only for their
+ * hospitals, shown exactly.
  *
  * Hospital A: 5 × orange/thoraxschmerz/heiss, 2 × yellow/thoraxschmerz/erbrechen,
  * 1 × yellow/thoraxschmerz without indicator, 1 × green/wunden/an uncatalogued indicator.
@@ -89,7 +89,7 @@ final class MtsGlossaryControllerTest extends WebTestCase
         self::assertCount(70, $crawler->filter('[data-testid="mts-indicator"]'));
         self::assertSelectorTextContains('[data-testid="mts-category"][data-code="orange"]', '10 minutes');
         self::assertSelectorTextContains('[data-testid="mts-category"][data-code="blue"]', '120 minutes');
-        // #1509: no separate code column; every row shows its code in one piece as a badge below the name.
+        // No separate code column; every row shows its code in one piece as a badge below the name.
         self::assertCount(0, $crawler->filter('table th')->reduce(static fn (Crawler $th): bool => 'Code' === trim($th->text())));
         foreach (['mts-category', 'mts-diagram', 'mts-indicator'] as $testid) {
             $rows = $crawler->filter(sprintf('[data-testid="%s"]', $testid));
@@ -109,7 +109,7 @@ final class MtsGlossaryControllerTest extends WebTestCase
     }
 
     /**
-     * Each section links to the catalog variables that store its codes (#1507), triage and retriage, but only
+     * Each section links to the catalog variables that store its codes, triage and retriage, but only
      * for users who may see the ed_visit catalog object.
      */
     public function testSectionsLinkToTheCatalogVariablesThatStoreTheirCodes(): void
@@ -138,7 +138,7 @@ final class MtsGlossaryControllerTest extends WebTestCase
     }
 
     /**
-     * The Analysis Explorer links the MTS dimensions to these sections (#1531).
+     * The Analysis Explorer links the MTS dimensions to these sections.
      */
     public function testTheMtsDimensionsNameSectionsOfThisPage(): void
     {
@@ -237,7 +237,7 @@ final class MtsGlossaryControllerTest extends WebTestCase
     }
 
     /**
-     * Encounters keep the code as sent; the glossary counts alias codes with their target (ADR 032).
+     * Encounters keep the code as sent; the glossary counts alias codes with their target (ADR 002).
      * Hospital A adds 2 × brustschmerz/heiss_alt: thoraxschmerz 8 + 2 = 10 and heiss 5 + 2 = 7.
      */
     public function testAliasCodesAreCountedWithTheirTarget(): void
@@ -265,7 +265,7 @@ final class MtsGlossaryControllerTest extends WebTestCase
     }
 
     /**
-     * Diagram pages list the indicators assigned in the catalog (definitions, #1157) for every participant; users with
+     * Diagram pages list the indicators assigned in the catalog (definitions) for every participant; users with
      * encounter access also see the indicators seen with the diagram, with counts. Assigned to thoraxschmerz:
      * grobe_fehlstellung (seen only in hospital B) and heiss (5 × in hospital A).
      */
@@ -298,7 +298,7 @@ final class MtsGlossaryControllerTest extends WebTestCase
     }
 
     /**
-     * A provisional entry created by an import (#1157) is a normal catalog entry: listed with its code as name.
+     * A provisional entry created by an import is a normal catalog entry: listed with its code as name.
      */
     public function testProvisionalEntriesAppearWithTheirCodeAsName(): void
     {
@@ -353,7 +353,7 @@ final class MtsGlossaryControllerTest extends WebTestCase
     }
 
     /**
-     * #1541: every registered user reads the definitions; counts stay with encounter access, "Stored as" links with
+     * Every registered user reads the definitions; counts stay with encounter access, "Stored as" links with
      * the data catalog (participants).
      */
     public function testARegisteredUserSeesDefinitionsWithoutCountsOrCatalogLinks(): void
@@ -372,7 +372,7 @@ final class MtsGlossaryControllerTest extends WebTestCase
 
     /**
      * Encounter access without the participant role: the counts follow the encounter grants as before, the
-     * "Stored as" links stay hidden because the data catalog needs the participant role (#1541).
+     * "Stored as" links stay hidden because the data catalog needs the participant role.
      */
     public function testACaseViewerWithoutParticipantRoleSeesCountsButNoCatalogLinks(): void
     {

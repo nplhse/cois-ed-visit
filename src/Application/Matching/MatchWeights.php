@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Application\Matching;
 
 /**
- * Points of one matcher version (ADR 030): the points per feature level and the weight of the "no match"
+ * Points of one matcher version (ADR 001): the points per feature level and the weight of the "no match"
  * option. Each point is a base-2 logarithm: +1 doubles the weight of a candidate, −1 halves it.
  *
  * The production matcher uses {@see self::production()} (v1.2, {@see self::VERSION_1_2}); a new matcher
- * version is a new named set of points with its own version (#1057). Earlier versions stay defined, so
+ * version is a new named set of points with its own version. Earlier versions stay defined, so
  * stored pairs keep a reproducible version and replays can start from them. The match validation replays
  * the planner with changed points (`app:encounter:evaluate-matcher`) before such a version is introduced;
  * replayed weights carry their own version label and are never written.
@@ -31,7 +31,7 @@ namespace Cois\Plugin\EdVisit\Application\Matching;
  *
  * The "no match" option weighs 2^4 in every version. Since v1.2 pass 2 adds the plausibility bonus of the pair's
  * PZC × MTS diagram cell from the active snapshot, capped at {@see self::$plausibilityCap} (v1.2: +3; earlier
- * versions: 0, no bonus; ADR 030 amendment, ADR 033). The snapshot is data, not part of the version.
+ * versions: 0, no bonus; ADR 001 amendment, ADR 003). The snapshot is data, not part of the version.
  */
 final readonly class MatchWeights
 {
@@ -71,7 +71,7 @@ final readonly class MatchWeights
     public const int NO_MATCH_POINTS_1_1 = 4;
 
     /**
-     * v1 with `time.near` 2 → 3 and `gender.different` −4 → −2 (ADR 030, validation of October 2026).
+     * v1 with `time.near` 2 → 3 and `gender.different` −4 → −2 (ADR 001, validation of October 2026).
      *
      * @var array<string, int>
      */
@@ -102,7 +102,7 @@ final readonly class MatchWeights
     public const int NO_MATCH_POINTS_1_2 = 4;
 
     /**
-     * v1.1 with `physician.rendezvous` −1 → +1 (ADR 030 amendment, #1152); the plausibility bonus comes on top in
+     * v1.1 with `physician.rendezvous` −1 → +1 (ADR 001 amendment); the plausibility bonus comes on top in
      * pass 2 ({@see self::PLAUSIBILITY_CAP_1_2}).
      *
      * @var array<string, int>
@@ -131,7 +131,7 @@ final readonly class MatchWeights
         'work_accident.neither' => 0,
     ];
 
-    /** Largest plausibility bonus of v1.2 in pass 2 (ADR 033: cap +3). */
+    /** Largest plausibility bonus of v1.2 in pass 2 (ADR 003: cap +3). */
     public const int PLAUSIBILITY_CAP_1_2 = 3;
 
     /**
@@ -162,7 +162,7 @@ final readonly class MatchWeights
     }
 
     /**
-     * Points of matcher v1, set by judgement (ADR 030); kept for replays and stored pairs of `1.0.0`.
+     * Points of matcher v1, set by judgement (ADR 001); kept for replays and stored pairs of `1.0.0`.
      */
     public static function v1(): self
     {
@@ -170,7 +170,7 @@ final readonly class MatchWeights
     }
 
     /**
-     * Points of matcher v1.1: v1 adjusted after the match validation of one pilot hospital (ADR 030).
+     * Points of matcher v1.1: v1 adjusted after the match validation of one pilot hospital (ADR 001).
      */
     public static function v1_1(): self
     {
@@ -178,7 +178,7 @@ final readonly class MatchWeights
     }
 
     /**
-     * Points of matcher v1.2: v1.1 with the rendezvous rule and the plausibility bonus in pass 2 (ADR 030 amendment).
+     * Points of matcher v1.2: v1.1 with the rendezvous rule and the plausibility bonus in pass 2 (ADR 001 amendment).
      */
     public static function v1_2(): self
     {

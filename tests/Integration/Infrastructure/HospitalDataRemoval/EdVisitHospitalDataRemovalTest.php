@@ -18,9 +18,9 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The ED visit part of the hospital data removal (#1539, EdVisitHospitalDataRemover) through the core participant: one
+ * The ED visit part of the hospital data removal (EdVisitHospitalDataRemover) through the core participant: one
  * hospital with an IVENA import of one allocation and an ED import of one matched visit; a second hospital with one
- * visit that stays. The core part is tested in EncounterHospitalDataRemovalParticipantTest (#2714).
+ * visit that stays. The core part is tested in EncounterHospitalDataRemovalParticipantTest.
  */
 #[ResetDatabase]
 final class EdVisitHospitalDataRemovalTest extends KernelTestCase

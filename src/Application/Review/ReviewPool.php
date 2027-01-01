@@ -8,7 +8,7 @@ use Cois\Plugin\EdVisit\Application\Contract\MatchReviewReaderInterface;
 use Psr\Clock\ClockInterface;
 
 /**
- * Rows of the data pool table on the entry page of the match review (#1402): per hospital the period its
+ * Rows of the data pool table on the entry page of the match review: per hospital the period its
  * worklist opens with (the month of its latest ED visit, else the current month) and the counts of the review
  * overview for that period. The counts come from the same summary as the overview page, so both show the same
  * numbers.

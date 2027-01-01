@@ -24,13 +24,13 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\UX\Pagination\PaginatorInterface;
 
 /**
- * Match validation of one hospital (#1057): its samples (a new one is drawn on its own page, #1402), and the verdicts of all
- * samples per score band, separated by matcher version, and the pair verdicts by plausibility snapshot (#1156).
+ * Match validation of one hospital: its samples (a new one is drawn on its own page), and the verdicts of all
+ * samples per score band, separated by matcher version, and the pair verdicts by plausibility snapshot.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]
 final class ListValidationSamplesController extends AbstractController
 {
-    /** Page sizes of the sample list (DataTable footer, #1402). */
+    /** Page sizes of the sample list (DataTable footer). */
     private const array PAGE_SIZES = [25, 50, 100];
 
     public function __construct(
@@ -53,7 +53,7 @@ final class ListValidationSamplesController extends AbstractController
             $reports[$version] = ValidationReport::build($this->bands, $items, null);
         }
 
-        // The same counts as the hospital's row in the data pool (#1402): cases of all samples, judged and open.
+        // The same counts as the hospital's row in the data pool: cases of all samples, judged and open.
         $counts = $this->pool->poolOf([$hospitalId])[$hospitalId] ?? ['items' => 0, 'judged' => 0];
 
         return $this->render('@EdVisit/validation/index.html.twig', [

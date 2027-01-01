@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Domain\Enum;
 
 /**
- * Documented arrival mode, `arrival_mode` of the `ed_visit` exchange format (#1047).
+ * Documented arrival mode, `arrival_mode` of the `ed_visit` exchange format.
  */
 enum ArrivalMode: string
 {

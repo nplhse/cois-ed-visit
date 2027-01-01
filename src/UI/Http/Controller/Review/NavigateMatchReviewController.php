@@ -19,7 +19,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
- * "Start review" and "leave open" (skip) of the match review (#1054), like the indication review
+ * "Start review" and "leave open" (skip) of the match review, like the indication review
  * worklist: both walk through the allocations of the current segment and write nothing.
  */
 #[IsGranted('ROLE_ENCOUNTER_BETA')]

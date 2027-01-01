@@ -26,7 +26,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * Generated encounter data through the #1048 import and the direct writer (#1052).
+ * Generated encounter data through the import and the direct writer.
  *
  * The visits come from the 100 hand-made allocations of HandMadeAllocations, with 10 % late
  * assessments so that both overlapping exports contain some. Expected counts follow from the visits:

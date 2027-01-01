@@ -28,7 +28,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 
 /**
- * Applies the decisions of the match review (ADR 030, #1054). Callers check EncounterAttribute::REVIEW
+ * Applies the decisions of the match review (ADR 001). Callers check EncounterAttribute::REVIEW
  * on the hospital first.
  *
  * Every decision runs in one transaction under the hospital's matching lock (the matcher takes the same
@@ -206,7 +206,7 @@ final readonly class MatchDecider implements MatchDeciderInterface
 
     /**
      * The decision changed the ED matching history; the touched encounters' effective assignment
-     * (`encounter.allocation_id`, #1300) follows in the same transaction.
+     * (`encounter.allocation_id`) follows in the same transaction.
      *
      * @param list<int> $encounterIds 0 entries are ignored
      */
@@ -308,7 +308,7 @@ final readonly class MatchDecider implements MatchDeciderInterface
     }
 
     /**
-     * Writes under the decision's audit intent. Inside another intent (a validation verdict, #1057) the
+     * Writes under the decision's audit intent. Inside another intent (a validation verdict) the
      * decision joins that intent: its name stays, the decision is added as `decisions` to its metadata, so
      * the verdict and its links are one audited step.
      *

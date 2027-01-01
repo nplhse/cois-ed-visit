@@ -8,7 +8,7 @@ const formatCount = (value) =>
         : value;
 
 /**
- * Bar chart of the encounter overview (#1055).
+ * Bar chart of the encounter overview.
  *
  * @param {{categories: string[], series: {name: string, data: number[], color?: string}[], stacked?: boolean, horizontal?: boolean, colors?: string[]}} chart
  * @returns {Record<string, unknown>}
@@ -70,7 +70,7 @@ export function buildEncounterChartOptions(chart) {
 }
 
 /**
- * Horizontal box plot (#1055): one box per MTS category, y = [P10, Q1, median, Q3, P90] in minutes.
+ * Horizontal box plot: one box per MTS category, y = [P10, Q1, median, Q3, P90] in minutes.
  * Whiskers are P10 and P90, never minimum and maximum (single visits).
  *
  * @param {{series: {name: string, data: {x: string, y: number[]}[]}[], unit?: string, max?: number, tooltips?: string[][]}} chart

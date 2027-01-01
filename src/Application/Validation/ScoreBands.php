@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Validation;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * Score bands of the match validation (#1057): each band runs from its lower bound up to, not including,
+ * Score bands of the match validation: each band runs from its lower bound up to, not including,
  * the next one; the last band includes 1.0. A score below the first bound falls into a band from 0.0.
  * Labels have two decimals, for example "0.90–0.99" and "0.99–1.00".
  */

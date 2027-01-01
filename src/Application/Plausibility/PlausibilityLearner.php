@@ -19,14 +19,14 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 
 /**
- * The learning job of the plausibility table (ADR 033, #1155): builds a **draft** snapshot (origin `learned`) of the
+ * The learning job of the plausibility table (ADR 003): builds a **draft** snapshot (origin `learned`) of the
  * global table from the eligible pairs of all hospitals and stores its report. It never changes the active snapshot;
  * a person activates the draft after reading the report ({@see PlausibilitySnapshots}).
  *
  * 1. Eligible pairs ({@see PlausibilityLearningReaderInterface::eligiblePairs()}): confirmed pairs and automatic links
  *    the bonus did not decide; links the bonus decided are never learned from (no feedback loop).
  * 2. Per eligible pair the other candidates of its allocation in the pass-2 window (clean, without reservations) are the
- *    negatives; diagram codes are resolved to their canonical code (ADR 032).
+ *    negatives; diagram codes are resolved to their canonical code (ADR 002).
  * 3. The draft starts as the seed of the curated problem areas ({@see PlausibilitySnapshotBuilderInterface}); the
  *    estimated cells ({@see PlausibilityEstimator}) are written on top.
  * 4. Report ({@see PlausibilityLearningReport}): per hospital a clean replay of the production matcher over the

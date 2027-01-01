@@ -11,7 +11,7 @@ use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 
 /**
- * What the bundle contributes to the configuration of the application (#1300, ADR 037), without a kernel.
+ * What the bundle contributes to the configuration of the application (its ADR 037), without a kernel.
  */
 final class EdVisitBundleTest extends TestCase
 {
@@ -33,7 +33,7 @@ final class EdVisitBundleTest extends TestCase
         ]]]]], $container->getExtensionConfig('doctrine'));
         self::assertSame([['migrations_paths' => [
             'Cois\Plugin\EdVisit\Migrations' => $root.'/migrations',
-        ]]], $container->getExtensionConfig('doctrine_migrations'), 'Only its own path; the core keeps its path first (#2895).');
+        ]]], $container->getExtensionConfig('doctrine_migrations'), 'Only its own path; the core keeps its path first.');
         self::assertSame([
             ['messenger' => ['routing' => [\Cois\Plugin\EdVisit\Application\Message\MatchEncountersMessage::class => 'sync']]],
             ['asset_mapper' => ['paths' => [$root.'/assets']]],

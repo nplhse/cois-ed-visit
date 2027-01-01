@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Cois\Plugin\EdVisit\Domain\Enum;
 
 /**
- * Stratum of a match validation sample (#1057). Automatic links and proposals are sampled per score
+ * Stratum of a match validation sample. Automatic links and proposals are sampled per score
  * band; allocations and visits without link once each.
  *
  * - `automatic`: an `auto_accepted` pair of an allocation in the period

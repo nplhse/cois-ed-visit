@@ -8,8 +8,8 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Where the cells of a plausibility snapshot came from (ADR 033): `seed` is built from the curated problem areas,
- * `learned` by the learning job (#1155).
+ * Where the cells of a plausibility snapshot came from (ADR 003): `seed` is built from the curated problem areas,
+ * `learned` by the learning job.
  */
 enum PlausibilitySnapshotOrigin: string implements TranslatableInterface
 {

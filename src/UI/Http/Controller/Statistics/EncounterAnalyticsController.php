@@ -36,7 +36,7 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * Descriptive overview of the encounter data pilot (#1055, Behandlungsdaten) as a statistics page.
+ * Descriptive overview of the encounter data pilot (Behandlungsdaten) as a statistics page.
  *
  * Always exactly one hospital: the scope and period picker runs in AnalysisContextScopeMode::AssignedHospital
  * with the hospitals of AggregateHospitalScope (VIEW_AGGREGATES; administrators every hospital with

@@ -10,7 +10,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 
 /**
- * ED visits per encounter in the encounter list of the back office (#2698).
+ * ED visits per encounter in the encounter list of the back office.
  */
 final readonly class EdVisitRecordCounts implements EncounterRecordCountProviderInterface
 {

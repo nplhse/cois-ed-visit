@@ -15,7 +15,8 @@ use Symfony\Component\Validator\ConstraintViolationListInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /**
- * Reads an encounter curation package and validates it completely before anything is written (#1198, as ADR 020).
+ * Reads an encounter curation package and validates it completely before anything is written (as ADR 020 of the
+ * application).
  *
  * 1. Format and version are checked first; another format or version is never read further.
  * 2. Structure and types: strict denormalization into the package DTOs, all errors collected.

@@ -8,13 +8,13 @@ use App\Encounter\Contract\Schema\EncounterKeyRules;
 use Cois\Plugin\EdVisit\Application\Dimension\EdVisitDimension;
 
 /**
- * A pseudonym key for synthetic encounter data and the keyed values of `ed-visit:v1` (#1052).
+ * A pseudonym key for synthetic encounter data and the keyed values of `ed-visit:v1`.
  *
- * Same rules as the data preparation tool (exchange-format.md, ADR 027), taken from EdVisitDimension::keyRules(): the check value is
- * HMAC-SHA256(key, "encounter-key-check"), the visit fingerprint HMAC-SHA256(key,
- * "ed-visit:v1|" + case number + "|" + anchor source + "|" + anchor with seconds) and the case key
- * HMAC-SHA256(key, "case:v1|" + case number). Synthetic sources have minute precision, so the
- * seconds are `:00`. Test key only: derived from seed and hospital, never used for real data.
+ * Same rules as the data preparation tool (exchange-format.md, ADR 027 of the application), taken from
+ * EdVisitDimension::keyRules(): the check value is HMAC-SHA256(key, "encounter-key-check"), the visit fingerprint
+ * HMAC-SHA256(key, "ed-visit:v1|" + case number + "|" + anchor source + "|" + anchor with seconds) and the case key
+ * HMAC-SHA256(key, "case:v1|" + case number). Synthetic sources have minute precision, so the seconds are `:00`. Test
+ * key only: derived from seed and hospital, never used for real data.
  */
 final readonly class SyntheticEncounterKey
 {

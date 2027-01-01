@@ -7,7 +7,7 @@ namespace Cois\Plugin\EdVisit\Application\Curation\Package\Validation;
 use Symfony\Component\Validator\Constraint;
 
 /**
- * Package rules of an encounter curation package that field constraints cannot see (#1198).
+ * Package rules of an encounter curation package that field constraints cannot see.
  */
 #[\Attribute(\Attribute::TARGET_CLASS)]
 final class ValidCurationPackage extends Constraint

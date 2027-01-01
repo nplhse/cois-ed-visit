@@ -9,7 +9,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 
 /**
- * Counts of the validation samples (`encounter_validation_sample`) and their items per hospital (#1402). An
+ * Counts of the validation samples (`encounter_validation_sample`) and their items per hospital. An
  * item counts as judged once it has a verdict, the same rule as the sample page.
  */
 final readonly class ValidationPoolQuery implements ValidationPoolReaderInterface

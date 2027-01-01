@@ -18,12 +18,12 @@ use Symfony\Component\HttpFoundation\Response;
 use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
- * The public MTS catalog for the data preparation tool (#1157): the curated seed (40 diagrams, 70 indicators) and
+ * The public MTS catalog for the data preparation tool: the curated seed (40 diagrams, 70 indicators) and
  * the aliases to curated entries, among them the alias of a merged entry. A provisional entry and an alias to it are
  * left out. Read only, no session, cacheable. Which entries and aliases the catalog lists is covered by
  * MtsCatalogTest::testToolCatalogListsCuratedEntriesAndTheirAliases; here they come from the database.
  *
- * Moved from DataPrepToolControllerTest::testMtsCatalogIsPublicWithoutCookies (#1348).
+ * Moved from DataPrepToolControllerTest::testMtsCatalogIsPublicWithoutCookies.
  */
 #[ResetDatabase]
 final class MtsCatalogForDataPrepControllerTest extends WebTestCase

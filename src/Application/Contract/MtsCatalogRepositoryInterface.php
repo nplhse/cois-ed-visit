@@ -12,7 +12,7 @@ use Cois\Plugin\EdVisit\Domain\Entity\MtsIndicator;
 use Cois\Plugin\EdVisit\Domain\Enum\MtsCatalogKind;
 
 /**
- * Lookups for the maintenance of the MTS catalog (MtsCatalogCuration, ADR 032).
+ * Lookups for the maintenance of the MTS catalog (MtsCatalogCuration, ADR 002).
  */
 interface MtsCatalogRepositoryInterface
 {
@@ -39,7 +39,7 @@ interface MtsCatalogRepositoryInterface
     public function activeEntries(MtsCatalogKind $kind): array;
 
     /**
-     * Inserts a provisional first-seen entry with the code as German name (ADR 032, #1157). The insert ignores a
+     * Inserts a provisional first-seen entry with the code as German name (ADR 002). The insert ignores a
      * conflict on the unique code, so parallel imports of the same code create exactly one entry and never fail.
      *
      * @return string|null id of the created entry; null when the code already exists
