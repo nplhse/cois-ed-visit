@@ -6,8 +6,8 @@ care level. No cross-hospital aggregates.
 
 ## PZC ↔ MTS comparisons (linkage bias)
 
-Decided in [ADR 033](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/033-learning-plausibility-table.md#bias-in-pzc--mts-analyses)
-and the [ADR 030 amendment](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/030-encounter-allocation-matching.md#amendment-matcher-120)
+Decided in [decision 003](decisions/003-learning-plausibility-table.md#bias-in-pzc--mts-analyses)
+and the [decision 001 amendment](decisions/001-encounter-allocation-matching.md#amendment-matcher-120)
 ([#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156)). Since matcher `1.2.0`, pass 2 adds a bonus when the allocation's PZC and the visit's MTS diagram are
 plausible together. A link the bonus made agrees in PZC and diagram because it was chosen for that agreement, so
 linked data shows more agreement between IVENA and the ED triage than the true pairs have. Pass-1 links (EMS
@@ -33,7 +33,7 @@ the review of [#1156](https://github.com/nplhse/collaborative-ivena-statistics/i
 
 | Aspect | Rule |
 |---|---|
-| Population | Effective links (`auto_accepted`, `confirmed`) of the hospital and period. Automatic links with `plausibility_decisive` are excluded. Confirmed links stay in, whatever their flag: a person decided them (ADR 033, "manual decisions are unaffected"). |
+| Population | Effective links (`auto_accepted`, `confirmed`) of the hospital and period. Automatic links with `plausibility_decisive` are excluded. Confirmed links stay in, whatever their flag: a person decided them (decision 003, "manual decisions are unaffected"). |
 | Separate view | Instead of leaving them out, the excluded links may be shown as a group of their own beside the rest, never added to it. |
 | Count | The figure states how many links it excluded (or shows in the separate group) and their share of the effective links. |
 | Numerator and denominator | Both come from the remaining links; agreement shares never use the excluded links as denominator. |
@@ -42,7 +42,7 @@ the review of [#1156](https://github.com/nplhse/collaborative-ivena-statistics/i
 | Comparison groups | Only within one hospital, as every encounter figure in the pilot; the bonus-decided group is a comparison group only in the separate view. |
 
 The learning job ([#1155](https://github.com/nplhse/collaborative-ivena-statistics/issues/1155)) leaves the same links out of its training data, so the table does not learn from links it
-decided (ADR 033). Whether the bonus causes wrong links is judged in the
+decided (decision 003). Whether the bonus causes wrong links is judged in the
 [match validation](match-review.md#match-validation) ("by plausibility snapshot").
 
 ## Dimensions in the Analysis Explorer
@@ -220,7 +220,7 @@ The blocks shared with the visit detail page (triage, vitals, disposition, agree
 **Agreement badge** (`AgreementBadgeExtension`): the colour follows `ed_visit.matching` and
 `ed_visit.validation.score_bands`. By default red below the proposal threshold (0.50), orange up to the next
 band bound (0.70), yellow up to the auto-accept threshold (0.90), green from there. It is display only: the score is
-a ranking, not a probability (ADR 030), and a confirmed link can have a low score.
+a ranking, not a probability (decision 001), and a confirmed link can have a low score.
 
 ## Visit detail page
 

@@ -1,6 +1,6 @@
 # Matching
 
-Summary of [ADR 030](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/030-encounter-allocation-matching.md):
+Summary of [decision 001](decisions/001-encounter-allocation-matching.md):
 
 - Same hospital; pass 1 EMS arrivals, −20 … +45 min, age ±2; pass 2 the rest, −30 … +90 min, age ±5.
 - Features: time difference, gender, age difference, arrival route, physician vehicle, work accident.
@@ -14,7 +14,7 @@ Summary of [ADR 030](https://github.com/nplhse/collaborative-ivena-statistics/bl
 - Pass 1 reserves both sides; later runs only fill gaps and never reassign links. The review may
   propose a targeted swap.
 
-Implemented in [#1053](https://github.com/nplhse/collaborative-ivena-statistics/issues/1053) (matcher version `1.0.0`); production matcher since [#1154](https://github.com/nplhse/collaborative-ivena-statistics/issues/1154): `1.2.0` (`1.1.0` before; see [ADR 030](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/030-encounter-allocation-matching.md#matcher-versions) and the matcher versions below). The review is [#1054](https://github.com/nplhse/collaborative-ivena-statistics/issues/1054) ([Match review](match-review.md#match-review)); the overview and the case card ([#1055](https://github.com/nplhse/collaborative-ivena-statistics/issues/1055)) show links as described in [Statistics in the pilot](statistics-and-pages.md).
+Implemented in [#1053](https://github.com/nplhse/collaborative-ivena-statistics/issues/1053) (matcher version `1.0.0`); production matcher since [#1154](https://github.com/nplhse/collaborative-ivena-statistics/issues/1154): `1.2.0` (`1.1.0` before; see [decision 001](decisions/001-encounter-allocation-matching.md#matcher-versions) and the matcher versions below). The review is [#1054](https://github.com/nplhse/collaborative-ivena-statistics/issues/1054) ([Match review](match-review.md#match-review)); the overview and the case card ([#1055](https://github.com/nplhse/collaborative-ivena-statistics/issues/1055)) show links as described in [Statistics in the pilot](statistics-and-pages.md).
 
 **Table `encounter_match`**, one row per pair of allocation and visit: `status` (`auto_accepted`,
 `proposed`, `confirmed`, `rejected`), `conflict`, `score`, `points`, `contributions` (points per feature),
@@ -27,7 +27,7 @@ its hospital (`ON DELETE CASCADE`); a deleted user leaves the decision with `dec
 
 **Score**: each candidate visit of an allocation weighs 2^points, the "no match" option 2^4; a
 candidate's score is its share of the total weight (`MatchPlanner`, points in `FeatureScorer`). The
-points and the "no match" weight were set by judgement for v1 (ADR 030); the
+points and the "no match" weight were set by judgement for v1 (decision 001); the
 [match validation](match-review.md#match-validation) measures them. They live in `MatchWeights` with their version
 (`MatchWeights::production()`, currently `MatchWeights::v1_2()`, `1.2.0`); a new matcher version is a new
 set of points with a new version, which `MatchPlanner::VERSION` names and every written row stores.
@@ -42,7 +42,7 @@ set of points with a new version, which `MatchPlanner::VERSION` names and every 
 | work accident ↔ IVENA work accident | both: +2; one side only: −1; neither: 0 |
 | plausibility (pass 2 only, since `1.2.0`) | bonus of the allocation's PZC × the visit's canonical MTS diagram in the active snapshot, 0 … +3 ([plausibility table](plausibility.md)); never negative |
 
-**Plausibility bonus** (`1.2.0`, ADR 030 amendment, ADR 033): pass 2 reads the snapshot active when the run
+**Plausibility bonus** (`1.2.0`, decision 001 amendment, decision 003): pass 2 reads the snapshot active when the run
 starts (`PlausibilityLookup::active()`) and adds, for every candidate, the bonus of its cell (exact PZC × diagram,
 or the PZC's problem area × diagram when the exact cell has too few observations; stored alias codes resolve to the
 canonical diagram), at most `MatchWeights::$plausibilityCap` (+3), as contribution `plausibility` (0 included). It
@@ -70,14 +70,14 @@ values gives both 512 / 1040 = 0.4923: nothing is proposed. Admission at 10:20 i
 at 10:07 but male vs female: 4 − 2 + 2 + 1 = 5 points, 32 / 48 = 0.6667, a proposal (v1: 3 points, 0.3333,
 nothing). Times are compared on the local wall clock at minute precision.
 
-**Matcher versions** (ADR 030): `1.0.0` (points by judgement), `1.1.0`
+**Matcher versions** (decision 001): `1.0.0` (points by judgement), `1.1.0`
 (`time.near` +3, `gender.different` −2, after the validation of one pilot hospital, October 2026) and `1.2.0`
 (`physician.rendezvous` +1, plausibility bonus in pass 2, cap +3) are all defined; `1.2.0` is the production
 matcher. Stored pairs keep the version that scored them. A new version
 rescores nothing in bulk: automatic links and manual decisions stay with their old version, open proposals
 are recomputed with the new version by the next run over their allocations (after an import, or
 `app:encounter:match`), and unlinked cases are matched with it on that run. Activating or retiring a
-plausibility snapshot follows the same rule (ADR 033): links and decisions stay, open proposals change on the next
+plausibility snapshot follows the same rule (decision 003): links and decisions stay, open proposals change on the next
 run over their allocations.
 
 **Rollout of `1.2.0`**: the migration adds the three plausibility columns; existing pairs get no snapshot, no level
@@ -107,7 +107,7 @@ hospital; check the effect first with `app:encounter:evaluate-matcher --snapshot
 | Deletion of an allocation or encounter import, reprocess of an encounter import (`EncounterMatchDataRemover`) | the arrival days of its allocations and the days around its visits; the import's rows are left out and the run waits 30 s for the deletion to commit |
 | Restore after a rerun or deduplication of an allocation import (`RestoreMatchDecisionsListener`) | the arrival days of the allocations whose decisions were kept, after the restore |
 
-Deleting an allocation import removes the links and manual decisions of its allocations (ADR 030, as ADR 029
+Deleting an allocation import removes the links and manual decisions of its allocations (decision 001, as ADR 029
 does for encounter imports). Reprocessing or requeueing it, and the deduplication after an import, carry the manual
 decisions over to the new or kept allocations ([carry-over](#carry-over-on-reprocess)); the next run links the rest
 automatically.
@@ -120,7 +120,7 @@ link until a person decides; a decision ends the mark.
 
 ## Carry-over on reprocess
 
-ADR 050, [#2108](https://github.com/nplhse/collaborative-ivena-statistics/issues/2108). Manual work survives reprocessing, requeueing and the deduplication; deletion still removes
+decision 004, [#2108](https://github.com/nplhse/collaborative-ivena-statistics/issues/2108). Manual work survives reprocessing, requeueing and the deduplication; deletion still removes
 everything.
 
 **Allocation imports.** The carry-over key of an allocation is the deduplication key (`AllocationIdentityKey`):

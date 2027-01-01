@@ -21,11 +21,7 @@ These pages describe what only the plugin does (ADR 057, "Docs").
 | [configuration.md](configuration.md) | Settings of the plugin with their defaults |
 | [personal-data.md](personal-data.md) | Tables of the plugin that refer to an account, and their treatment on account removal |
 | [development.md](development.md) | Layout of the code, tests and checks, synthetic data, its generator, fixture purge |
-| [decisions/](decisions/README.md) | Decisions that only concern the plugin |
+| [decisions/](decisions/README.md) | Why the plugin works this way: matching, MTS catalog, plausibility table, carry-over |
 
-Decisions: the ADRs of the application ([030](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/030-encounter-allocation-matching.md),
-[032](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/032-mts-catalog-as-maintained-data.md),
-[033](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/033-learning-plausibility-table.md),
-[037](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/037-encounter-case-hub-and-schema-plugins.md),
-[050](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/050-carry-over-of-match-decisions-on-reprocess.md),
-[057](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/057-plugins-as-separate-packages.md)).
+Background from the application: [treatment case and schema plugins](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/037-encounter-case-hub-and-schema-plugins.md) (ADR 037)
+and [plugins as separate packages](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/057-plugins-as-separate-packages.md) (ADR 057).

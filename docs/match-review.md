@@ -68,7 +68,7 @@ allocations proposed for the same visit. The total is coloured by what it would 
 by default), "fits partly" (yellow) the proposal threshold (4–7), "hardly fits" (red) neither. It rates the
 features only; the agreement beside it also accounts for competing candidates. A section "Extended information (MTS, IVENA)" adds, for
 unclear cases, IVENA urgency and normalized indication beside MTS category, diagram and indicator of the visit
-(`MatchReviewQuery::extendedInfo()`). They are no matching features (ADR 030) and the page says so: later
+(`MatchReviewQuery::extendedInfo()`). They are no matching features (decision 001) and the page says so: later
 analyses compare exactly these between IVENA and the ED. The only exception is the plausibility row of the
 comparison (since `1.2.0`, "PZC × MTS diagram"): the PZC and the visit's diagram with the bonus of the active
 snapshot, the way pass 2 scores the pair. It is collapsed for a clear candidate and opens by
@@ -77,7 +77,7 @@ made with this section open are deliberately not marked. The card header names t
 score and pass). The linked visit is chosen first, else the open proposal with the highest stored score, else
 the candidate with the most points. The Stimulus controller `encounter-match-review` switches the comparison
 and enables only the decisions that apply to the chosen visit; the server checks again. The score is labelled
-"agreement" ("Übereinstimmung") and explained as a ranking, not a probability (ADR 030).
+"agreement" ("Übereinstimmung") and explained as a ranking, not a probability (decision 001).
 
 **Case file link** ([#1177](https://github.com/nplhse/collaborative-ivena-statistics/issues/1177)): the page header has a button "View allocation" ("Zuweisung ansehen"; in the "More"
 menu below `xl`, [#2359](https://github.com/nplhse/collaborative-ivena-statistics/issues/2359)); it opens the allocation case file in Explore (`app_explore_allocation_show`), with the
@@ -125,7 +125,7 @@ chain A–V + B–W gives one link more and 6 + 7 − 9 = 4 points more.
 
 ## Match validation
 
-Implemented in [#1057](https://github.com/nplhse/collaborative-ivena-statistics/issues/1057) (ADR 030, "Quality check"). Pages under `/tools/encounter-review/{hospital}/validation`,
+Implemented in [#1057](https://github.com/nplhse/collaborative-ivena-statistics/issues/1057) (decision 001, "Quality check"). Pages under `/tools/encounter-review/{hospital}/validation`,
 linked from the review overview and from the entry page `/tools/encounter-review?mode=validation`, which
 lists the samples and the judged and open cases of each reviewable hospital ([#1402](https://github.com/nplhse/collaborative-ivena-statistics/issues/1402)); access as the review
 (beta role + encounter grant `REVIEW`, or `ROLE_ADMIN`). The hospital page has two columns ([#1402](https://github.com/nplhse/collaborative-ivena-statistics/issues/1402)): left the
@@ -213,7 +213,7 @@ and weighting, because samples can overlap. Its table groups the columns ([#1402
 judged ("x of y judged" with a bar), the verdicts in one line (pairs: correct, wrong with another visit, wrong
 with no partner; unlinked cases: missed, no partner; unclear when there is one) and the share with its interval.
 
-**By plausibility snapshot** ([#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156), `PlausibilityValidationReport`, pure; ADR 033): the overview also groups the
+**By plausibility snapshot** ([#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156), `PlausibilityValidationReport`, pure; decision 003): the overview also groups the
 verdicts on sampled pairs (automatic links, proposals) by the matcher version of the pair as sampled, its plausibility
 snapshot and whether the bonus was decisive. Groups: "not recorded" (drawn before [#1156](https://github.com/nplhse/collaborative-ivena-statistics/issues/1156); nothing is guessed), "no
 snapshot" (pass 1, versions before `1.2.0`, runs without an active snapshot), a snapshot whose bonus did not decide
@@ -231,7 +231,7 @@ Example (tested in `ValidationReportTest`): automatic links with 100 cases in ba
 1 wrong: 0.75) and 20 in 0.90–0.99 (2 correct: 1.0) give (100 × 0.75 + 20 × 1.0) / 120 = 0.79.
 
 **Calibration**: the shares are observations that calibrate the score; no calibration is stored yet, so the
-score stays "agreement" and is never shown as a hit probability (ADR 030). Real numbers come from the pilot
+score stays "agreement" and is never shown as a hit probability (decision 001). Real numbers come from the pilot
 hospital's data, not from synthetic data.
 
 **Tuning** (`php bin/console app:encounter:evaluate-matcher --hospital=<id> --from=YYYY-MM-DD [--to=…]`):
