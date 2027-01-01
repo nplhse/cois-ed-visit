@@ -2,7 +2,9 @@
 
 **See what happens after the ambulance arrives.**
 
-[![CI](https://github.com/nplhse/cois-ed-visit/actions/workflows/ci.yml/badge.svg)](https://github.com/nplhse/cois-ed-visit/actions/workflows/ci.yml)
+[![Lint](https://github.com/nplhse/cois-ed-visit/actions/workflows/lint.yml/badge.svg)](https://github.com/nplhse/cois-ed-visit/actions/workflows/lint.yml)
+[![Tests](https://github.com/nplhse/cois-ed-visit/actions/workflows/tests.yml/badge.svg)](https://github.com/nplhse/cois-ed-visit/actions/workflows/tests.yml)
+[![Security](https://github.com/nplhse/cois-ed-visit/actions/workflows/security.yml/badge.svg)](https://github.com/nplhse/cois-ed-visit/actions/workflows/security.yml)
 [![License](https://img.shields.io/github/license/nplhse/cois-ed-visit)](LICENSE.md)
 
 [Collaborative IVENA Statistics](https://github.com/nplhse/collaborative-ivena-statistics) is an open-source platform that analyses how emergency patients are allocated

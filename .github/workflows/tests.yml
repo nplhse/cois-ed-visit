@@ -1,6 +1,7 @@
-# Plugin CI (ADR 057 of the application, "Versions, CI and release order"). The plugin is tested inside a checkout of
-# the application: the checkout replaces plugins/ed-visit with this repository.
-name: CI
+# Plugin CI (ADR 057 of the application, "Versions, CI and release order"). The plugin is checked inside a checkout of
+# the application: the checkout replaces plugins/ed-visit with this repository. lint.yml, tests.yml and security.yml
+# repeat the same setup steps, so change them together.
+name: Tests
 
 on:
     push:
@@ -27,7 +28,7 @@ concurrency:
 
 jobs:
     tests:
-        name: Plugin checks
+        name: Tests
         runs-on: ubuntu-latest
         env:
             APP_SECRET: ci-test-placeholder-not-for-production
@@ -86,28 +87,10 @@ jobs:
             - name: Install npm dependencies
               run: npm ci
 
-            - name: Check the Composer metadata of the plugin
-              run: composer validate --strict --working-dir=plugins/ed-visit
-
-            - name: Audit the dependencies
-              run: composer audit
-
-            - name: Lint the container
-              run: php bin/console lint:container
-
             - name: Compile assets
               run: |
                   php bin/console importmap:install
                   php bin/console asset-map:compile
-
-            # PHPStan reads the dev container, which an installation without Composer scripts does not have yet. The
-            # analysis needs no database.
-            - name: Linters and static analysis
-              run: |
-                  APP_DEBUG=1 php bin/console cache:warmup --env=dev
-                  make --keep-going -C plugins/ed-visit check
-              env:
-                  DATABASE_URL: 'sqlite:///${{ github.workspace }}/var/lint.db'
 
             - name: JavaScript tests
               run: make -C plugins/ed-visit test-js

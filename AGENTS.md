@@ -47,6 +47,7 @@ folder:
 | `make test` | Plugin tests in the kernel of the application (`PATH_ARG` limits them) |
 | `make test-js` | JavaScript tests |
 | `make check` | PHPStan, Psalm, Rector, PHP-CS-Fixer, Twig, translation files, Prettier and ESLint with the rules of the application |
+| `make security` | Psalm taint analysis: does user input reach queries or pages without a check |
 | `make cs-fix`, `make js-fix` | Fix the code style of PHP and JavaScript |
 
 Report what you ran and what you could not run.
