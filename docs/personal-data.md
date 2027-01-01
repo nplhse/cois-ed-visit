@@ -1,25 +1,19 @@
-# Personal data
+# Personal data of accounts
 
-**Audience:** Developers and maintainers of the ED visit plugin.
+**Audience:** Operators and developers.
 
-The tables of the ED visit plugin that refer to an account, and what happens to them when an account is removed. The
-rules and the codes are those of the application's
-[personal data inventory](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/user/personal-data-inventory.md#treatment)
-([ADR 052 of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/052-account-removal-by-pseudonymisation-in-place.md)).
+Some tables of the plugin store which person made a decision. When an account is removed, the decision stays, because it
+belongs to the hospital. Instead of the name the pages show "Deleted user". The tables contain nothing else about the person.
 
-The plugin declares these foreign keys as person columns of `EdVisitBundle::dataTables()`; the overview of stored
-data for users counts them as encounter decisions, and `app:plugin:status --strict` of the application fails when a
-foreign key to `user` is missing from it.
-A new foreign key to `user` in a table of the plugin is added there and to this page.
+| Table | Stores |
+|---|---|
+| `encounter_match` | who confirmed or rejected a link |
+| `encounter_match_carry_over_item`, `encounter_match_carry_over_validation_item` | the same for decisions that are [kept while an import is processed again](matching-runs.md#carry-over-on-reprocess) |
+| `encounter_validation_item` | who judged a case of the [match validation](match-validation.md) |
+| `encounter_validation_sample` | who drew the sample |
 
-## References in records of others (kept)
+The general rules are in the [personal data inventory](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/04-features/user/personal-data-inventory.md#treatment) of the
+application.
 
-These rows describe what the person decided for a hospital. The reference stays (**K**) and shows "Deleted user";
-the rows hold no further personal value of the person.
-
-| Table | Columns |
-|-------|---------|
-| `encounter_match` | `decided_by_id`: the match review decision |
-| `encounter_match_carry_over_item`, `encounter_match_carry_over_validation_item` | `decided_by_id`: decisions carried over on reprocess ([ADR 004](decisions/004-carry-over-of-match-decisions-on-reprocess.md)) |
-| `encounter_validation_item` | `decided_by_id`: the verdict on a validation sample item |
-| `encounter_validation_sample` | `created_by_id`: who drew the validation sample |
+**For developers:** every new column that refers to an account must be added to `EdVisitBundle::dataTables()` and to this page.
+`app:plugin:status --strict` fails when a column is missing there.

@@ -20,7 +20,7 @@ Older texts and comments therefore use numbers of the application:
 | ADR 001 to ADR 004 | An ADR of the plugin, listed above |
 | ADR 030, 032, 033 or 050 | The old number of ADR 001, 002, 003 or 004, in this order. Many comments in the code still use it |
 | Another ADR number, or "ADR 057 of the application" | An [ADR of the application](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/02-architecture/decisions/README.md). It applies to the platform, and the plugin follows it |
-| `#1234` in the code or the docs | An [issue or pull request of the application](https://github.com/nplhse/collaborative-ivena-statistics/issues) |
+| `#1234` in the code | An [issue or pull request of the application](https://github.com/nplhse/collaborative-ivena-statistics/issues) |
 
 The old ADRs stay in the application as an archive, with the issues that led to them. Only the ADRs here are kept up to
 date. You do not need the old numbers to understand the plugin: they show where a rule comes from.
