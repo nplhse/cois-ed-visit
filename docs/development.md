@@ -25,16 +25,19 @@ From the application the plugin uses only the [plugin API](https://github.com/np
 ## Tests and checks
 
 The tests and tools run inside a checkout of the application, with the plugin in `plugins/ed-visit`, as in the
-[CI](../.github/workflows/ci.yml). From the plugin folder:
+[GitHub workflows](../.github/workflows/). From the plugin folder:
 
 ```bash
 make check
 make test
 make test-js
+make security
 ```
 
-`make help` lists the single checks. The plugin uses test helpers of the application (`App\Tests\Support\…`), which are
-not part of the plugin API.
+`make help` lists the single checks. On GitHub they run in three workflows: Lint, Tests and Security. Security also runs
+once a week, because a new advisory can affect a dependency without a change in this repository.
+
+The plugin uses test helpers of the application (`App\Tests\Support\…`), which are not part of the plugin API.
 
 ## Synthetic data
 

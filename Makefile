@@ -8,7 +8,7 @@ JS_FILES = "$(PLUGIN)/{assets,data-prep,tests/JavaScript}/**/*.js"
 JSON_FILES = "$(PLUGIN)/{data-prep,tests/JavaScript,src/Application/Catalog}/**/*.json"
 
 .DEFAULT_GOAL := help
-.PHONY: help test test-js phpstan psalm rector cs cs-fix twig js js-fix translations check
+.PHONY: help test test-js phpstan psalm security rector cs cs-fix twig js js-fix translations check
 
 help: ## Show the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-13s %s\n", $$1, $$2}'
@@ -24,6 +24,9 @@ phpstan: ## Analyse the plugin with PHPStan
 
 psalm: ## Analyse the plugin with Psalm
 	@cd $(APP) && $(PHP) -d memory_limit=-1 vendor/bin/psalm --config=$(PLUGIN)/psalm.xml --no-progress
+
+security: ## Run the Psalm taint analysis (SARIF=results.sarif also writes a report)
+	@cd $(APP) && $(PHP) -d memory_limit=-1 vendor/bin/psalm --config=$(PLUGIN)/psalm.xml --taint-analysis --no-progress $(if $(SARIF),--report=$(SARIF))
 
 rector: ## Check for Rector changes without applying them
 	@cd $(APP) && $(PHP) -d memory_limit=-1 vendor/bin/rector process --config=$(PLUGIN)/rector.php --dry-run --no-progress-bar
