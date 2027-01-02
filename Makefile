@@ -8,13 +8,17 @@ JS_FILES = "$(PLUGIN)/{assets,data-prep,tests/JavaScript}/**/*.js"
 JSON_FILES = "$(PLUGIN)/{data-prep,tests/JavaScript,src/Application/Catalog}/**/*.json"
 
 .DEFAULT_GOAL := help
-.PHONY: help test test-js phpstan psalm security rector cs cs-fix twig js js-fix translations check
+.PHONY: help test coverage test-js phpstan psalm security rector cs cs-fix twig js js-fix translations check
 
 help: ## Show the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-13s %s\n", $$1, $$2}'
 
 test: ## Run the plugin tests in the kernel of the application (PATH_ARG limits them)
 	@APP=$(abspath $(APP)) $(PHP) -d memory_limit=-1 $(APP)/vendor/bin/phpunit -c phpunit.dist.xml $(PATH_ARG)
+
+coverage: ## Run the plugin tests with code coverage of src/ (needs PCOV or Xdebug), reports in var/coverage
+	@APP=$(abspath $(APP)) XDEBUG_MODE=coverage $(PHP) -d memory_limit=-1 $(APP)/vendor/bin/phpunit -c phpunit.dist.xml \
+		--coverage-clover var/coverage/clover.xml --log-junit var/coverage/junit.xml $(PATH_ARG)
 
 test-js: ## Run the JavaScript tests
 	@cd $(APP) && node --test "$(PLUGIN)/tests/JavaScript/**/*.test.js"

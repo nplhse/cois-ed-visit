@@ -70,6 +70,7 @@ jobs:
                   extensions: "intl, mbstring, pdo_pgsql, pgsql, zip"
                   php-version: '8.5'
                   tools: composer:v2
+                  coverage: pcov
 
             # The branch of the application still has version 0.5.2-beta, which the plugin refuses. Remove the first line when
             # the application has version 0.6.0-beta. The update changes only the entry of the plugin in composer.lock.
@@ -95,13 +96,36 @@ jobs:
             - name: JavaScript tests
               run: make -C plugins/ed-visit test-js
 
+            # Without coverage: pcov would slow down the compilation of the container.
             - name: Warm the test cache
-              run: php bin/console cache:warmup --env=test
+              run: php -d pcov.enabled=0 bin/console cache:warmup --env=test
 
             - name: Plugin tests
-              run: make -C plugins/ed-visit test
+              run: make -C plugins/ed-visit coverage
               env:
                   DATABASE_URL: postgres://app:password@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/app
+
+            # The uploads run in the folder of the plugin, so that Codecov sees its files and not those of the application.
+            # A failed upload does not fail the job. Dependabot and forks have no token.
+            - name: Upload coverage to Codecov
+              uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+              with:
+                  token: ${{ secrets.CODECOV_TOKEN }}
+                  working-directory: plugins/ed-visit
+                  files: var/coverage/clover.xml
+                  disable_search: true
+                  fail_ci_if_error: false
+
+            - name: Upload test results to Codecov
+              if: ${{ !cancelled() }}
+              uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+              with:
+                  token: ${{ secrets.CODECOV_TOKEN }}
+                  working-directory: plugins/ed-visit
+                  report_type: test_results
+                  files: var/coverage/junit.xml
+                  disable_search: true
+                  fail_ci_if_error: false
 
             # The plugin tests migrated the test database. app:plugin:status --strict is what a deploy runs after the
             # migrations: compatibility, migrations, plugin key and plugin obligations.
