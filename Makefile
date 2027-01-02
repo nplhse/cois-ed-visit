@@ -53,8 +53,11 @@ twig: ## Lint the Twig templates (syntax and code style)
 	@cd $(APP) && $(PHP) bin/console lint:twig $(PLUGIN)/templates --env=prod
 	@cd $(APP) && $(PHP) vendor/bin/twig-cs-fixer lint $(PLUGIN)/templates
 
-translations: ## Lint the translation files
+# The two checks of the application also read its own translation files.
+translations: ## Lint the translation files: syntax, formal address in German, no key twice
 	@cd $(APP) && $(PHP) bin/console lint:xliff $(PLUGIN)/translations
+	@cd $(APP) && $(PHP) bin/check-german-address
+	@cd $(APP) && $(PHP) bin/check-translation-keys
 
 js: ## Check the JavaScript with Prettier and ESLint
 	@cd $(APP) && npx --no-install prettier --check $(JS_FILES) $(JSON_FILES)
