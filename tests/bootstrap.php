@@ -10,3 +10,8 @@ if (!is_file($application.'/tests/bootstrap.php')) {
 }
 
 require $application.'/tests/bootstrap.php';
+
+// Composer loads the autoload-dev section of the root package only, which is the application here.
+/** @var Composer\Autoload\ClassLoader $loader */
+$loader = require $application.'/vendor/autoload.php';
+$loader->addPsr4('Cois\\Plugin\\EdVisit\\Tests\\', __DIR__);
