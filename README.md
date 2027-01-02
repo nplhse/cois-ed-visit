@@ -2,8 +2,8 @@
 
 **See what happens after the ambulance arrives.**
 
-[![Lint](https://github.com/nplhse/cois-ed-visit/actions/workflows/lint.yml/badge.svg)](https://github.com/nplhse/cois-ed-visit/actions/workflows/lint.yml)
 [![Tests](https://github.com/nplhse/cois-ed-visit/actions/workflows/tests.yml/badge.svg)](https://github.com/nplhse/cois-ed-visit/actions/workflows/tests.yml)
+[![Lint](https://github.com/nplhse/cois-ed-visit/actions/workflows/lint.yml/badge.svg)](https://github.com/nplhse/cois-ed-visit/actions/workflows/lint.yml)
 [![Security](https://github.com/nplhse/cois-ed-visit/actions/workflows/security.yml/badge.svg)](https://github.com/nplhse/cois-ed-visit/actions/workflows/security.yml)
 [![Codecov](https://codecov.io/gh/nplhse/cois-ed-visit/graph/badge.svg)](https://codecov.io/gh/nplhse/cois-ed-visit)
 [![License](https://img.shields.io/github/license/nplhse/cois-ed-visit)](LICENSE.md)
