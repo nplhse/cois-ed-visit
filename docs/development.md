@@ -25,7 +25,23 @@ From the application the plugin uses only the [plugin API](https://github.com/np
 ## Tests and checks
 
 The tests and tools run inside a checkout of the application, with the plugin in `plugins/ed-visit`, as in the
-[GitHub workflows](../.github/workflows/). From the plugin folder:
+[GitHub workflows](../.github/workflows/). Use a separate checkout for it, because the setup changes files of the application
+that must not be committed there:
+
+```bash
+git clone https://github.com/nplhse/collaborative-ivena-statistics.git cois-for-plugins
+cd cois-for-plugins
+composer install --no-scripts
+npm ci
+git clone https://github.com/nplhse/cois-ed-visit.git plugins/ed-visit
+make -C plugins/ed-visit install
+```
+
+`make install` adds the plugin with Composer: it links the plugin folder, and Symfony Flex enables the bundle. Changes in
+the plugin folder take effect at once. The PHP tests need the test database of the application, see its
+[test documentation](https://github.com/nplhse/collaborative-ivena-statistics/blob/develop/docs/03-development/testing.md).
+
+Then, from the plugin folder:
 
 ```bash
 make check

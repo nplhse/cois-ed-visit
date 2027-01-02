@@ -8,10 +8,18 @@ JS_FILES = "$(PLUGIN)/{assets,data-prep,tests/JavaScript}/**/*.js"
 JSON_FILES = "$(PLUGIN)/{data-prep,tests/JavaScript,src/Application/Catalog}/**/*.json"
 
 .DEFAULT_GOAL := help
-.PHONY: help test coverage test-js phpstan psalm security rector cs cs-fix twig js js-fix translations check
+.PHONY: help install test coverage test-js phpstan psalm security rector cs cs-fix twig js js-fix translations check
 
 help: ## Show the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-13s %s\n", $$1, $$2}'
+
+# Composer links the folder of the plugin, and Symfony Flex adds the bundle to config/bundles.php. The plugin needs
+# application 0.6.0-beta: remove the version line when the application has this version.
+install: ## Add the plugin to the application (changes its composer.json, composer.lock and bundles: use a separate checkout)
+	@cd $(APP) && composer config version 0.6.0-beta
+	@cd $(APP) && composer config repositories.ed-visit \
+		'{"type": "path", "url": "$(PLUGIN)", "options": {"versions": {"nplhse/cois-ed-visit": "dev-main"}}}'
+	@cd $(APP) && composer require nplhse/cois-ed-visit:dev-main --no-scripts --no-interaction --no-progress
 
 test: ## Run the plugin tests in the kernel of the application (PATH_ARG limits them)
 	@APP=$(abspath $(APP)) $(PHP) -d memory_limit=-1 $(APP)/vendor/bin/phpunit -c phpunit.dist.xml $(PATH_ARG)

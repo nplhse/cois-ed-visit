@@ -39,8 +39,8 @@ pull requests, language). This file only adds what is specific to the plugin.
 
 ## Checks
 
-The tools and tests run inside a checkout of the application, with the plugin in `plugins/ed-visit`. From the plugin
-folder:
+The tools and tests run inside a checkout of the application, with the plugin in `plugins/ed-visit`. `make install` adds the
+plugin to that checkout, see [Tests and checks](docs/development.md#tests-and-checks). From the plugin folder:
 
 | Command | Effect |
 |---|---|
