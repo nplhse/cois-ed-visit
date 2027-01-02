@@ -6,6 +6,7 @@
 /AGENTS.md export-ignore
 /CLAUDE.md export-ignore
 /CONTRIBUTING.md export-ignore
+/codecov.yml export-ignore
 /Makefile export-ignore
 /phpstan.dist.neon export-ignore
 /phpunit.dist.xml export-ignore

@@ -1,0 +1,8 @@
+# The comments and checks of Codecov are a hint for the review. They are not required for a merge.
+coverage:
+  status:
+    project:
+      default:
+        target: auto
+        # Runs of the same code differ by a few hundredths of a percentage point.
+        threshold: 1%

@@ -37,6 +37,10 @@ make security
 `make help` lists the single checks. On GitHub they run in three workflows: Lint, Tests and Security. Security also runs
 once a week, because a new advisory can affect a dependency without a change in this repository.
 
+`make coverage` runs the PHP tests and measures which lines of `src/` they execute. It needs PCOV or Xdebug. The Tests
+workflow sends the result to [Codecov](https://codecov.io/gh/nplhse/cois-ed-visit). Codecov comments on a pull request, but
+it is not required for a merge. A line it reports is a question for the review, not a reason for a test on its own.
+
 The plugin uses test helpers of the application (`App\Tests\Support\…`), which are not part of the plugin API.
 
 **Data preparation tool.** A JavaScript test runs the tool on a synthetic export in the form of ORBIS and keeps the result in
